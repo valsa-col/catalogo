@@ -36,7 +36,7 @@
     var n = carrito.piezas === null ? piezasIniciales() : carrito.piezas;
     carrito.contador.textContent = String(n);
     carrito.contador.hidden = n <= 0;
-    var etiqueta = ui.t('header.carrito', { count: n, n: n });
+    var etiqueta = n === 1 ? ui.t('header.carrito_uno') : ui.t('header.carrito', { count: n, n: n });
     carrito.enlace.setAttribute('aria-label', etiqueta);
     carrito.enlace.hidden = !etiqueta; // sin etiqueta, un botón de solo icono no se muestra
   }

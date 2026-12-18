@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-18T18:21:22Z",
+  "generado": "2026-12-18T18:46:33Z",
   "archivo": "1ZSnsUowG0_ZiOiuTiUN-UqPirnrSxhrUgmWlW7w5oL0",
   "pestanas": {
     "PRODUCTOS": {
@@ -113,7 +113,7 @@
         ["carrito.vacio_subtitulo","Aún no has elegido ningún collar.","locales/es.json: cart.empty_subtitle"],
         ["carrito.subtitulo_uno","1 pieza lista para llevar.","locales/es.json: cart.subtitle.one"],
         ["carrito.subtitulo_varios","{{ count }} piezas listas para llevar.","locales/es.json: cart.subtitle.other"],
-        ["carrito.vacio_texto","Mira la colección y escoge el que te haga falta hoy.","locales/es.json: cart.empty_text"],
+        ["carrito.vacio_texto","Mira todos los collares y escoge el que te haga falta hoy.","locales/es.json: cart.empty_text"],
         ["carrito.ver_coleccion","Ver la colección","locales/es.json: cart.view_collection"],
         ["carrito.unidad","1 unidad · Pieza única","locales/es.json: cart.unit"],
         ["carrito.quitar","Eliminar {{ title }} del carrito","locales/es.json: cart.remove_item"],
@@ -169,7 +169,7 @@
         ["carrito.vaciar","Vaciar carrito","PROPUESTO: boton de texto al final de la lista del panel "],
         ["carrito.pedido_whatsapp","Cerrar pedido por WhatsApp","PROPUESTO: boton principal del pie del panel; reemplaza a carrito.pagar "],
         ["carrito.sin_js","Este pedido se arma desde el carrito del sitio. Escríbenos por WhatsApp y lo cerramos contigo.","PROPUESTO: texto de carrito.html cuando no hay JavaScript "],
-        ["whatsapp.total","Total: {{ total }}","PROPUESTO: linea del total en el mensaje de WhatsApp "],
+        ["whatsapp.total","Total: {{ total }} + envío","PROPUESTO: linea del total en el mensaje de WhatsApp "],
         ["header.carrito_uno","Abrir carrito (1 pieza)","PROPUESTO: aria-label de la bolsa con una sola pieza; con mas, header.carrito "],
         ["meta.titulo_coleccion","{{ title }} · VALSA","PROPUESTO: titulo de la pestaña del navegador en coleccion.html "],
         ["meta.descripcion_coleccion","Collares de la colección {{ title }}, hechos a mano. Precios en pesos colombianos, envío a toda Colombia.","PROPUESTO: meta description de coleccion.html "],
@@ -177,7 +177,8 @@
         ["coleccion.no_encontrada_texto","Puede que el enlace esté incompleto. En la tienda están todas las piezas que hay hoy.","PROPUESTO: texto del estado vacio cuando el slug no existe "],
         ["coleccion.vacia","Esta colección todavía no tiene piezas.","PROPUESTO: texto cuando la coleccion existe pero no tiene collares disponibles "],
         ["coleccion.volver_tienda","Ver todos los collares","PROPUESTO: enlace de salida a tienda.html desde cada coleccion "],
-        ["ficha.foto_numero","Foto {{ number }} de {{ count }}","PROPUESTO: aria-label de cada punto de la galeria de la ficha "]
+        ["ficha.foto_numero","Foto {{ number }} de {{ count }}","PROPUESTO: aria-label de cada punto de la galeria de la ficha "],
+        ["meta.titulo_carrito","Tu carrito · VALSA","PROPUESTO: titulo de la pestaña del navegador en carrito.html "]
       ]
     },
     "COLECCIONES": {

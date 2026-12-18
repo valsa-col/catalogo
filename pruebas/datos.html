@@ -53,6 +53,10 @@
   <h2>Textos y precios de muestra</h2>
   <table><thead><tr><th>Llamada</th><th>Resultado</th></tr></thead><tbody id="muestras"></tbody></table>
 
+  <h2>Copia sin JavaScript de carrito.html</h2>
+  <p>El &lt;noscript&gt; de carrito.html lleva una copia escrita a mano de tres claves de TEXTOS. Aquí se compara con lo que trae la carga de este caso; si alguna quedó distinta, hay que actualizar carrito.html.</p>
+  <table><thead><tr><th>Clave</th><th>En carrito.html</th><th>En los datos</th><th>Resultado</th></tr></thead><tbody id="copia-sin-js"><tr><td colspan="4">cargando…</td></tr></tbody></table>
+
   <h2>Pruebas del parser de CSV</h2>
   <table><thead><tr><th>Caso</th><th>Resultado</th></tr></thead><tbody id="parser"></tbody></table>
 
@@ -249,8 +253,47 @@
           muestras: muestras,
           avisos: r.avisos
         }, null, 2);
-        document.body.setAttribute('data-listo', 'si');
+        compararCopiaSinJs().then(function () { document.body.setAttribute('data-listo', 'si'); });
       });
+
+      // Compara la copia del <noscript> de carrito.html (carrito.sin_js, whatsapp.boton y whatsapp.numero)
+      // con los textos cargados. DOMParser lee el <noscript> como HTML normal, porque no ejecuta scripts.
+      function compararCopiaSinJs() {
+        var tabla = document.getElementById('copia-sin-js');
+        return fetch(raiz + 'carrito.html', { cache: 'no-store' }).then(function (r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.text();
+        }).then(function (html) {
+          var doc = new DOMParser().parseFromString(html, 'text/html');
+          var bloque = doc.querySelector('noscript');
+          var raizCopia = bloque ? new DOMParser().parseFromString(bloque.innerHTML || bloque.textContent, 'text/html') : null;
+          var buscar = function (sel) { return raizCopia ? raizCopia.querySelector(sel) : null; };
+          var enlace = buscar('[data-copia-numero]');
+          var numeroEnlace = enlace ? (enlace.getAttribute('href').match(/wa\.me\/(\d+)/) || [])[1] || '' : '';
+          var filas = [
+            ['carrito.sin_js', buscar('[data-copia="carrito.sin_js"]'), D.texto('carrito.sin_js')],
+            ['whatsapp.boton', buscar('[data-copia="whatsapp.boton"]'), D.texto('whatsapp.boton')],
+            ['whatsapp.numero', numeroEnlace, D.texto('whatsapp.numero').replace(/[\s+()-]/g, '')]
+          ];
+          tabla.innerHTML = '';
+          filas.forEach(function (f) {
+            var copia = typeof f[1] === 'string' ? f[1] : (f[1] ? f[1].textContent.trim() : '');
+            var ok = !!copia && copia === f[2];
+            var tr = document.createElement('tr');
+            celda(tr, f[0]);
+            celda(tr, copia || '(no está)');
+            celda(tr, f[2] || '(vacía)');
+            celda(tr, ok ? 'igual' : 'DISTINTA: actualizar carrito.html', ok ? 'ok' : 'falla');
+            tabla.appendChild(tr);
+          });
+        }).catch(function (e) {
+          tabla.innerHTML = '';
+          var tr = document.createElement('tr');
+          celda(tr, 'carrito.html');
+          celda(tr, 'no se pudo leer (' + e.message + ')', 'falla');
+          tabla.appendChild(tr);
+        });
+      }
 
       // Pruebas del parser: cada caso es [nombre, entrada, salida esperada].
       var pruebasParser = [

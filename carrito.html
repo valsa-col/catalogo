@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Título provisional, como en las demás páginas: el nombre de la marca, para que la pestaña nunca
+       quede vacía. -->
+  <title>VALSA</title>
+  <link rel="icon" href="assets/marca/valsa-favicon-v11.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/marca/favicon-180.png">
+
+  <!-- Precarga: la fuente de títulos (la única que precarga el tema). -->
+  <link rel="preload" href="assets/fuentes/gilda-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/catalogo.css">
+</head>
+<body>
+  <!-- Salto al contenido: primer elemento enfocable; invisible hasta recibir el foco con Tab. -->
+  <a class="saltar-enlace" href="#contenido" data-texto="general.saltar"></a>
+
+  <header data-cabecera></header>
+
+  <!-- El carrito a página completa: carrito.js pinta el título, las piezas, el total y el botón de
+       WhatsApp. Es a donde lleva la bolsa de la cabecera cuando el carrito no cargó. -->
+  <main id="contenido" data-carrito-pagina>
+    <!-- SIN JAVASCRIPT. Única excepción a "ningún texto escrito": sin JavaScript no se puede leer la
+         hoja, así que esto es una COPIA LITERAL de tres claves de TEXTOS:
+           data-copia="carrito.sin_js"   -> el párrafo
+           data-copia="whatsapp.boton"   -> el texto del enlace
+           data-copia="whatsapp.numero"  -> el número del enlace (https://wa.me/<número>)
+         Si cambian en la hoja, hay que cambiarlas aquí a mano. pruebas/datos.html las compara con la
+         hoja y marca en rojo la que quedó desactualizada. -->
+    <noscript>
+      <section class="carrito-pagina">
+        <div class="contenedor contenedor--2xl">
+          <div class="estado-vacio">
+            <p class="carrito__vacio-texto" data-copia="carrito.sin_js">Este pedido se arma desde el carrito del sitio. Escríbenos por WhatsApp y lo cerramos contigo.</p>
+            <a class="boton boton--primario" href="https://wa.me/573154221794" target="_blank" rel="noopener" data-copia="whatsapp.boton" data-copia-numero="whatsapp.numero">Escribir por WhatsApp</a>
+          </div>
+        </div>
+      </section>
+    </noscript>
+  </main>
+
+  <footer data-pie class="superficie-oscura"></footer>
+
+  <script src="assets/js/datos.js"></script>
+  <script src="assets/js/interfaz.js"></script>
+  <script src="assets/js/carrito.js"></script>
+  <script src="assets/js/tarjeta.js"></script>
+  <script src="assets/js/cabecera.js"></script>
+  <script src="assets/js/pie.js"></script>
+</body>
+</html>
