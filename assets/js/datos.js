@@ -40,6 +40,10 @@
  *   foto_modelo_id    texto    opcional     otra cosa, se ignora con aviso.
  *   fecha_alta        fecha    opcional     ISO (AAAA-MM-DD). Para ordenar por novedad; si falta o no es una
  *                                           fecha, queda en null y va al final de ese orden.
+ *   destacado         booleano opcional     Va en la tira de destacados de la portada. Misma regla que
+ *                                           disponible (TRUE, SI, SÍ, 1 o X); vacío, otro valor o sin la
+ *                                           columna: false. No es obligatoria: si la pestaña no la trae,
+ *                                           no entra el respaldo por eso.
  *
  *   Un sku o un slug repetido: se queda el primero que pasa la validación y los demás se descartan.
  *   Las filas descartadas por otra razón (incluidas las no disponibles) no reservan su sku ni su slug.
@@ -48,7 +52,7 @@
  *     { sku, nombre, slug, coleccion, color_1, color_2, colores: [color_1, color_2 sin vacíos],
  *       material, largo_cm (número o null), cierre, precio_cop (número > 0), disponible: true,
  *       insignia ("bajo_pedido" o null), descripcion, foto_producto_id, foto_modelo_id,
- *       fecha_alta ("AAAA-MM-DD" o null) }
+ *       fecha_alta ("AAAA-MM-DD" o null), destacado (true o false) }
  *   El orden de la lista es el de la hoja.
  *
  * TEXTOS · clave, valor (la columna "nota" es para quien edita la hoja y no se carga)
@@ -442,7 +446,8 @@
         descripcion: o.descripcion,
         foto_producto_id: leerId('foto_producto_id'),
         foto_modelo_id: leerId('foto_modelo_id'),
-        fecha_alta: fecha
+        fecha_alta: fecha,
+        destacado: VERDADEROS.indexOf(quitarTildes(String(o.destacado || '').toLowerCase())) !== -1
       });
     });
     return lista;

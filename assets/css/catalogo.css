@@ -638,7 +638,15 @@
 
 .aviso-whatsapp:hover { transform: scale(1.05); }
 
-.aviso-whatsapp:focus-visible { outline-color: var(--clay); }
+/* Foco: el outline sigue el border-radius (círculo). Anillo de arcilla con 2px de separación y, en esa
+ * separación, un aro del color de página: sobre crema se ve el anillo de arcilla (8.65:1) y sobre
+ * arcilla ("La del collar", el pie) se ve el aro crema (8.65:1). No mueve nada: ni outline ni sombra
+ * ocupan lugar. */
+.aviso-whatsapp:focus-visible {
+  outline: 2px solid var(--clay);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--page), var(--shadow-elevated);
+}
 
 /* =============================================================================================
  * Cabecera (assets/js/cabecera.js)
@@ -973,6 +981,17 @@
 
 .pie__red:hover .pie__red-texto { text-decoration: underline; }
 
+/* Foco de las redes: el anillo rodea el círculo del icono (redondo, 2px de separación) en vez de la caja
+ * cuadrada del enlace, y el texto, si lo hay, se subraya como en hover. */
+.pie__red:focus-visible { outline: none; }
+
+.pie__red:focus-visible .pie__red-icono {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 2px;
+}
+
+.pie__red:focus-visible .pie__red-texto { text-decoration: underline; }
+
 /* Encabezado de columna en estilo sobretítulo, con 16px de aire debajo. */
 .pie__titulo { margin-bottom: var(--space-4); }
 
@@ -1028,4 +1047,204 @@
   opacity: 0;
   transform: translateY(12px);
   pointer-events: none;
+}
+
+/* =============================================================================================
+ * Portada (index.html, assets/js/portada.js; documento, 2.3)
+ * Hero en arcilla, "VALSA viene de balsa" en arena, colecciones, "La del collar" en arcilla y la rejilla
+ * de destacados. Los valores que el documento no da (el aire entre sobretítulo y título y el relleno
+ * vertical del hero) están marcados como propios.
+ * ============================================================================================= */
+
+/* Hero: 100svh como mínimo, contenido centrado en los dos ejes, 24px de margen lateral. */
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  padding: var(--space-12) var(--section-margin); /* el relleno vertical es propio */
+  overflow: hidden;
+}
+
+/* Foto de fondo: ocupa todo, cover, al 40 %, con la escala de 1.12 y el parallax (portada.js da
+ * --hero-desplazamiento, suavizado en 1.6s). */
+.hero__foto {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+/* El <picture> del hero (750px en móvil, 2000px desde 640px) ocupa toda la caja. */
+.hero__foto > picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hero__foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.4;
+  transform: translate3d(0, var(--hero-desplazamiento, 0px), 0) scale(var(--hero-zoom));
+  transition: transform var(--duration-hero-parallax) var(--ease-out-soft);
+}
+
+/* Velo radial de arcilla: 50 % en el centro, 39 % al 55 % y 17.5 % en el borde. */
+.hero__foto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    color-mix(in srgb, var(--clay) 50%, transparent) 0%,
+    color-mix(in srgb, var(--clay) 39%, transparent) 55%,
+    color-mix(in srgb, var(--clay) 17.5%, transparent) 100%
+  );
+}
+
+/* Título: el lockup vertical de 379 × 297, sin pasar del ancho disponible. */
+.hero__titulo {
+  margin: 0;
+  line-height: 0;
+}
+
+.hero__lockup {
+  width: 379px;
+  max-width: 100%;
+  height: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__foto img {
+    transform: none;
+    transition: none;
+  }
+}
+
+/* "VALSA viene de balsa": 48px de relleno vertical (64px desde 640px); balsa de 40 × 24px en el color
+ * del texto al 70 %, título y párrafo con 16px de aire. */
+.historia { padding-block: var(--space-12); }
+
+.historia__balsa {
+  justify-self: center;
+  width: 2.5rem;
+  height: 1.5rem;
+  color: color-mix(in srgb, var(--ink) 70%, transparent);
+}
+
+.historia__titulo { margin-top: var(--space-4); }
+
+.historia__texto {
+  margin-top: var(--space-4);
+  line-height: var(--leading-relaxed);
+}
+
+@media (min-width: 640px) {
+  .historia { padding-block: var(--space-16); }
+}
+
+/* Secciones de colecciones y destacados: fondo de página, 64px de relleno vertical (96px desde 640px). */
+.seccion-colecciones,
+.seccion-destacados { padding-block: var(--space-16); }
+
+@media (min-width: 640px) {
+  .seccion-colecciones,
+  .seccion-destacados { padding-block: var(--space-24); }
+}
+
+/* Cabecera de sección centrada: sobretítulo y h2, con 40px de aire debajo. El aire entre sobretítulo y
+ * título (12px) es propio. */
+.cabecera-seccion {
+  margin-bottom: var(--space-10);
+  text-align: center;
+}
+
+.cabecera-seccion > .tagline + * { margin-top: var(--space-3); }
+
+/* Rejilla de colecciones: 2 columnas, 3 desde 1024px, con 12px de separación. */
+.rejilla-colecciones {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.rejilla-colecciones > li { display: flex; }
+
+@media (min-width: 1024px) {
+  .rejilla-colecciones { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* Tarjeta de colección: oliva fijo (no el papel de acento) con borde de arcilla al 12 %, que pasa a
+ * arcilla en hover. Texto arcilla sobre oliva: 5.07:1. */
+.tarjeta-coleccion {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  border: 1px solid color-mix(in srgb, var(--clay) 12%, transparent);
+  background-color: var(--olive-mineral);
+  color: var(--clay);
+  text-decoration: none;
+  transition: border-color var(--duration-hover) var(--ease-out-soft);
+}
+
+.tarjeta-coleccion:hover { border-color: var(--clay); }
+
+/* Foto cuadrada (1:1) sobre papel de foto, al ras de la tarjeta. */
+.tarjeta-coleccion__foto { border-radius: 0; }
+
+/* Cuerpo: 12px de relleno (16px desde 640px); nombre en Gilda de 24px y frase de 14px. */
+.tarjeta-coleccion__cuerpo { padding: var(--space-3); }
+
+.tarjeta-coleccion__nombre {
+  font-size: var(--text-2xl);
+  line-height: var(--text-2xl--line-height);
+}
+
+.tarjeta-coleccion__frase {
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
+}
+
+@media (min-width: 640px) {
+  .tarjeta-coleccion__cuerpo { padding: var(--space-4); }
+}
+
+/* "La del collar": 80px de relleno vertical (112px desde 640px); título con interlineado de 1.375,
+ * párrafo relajado y el divisor de la balsa 40px más abajo. */
+.intro { padding-block: var(--space-20); }
+
+.intro__titulo {
+  margin-top: var(--space-3);
+  line-height: var(--leading-snug);
+}
+
+.intro__texto {
+  margin-top: var(--space-4);
+  line-height: var(--leading-relaxed);
+}
+
+.intro__divisor { margin-top: var(--space-10); }
+
+@media (min-width: 640px) {
+  .intro { padding-block: var(--space-28); }
+}
+
+/* Rejilla de destacados: la de producto (16px entre columnas, 40px entre filas), pero con 2 columnas hasta
+ * 1024px y 3 desde ahí, para que los seis destacados queden en filas completas. La rejilla base sigue
+ * como en el documento (2, 3 desde 640px y 4 desde 1024px) para la tienda. */
+@media (min-width: 640px) {
+  .rejilla-productos--portada { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1024px) {
+  .rejilla-productos--portada { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* Enlace a la tienda, centrado y 40px debajo de la rejilla. */
+.seccion-destacados__pie {
+  margin-top: var(--space-10);
+  text-align: center;
 }

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Título provisional mientras cargan los datos: portada.js lo cambia por meta.titulo_home y agrega la
+       meta description (meta.descripcion_home). Es el nombre de la marca, para que la pestaña nunca
+       quede vacía ni muestre la URL. -->
+  <title>VALSA</title>
+  <link rel="icon" href="assets/marca/valsa-favicon-v11.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/marca/favicon-180.png">
+
+  <!-- Precargas: la fuente de títulos (la única que precarga el tema) y la foto del hero, que es el
+       elemento más grande de la página. Cada ancho precarga solo la foto que va a usar (mismas
+       condiciones que el <picture> del hero). -->
+  <link rel="preload" href="assets/fuentes/gilda-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="img/portada/hero-750.jpg" as="image" fetchpriority="high" media="(max-width: 639px)">
+  <link rel="preload" href="img/portada/hero-2000.jpg" as="image" fetchpriority="high" media="(min-width: 640px)">
+
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/catalogo.css">
+</head>
+<body>
+  <!-- Salto al contenido: primer elemento enfocable; invisible hasta recibir el foco con Tab. -->
+  <a class="saltar-enlace" href="#contenido" data-texto="general.saltar"></a>
+
+  <header data-cabecera></header>
+
+  <main id="contenido">
+    <!-- 1. Hero: arcilla, foto de fondo al 40 % con velo radial y el lockup vertical como h1. -->
+    <section class="hero superficie-oscura" data-portada>
+      <div class="hero__foto">
+        <!-- Foto de portada: img/portada/hero-750.jpg por debajo de 640px (móvil, como en el tema) e
+             img/portada/hero-2000.jpg desde 640px. Para cambiarla basta con reemplazar esos dos archivos,
+             sin tocar código. Si no cargan, portada.js pone de reemplazo PROVISIONAL la foto de modelo
+             del primer collar destacado de la hoja.
+             width y height solo dan la proporción: la caja recorta la foto con object-fit: cover. -->
+        <picture>
+          <source media="(max-width: 639px)" srcset="img/portada/hero-750.jpg" width="750" height="570">
+          <img src="img/portada/hero-2000.jpg" width="2000" height="1521" alt="" fetchpriority="high" decoding="async" data-hero-foto>
+        </picture>
+      </div>
+      <h1 class="hero__titulo" data-hero-titulo>
+        <img class="hero__lockup" src="assets/marca/valsa-lockup-vertical-rosa-balsa-oliva-v11.svg" width="379" height="297" alt="" data-hero-lockup>
+      </h1>
+    </section>
+
+    <!-- 2. "VALSA viene de balsa": arena, contenedor de 480px. -->
+    <section class="historia superficie-clara" data-bloque="historia" hidden>
+      <div class="contenedor contenedor--banda contenedor--centrado">
+        <span class="balsa historia__balsa" aria-hidden="true"></span>
+        <h2 class="historia__titulo" data-texto="home.historia_titular"></h2>
+        <p class="historia__texto" data-texto="home.historia_texto"></p>
+      </div>
+    </section>
+
+    <!-- 3. Las colecciones: tarjetas desde la pestaña COLECCIONES. -->
+    <section class="seccion-colecciones" data-bloque="colecciones" aria-labelledby="colecciones-titulo" hidden>
+      <div class="contenedor">
+        <div class="cabecera-seccion">
+          <p class="tagline" data-texto="home.colecciones_eyebrow"></p>
+          <h2 id="colecciones-titulo" data-texto="home.colecciones_titular"></h2>
+        </div>
+        <ul class="rejilla-colecciones" data-colecciones></ul>
+      </div>
+    </section>
+
+    <!-- 4. "La del collar": arcilla, contenedor de 672px, con el divisor de la balsa. -->
+    <section class="intro superficie-oscura" data-bloque="intro" hidden>
+      <div class="contenedor contenedor--2xl contenedor--centrado">
+        <p class="tagline" data-texto="home.intro_eyebrow"></p>
+        <h2 class="intro__titulo" data-texto="home.intro_titular"></h2>
+        <p class="intro__texto" data-texto="home.intro_texto"></p>
+        <div class="divisor intro__divisor" aria-hidden="true"><span class="balsa"></span></div>
+      </div>
+    </section>
+
+    <!-- 5. Destacados: los collares con destacado = TRUE en PRODUCTOS, con la tarjeta de tarjeta.js. -->
+    <section class="seccion-destacados" data-bloque="destacados" aria-labelledby="destacados-titulo" hidden>
+      <div class="contenedor">
+        <div class="cabecera-seccion">
+          <p class="tagline" data-texto="home.destacados_eyebrow"></p>
+          <h2 id="destacados-titulo" data-texto="home.destacados_titular"></h2>
+        </div>
+        <div class="rejilla-productos rejilla-productos--portada" data-destacados></div>
+        <p class="seccion-destacados__pie">
+          <a class="boton boton--contorno" href="tienda.html" data-texto="home.destacados_enlace"></a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer data-pie class="superficie-oscura"></footer>
+
+  <script src="assets/js/datos.js"></script>
+  <script src="assets/js/interfaz.js"></script>
+  <script src="assets/js/tarjeta.js"></script>
+  <script src="assets/js/cabecera.js"></script>
+  <script src="assets/js/pie.js"></script>
+  <script src="assets/js/portada.js"></script>
+</body>
+</html>

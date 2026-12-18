@@ -158,6 +158,27 @@
     return /^\d{8,15}$/.test(n) ? n : '';
   }
 
+  // Fotos con respaldo (tarjetas, colecciones, hero). Una <img data-alternativa="url"> que no carga
+  // prueba la alternativa una sola vez (sin srcset). Si la que falla es una <img data-foto> sin
+  // alternativa, se quita y su caja .foto queda como bloque de color: nunca el icono de imagen rota.
+  // Se escucha en captura porque el evento error no sube por el DOM.
+  document.addEventListener('error', function (e) {
+    var img = e.target;
+    if (!img || img.tagName !== 'IMG') return;
+    var alternativa = img.getAttribute('data-alternativa');
+    if (alternativa) {
+      img.removeAttribute('data-alternativa');
+      img.removeAttribute('srcset');
+      img.removeAttribute('sizes');
+      img.src = alternativa;
+      return;
+    }
+    if (!img.hasAttribute('data-foto')) return;
+    var caja = img.parentNode;
+    img.remove();
+    if (caja && caja.classList && caja.classList.contains('foto') && !caja.querySelector('img')) caja.classList.add('foto--vacia');
+  }, true);
+
   VALSA.interfaz = {
     RAIZ: RAIZ,
     listo: listo,
