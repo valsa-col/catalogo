@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Título provisional, como en las demás páginas: el nombre de la marca, para que la pestaña nunca
+       quede vacía. legal.js lo cambia por meta.titulo_pagina con el título de la página. -->
+  <title>VALSA</title>
+  <link rel="icon" href="assets/marca/valsa-favicon-v11.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/marca/favicon-180.png">
+
+  <!-- Precarga: la fuente de títulos (la única que precarga el tema). -->
+  <link rel="preload" href="assets/fuentes/gilda-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/catalogo.css">
+</head>
+<body>
+  <!-- Salto al contenido: primer elemento enfocable; invisible hasta recibir el foco con Tab. -->
+  <a class="saltar-enlace" href="#contenido" data-texto="general.saltar"></a>
+
+  <header data-cabecera></header>
+
+  <!-- Página legal (legal.js): columna de 720px con el h1 y la fecha de TEXTOS, el texto legal y el
+       bloque de contacto. -->
+  <main id="contenido" class="pagina-legal" data-pagina-legal>
+    <article class="contenedor contenedor--legal">
+      <header class="pagina-legal__cabecera">
+        <h1 class="pagina-legal__titulo" data-texto="pagina.terminos_titulo" data-titulo-pagina></h1>
+        <p class="pagina-legal__fecha" data-texto="pagina.actualizado"></p>
+      </header>
+
+      <!-- TEXTO LEGAL APROBADO. Copia del bloque "Términos y condiciones" de docs/legales.html (de la línea
+           INICIO a la línea FIN, sin el h2 del título, que aquí es el h1 de arriba). Las palabras no se
+           reescriben ni se corrigen. Sobre ese archivo lleva estos ajustes, que hay que repetir si se
+           vuelve a copiar:
+             - sin la línea propia de "Última actualización" (la traían Términos, Privacidad y Cuidado y
+               uso): la fecha la pone pagina.actualizado, debajo del h1. En Privacidad queda "Vigente
+               desde";
+             - los títulos de sección en h2 (en el archivo son h3), para no saltar de nivel tras el h1;
+             - las menciones de otra página del sitio ("la página de Garantía"...) son enlaces;
+             - los enlaces a otros sitios abren en pestaña nueva, con rel="noopener".
+           Va sin sangría a propósito (el <pre> de PQR depende de eso). -->
+      <div class="prosa">
+<h2>1. Quiénes somos</h2>
+<p>VALSA es el nombre comercial de Valeria Aranguren Echeverri, persona natural con cédula 1.021.633.744 y NIT 1021633744-5, inscrita en la Cámara de Comercio de Bogotá con matrícula mercantil 04178925. La responsable de la tienda es Valeria Aranguren Echeverri.</p>
+<p>Domicilio y dirección de notificación judicial: Calle 119 A 57 35, Bogotá D.C. Correo de notificación judicial: valsahechoamano@gmail.com. Teléfono: +57 314 501 3448.</p>
+<p>Para atención al cliente: valsahechoamano@gmail.com y WhatsApp +57 314 501 3448.</p>
+<h2>2. Qué vendemos</h2>
+<p>Todo se hace en Colombia. Son piezas hechas a mano, una por una, así que pueden tener pequeñas diferencias de tono o tensión. Eso es parte de que sea única.</p>
+<p>En la ficha de cada pieza encuentras el material, las medidas, los cuidados y si está disponible o se hace bajo pedido.</p>
+<h2>3. Precios y envío</h2>
+<p>Los precios están en pesos colombianos y son finales: no tienen impuestos adicionales. El envío se cobra aparte y se muestra antes de que confirmes: $10.000 en Bogotá y Cundinamarca, $17.000 en el resto del país. El precio que ves en la ficha es el que pagas.</p>
+<h2>4. Cómo se hace un pedido</h2>
+<p>En la página solo manifiestas tu interés: el catálogo no cobra ni cierra la compra. La compra se perfecciona en la conversación de WhatsApp.</p>
+<ol>
+  <li>Eliges las piezas en el catálogo y envías el mensaje con las que te interesan, o nos escribes directamente por WhatsApp.</li>
+  <li>Te confirmamos la disponibilidad.</li>
+  <li>En el mismo chat te enviamos los términos, la garantía, el envío, el total y los datos para pagar.</li>
+  <li>Si estás de acuerdo, nos mandas el comprobante de pago por WhatsApp. Ahí queda cerrada la compra.</li>
+  <li>Te enviamos el acuse de recibo con el plazo de entrega, el valor exacto y la forma de pago.</li>
+</ol>
+<p>Sin comprobante no hay pedido: ninguno se confirma ni se prepara sin el pago. Tu silencio no es aceptación; si no nos confirmas, no damos el pedido por hecho. Antes de cerrarlo puedes cambiar o cancelar sin costo.</p>
+<h2>5. Pagos</h2>
+<p>No procesamos pagos en la página. Aceptamos transferencia Bancolombia, Nequi y Daviplata. El pago se coordina en la misma conversación: ahí te enviamos los datos de la cuenta y la llave de Bre-B, y nos mandas el comprobante por WhatsApp.</p>
+<p>Nunca te pedimos los datos de tu tarjeta por WhatsApp ni por ningún otro canal. Empezamos a preparar el pedido cuando el pago queda confirmado.</p>
+<h2>6. Envíos y entregas</h2>
+<p>Despachamos con <a href="https://www.envioclickpro.com.co" target="_blank" rel="noopener">EnvioClick</a> y las transportadoras que tengamos habilitadas. El plazo es de 2 a 5 días hábiles después de confirmar el pago. Si la pieza es bajo pedido, el plazo es de hasta 10 días hábiles en total: ahí caben la consecución de la pieza y el envío. Te lo decimos antes de que pagues.</p>
+<p>Si una pieza no está disponible, te avisamos de inmediato y decides: esperas una nueva fecha o te devolvemos el dinero.</p>
+<p>Si nos pasamos del plazo acordado, puedes terminar el pedido y te devolvemos todo lo que pagaste, sin descuentos, en máximo 15 días calendario.</p>
+<h2>7. Garantía</h2>
+<p>Todas nuestras piezas tienen garantía legal de dos meses desde la entrega. Está explicada completa en la <a href="garantia.html">página de Garantía</a>.</p>
+<h2>8. Retracto</h2>
+<p>En las compras a distancia puedes arrepentirte dentro de los 5 días hábiles siguientes a la entrega. Está explicado en la <a href="retracto.html">página de Derecho de retracto</a>.</p>
+<h2>9. Tus datos</h2>
+<p>Tratamos tus datos para atender el pedido, coordinar el pago, hacer la entrega y responder por la garantía y las reclamaciones. Todo está en la <a href="privacidad.html">Política de tratamiento de datos personales</a>.</p>
+<h2>10. Peticiones, quejas y reclamos</h2>
+<p>Puedes radicar una PQR por WhatsApp +57 314 501 3448 o en valsahechoamano@gmail.com. Te damos un número de radicado con fecha y hora. Cómo funciona está en la <a href="pqr.html">página de PQR</a>.</p>
+<h2>11. Tus derechos</h2>
+<p>Nada de esta página te quita los derechos que la ley te da como consumidor. Si algo aquí contradice la ley, aplica la ley. Puedes consultar tus derechos y presentar una queja ante la Superintendencia de Industria y Comercio en <a href="https://www.sic.gov.co" target="_blank" rel="noopener">https://www.sic.gov.co</a>.</p>
+<h2>12. Cambios a estos términos</h2>
+<p>Si cambiamos estos términos, publicamos la nueva versión con su fecha. Los pedidos ya confirmados se rigen por la versión que estaba publicada cuando los hiciste.</p>
+      </div>
+
+      <!-- Contacto: título, texto y botón de WhatsApp con el número de la hoja. -->
+      <section class="pagina-legal__contacto" aria-labelledby="contacto-titulo" data-contacto hidden>
+        <h2 class="pagina-legal__contacto-titulo" id="contacto-titulo" data-texto="pagina.contacto_titulo"></h2>
+        <p data-texto="pagina.contacto_texto"></p>
+        <a class="boton boton--primario" target="_blank" rel="noopener" data-whatsapp data-texto="whatsapp.boton"></a>
+      </section>
+    </article>
+  </main>
+
+  <footer data-pie class="superficie-oscura"></footer>
+
+  <script src="assets/js/datos.js"></script>
+  <script src="assets/js/interfaz.js"></script>
+  <script src="assets/js/carrito.js"></script>
+  <script src="assets/js/tarjeta.js"></script>
+  <script src="assets/js/cabecera.js"></script>
+  <script src="assets/js/pie.js"></script>
+  <script src="assets/js/legal.js"></script>
+</body>
+</html>

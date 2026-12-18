@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-18T20:09:10Z",
+  "generado": "2026-12-18T21:05:14Z",
   "archivo": "1ZSnsUowG0_ZiOiuTiUN-UqPirnrSxhrUgmWlW7w5oL0",
   "pestanas": {
     "PRODUCTOS": {
@@ -180,7 +180,32 @@
         ["ficha.foto_numero","Foto {{ number }} de {{ count }}","PROPUESTO: aria-label de cada punto de la galeria de la ficha "],
         ["meta.titulo_carrito","Tu carrito · VALSA","PROPUESTO: titulo de la pestaña del navegador en carrito.html "],
         ["tienda.desde_precio","Desde {{ valor }}","PROPUESTO: chip del filtro de precio cuando solo hay minimo "],
-        ["tienda.hasta_precio","Hasta {{ valor }}","PROPUESTO: chip del filtro de precio cuando solo hay maximo "]
+        ["tienda.hasta_precio","Hasta {{ valor }}","PROPUESTO: chip del filtro de precio cuando solo hay maximo "],
+        ["whatsapp.garantia","Garantía: dos meses desde la entrega.","PROPUESTO: linea de garantia en el mensaje de WhatsApp "],
+        ["pie.ayuda_1","Cuidado y uso","enlace 1 de la columna Ayuda del pie "],
+        ["pie.ayuda_1_url","cuidado-y-uso.html","ruta dentro del sitio "],
+        ["pie.ayuda_2","Garantía","enlace 2 de la columna Ayuda del pie "],
+        ["pie.ayuda_2_url","garantia.html","ruta dentro del sitio "],
+        ["pie.ayuda_3","Retracto","enlace 3 de la columna Ayuda del pie "],
+        ["pie.ayuda_3_url","retracto.html","ruta dentro del sitio "],
+        ["pie.ayuda_4","PQR","enlace 4 de la columna Ayuda del pie "],
+        ["pie.ayuda_4_url","pqr.html","ruta dentro del sitio "],
+        ["pie.legal_1","Términos y condiciones","enlace 1 de la columna Legal del pie "],
+        ["pie.legal_1_url","terminos.html","ruta dentro del sitio "],
+        ["pie.legal_2","Tratamiento de datos","enlace 2 de la columna Legal del pie "],
+        ["pie.legal_2_url","privacidad.html","ruta dentro del sitio "],
+        ["pie.legal_3","SIC","enlace 3 de la columna Legal del pie "],
+        ["pie.legal_3_url","https://www.sic.gov.co","URL externa: se abre en pestaña nueva "],
+        ["pagina.terminos_titulo","Términos y condiciones","h1 de terminos.html "],
+        ["pagina.privacidad_titulo","Tratamiento de datos personales","h1 de privacidad.html "],
+        ["pagina.garantia_titulo","Garantía","h1 de garantia.html "],
+        ["pagina.retracto_titulo","Derecho de retracto","h1 de retracto.html "],
+        ["pagina.pqr_titulo","Peticiones, quejas y reclamos","h1 de pqr.html "],
+        ["pagina.cuidado_titulo","Cuidado y uso","h1 de cuidado-y-uso.html "],
+        ["pagina.actualizado","Última actualización: diciembre de 2026","cierre de las paginas legales "],
+        ["pagina.contacto_titulo","¿Te queda alguna duda?","titulo del bloque de contacto al final de las paginas "],
+        ["pagina.contacto_texto","Escríbenos por WhatsApp y te respondemos.","texto del bloque de contacto "],
+        ["meta.titulo_pagina","{{ title }} · VALSA","titulo de la pestaña de las paginas legales "]
       ]
     },
     "COLECCIONES": {

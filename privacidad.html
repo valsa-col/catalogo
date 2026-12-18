@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Título provisional, como en las demás páginas: el nombre de la marca, para que la pestaña nunca
+       quede vacía. legal.js lo cambia por meta.titulo_pagina con el título de la página. -->
+  <title>VALSA</title>
+  <link rel="icon" href="assets/marca/valsa-favicon-v11.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/marca/favicon-180.png">
+
+  <!-- Precarga: la fuente de títulos (la única que precarga el tema). -->
+  <link rel="preload" href="assets/fuentes/gilda-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/catalogo.css">
+</head>
+<body>
+  <!-- Salto al contenido: primer elemento enfocable; invisible hasta recibir el foco con Tab. -->
+  <a class="saltar-enlace" href="#contenido" data-texto="general.saltar"></a>
+
+  <header data-cabecera></header>
+
+  <!-- Página legal (legal.js): columna de 720px con el h1 y la fecha de TEXTOS, el texto legal y el
+       bloque de contacto. -->
+  <main id="contenido" class="pagina-legal" data-pagina-legal>
+    <article class="contenedor contenedor--legal">
+      <header class="pagina-legal__cabecera">
+        <h1 class="pagina-legal__titulo" data-texto="pagina.privacidad_titulo" data-titulo-pagina></h1>
+        <p class="pagina-legal__fecha" data-texto="pagina.actualizado"></p>
+      </header>
+
+      <!-- TEXTO LEGAL APROBADO. Copia del bloque "Política de tratamiento de datos personales" de docs/legales.html (de la línea
+           INICIO a la línea FIN, sin el h2 del título, que aquí es el h1 de arriba). Las palabras no se
+           reescriben ni se corrigen. Sobre ese archivo lleva estos ajustes, que hay que repetir si se
+           vuelve a copiar:
+             - sin la línea propia de "Última actualización" (la traían Términos, Privacidad y Cuidado y
+               uso): la fecha la pone pagina.actualizado, debajo del h1. En Privacidad queda "Vigente
+               desde";
+             - los títulos de sección en h2 (en el archivo son h3), para no saltar de nivel tras el h1;
+             - las menciones de otra página del sitio ("la página de Garantía"...) son enlaces;
+             - los enlaces a otros sitios abren en pestaña nueva, con rel="noopener".
+           Va sin sangría a propósito (el <pre> de PQR depende de eso). -->
+      <div class="prosa">
+<p><em>Vigente desde el 18 de diciembre de 2026.</em></p>
+<h2>1. Quién responde por tus datos</h2>
+<p>Valeria Aranguren Echeverri, con cédula 1.021.633.744 y NIT 1021633744-5, domicilio en Calle 119 A 57 35, Bogotá D.C., correo valsahechoamano@gmail.com y teléfono +57 314 501 3448, es la responsable del tratamiento de tus datos personales. VALSA es su nombre comercial.</p>
+<h2>2. Qué datos recogemos</h2>
+<p>Los que nos das cuando escribes por WhatsApp para hacer un pedido: nombre, dirección de entrega, ciudad, teléfono o WhatsApp, el correo si nos lo das, el detalle de lo que compraste y el comprobante de pago.</p>
+<p>No pedimos datos sensibles (salud, religión, orientación política, datos biométricos) ni datos de niños, niñas y adolescentes.</p>
+<h2>3. Para qué los usamos</h2>
+<ul>
+  <li>Responderte cuando escribes por unas piezas, y atender el pedido cuando lo cierras: confirmarlo, alistarlo y entregarlo. Para la entrega compartimos tu nombre, dirección y teléfono con la transportadora.</li>
+  <li>Coordinar el pago, verificar el comprobante y procesar el pedido cuando el pago queda confirmado.</li>
+  <li>Responder por la garantía, el retracto, los cambios y las peticiones, quejas o reclamos.</li>
+  <li>Cumplir nuestras obligaciones contables y tributarias.</li>
+</ul>
+<p>No usamos tus datos para enviarte novedades ni publicidad. Hoy no lo hacemos. Si algún día lo hacemos, te pediremos una autorización aparte, y podrás decir que no sin que eso afecte tu compra.</p>
+<h2>4. Tu autorización</h2>
+<p>Cuando nos das tus datos para un pedido te decimos para qué los queremos y te pedimos autorización. La conversación de WhatsApp donde nos los diste queda como prueba de esa autorización.</p>
+<h2>5. Con quién los compartimos</h2>
+<p>Con la transportadora (nombre, dirección y teléfono), con el proveedor de mensajería que usamos (WhatsApp), con el proveedor del correo electrónico y con la plataforma donde está alojado el catálogo (Cloudflare Pages). Todos tratan los datos por nuestra cuenta y bajo nuestras instrucciones. No vendemos ni cedemos tu base de datos.</p>
+<p>Algunos de estos proveedores pueden almacenar información fuera de Colombia. Cuando eso pasa, exigimos que traten los datos con las condiciones que exige la ley colombiana.</p>
+<h2>6. Cuánto tiempo los guardamos</h2>
+<p>Mientras dure la relación comercial y hasta cinco años después de tu última compra, por obligaciones contables y tributarias. Cuando no los necesitemos, los eliminamos.</p>
+<h2>7. Cómo los protegemos</h2>
+<p>Solo accede a tus datos quien los necesita para atenderte. Usamos contraseñas y acceso restringido a los canales de venta, y borramos la información cuando deja de ser necesaria. Si ocurre un incidente de seguridad que ponga en riesgo tus datos, lo informamos a la Superintendencia de Industria y Comercio.</p>
+<h2>8. Tus derechos</h2>
+<p>Puedes:</p>
+<ul>
+  <li>Conocer, actualizar y rectificar tus datos.</li>
+  <li>Pedir prueba de la autorización que diste.</li>
+  <li>Pedir información sobre el uso que les hemos dado.</li>
+  <li>Revocar la autorización y pedir que los suprimamos cuando no se respeten la ley o la Constitución.</li>
+  <li>Acceder gratis a tus datos.</li>
+  <li>Presentar quejas ante la Superintendencia de Industria y Comercio.</li>
+</ul>
+<h2>9. Cómo ejercerlos</h2>
+<p>Escríbenos a valsahechoamano@gmail.com o al WhatsApp +57 314 501 3448 con tu nombre, el derecho que quieres ejercer y los hechos.</p>
+<ul>
+  <li>Consultas: respondemos en máximo 10 días hábiles. Si necesitamos más, te avisamos y sumamos hasta 5 días hábiles.</li>
+  <li>Reclamos: respondemos en máximo 15 días hábiles. Si necesitamos más, te avisamos y sumamos hasta 8 días hábiles.</li>
+</ul>
+<p>Mientras un reclamo está en trámite, dejamos la anotación "reclamo en trámite" en tu registro.</p>
+<p>El área que atiende estos temas es Valeria Aranguren Echeverri, en valsahechoamano@gmail.com.</p>
+<h2>10. Vigencia</h2>
+<p>Esta política rige desde el 18 de diciembre de 2026. La base de datos de clientes se conserva cinco años desde la última compra. Si cambiamos algo importante, te lo avisamos antes de aplicarlo.</p>
+      </div>
+
+      <!-- Contacto: título, texto y botón de WhatsApp con el número de la hoja. -->
+      <section class="pagina-legal__contacto" aria-labelledby="contacto-titulo" data-contacto hidden>
+        <h2 class="pagina-legal__contacto-titulo" id="contacto-titulo" data-texto="pagina.contacto_titulo"></h2>
+        <p data-texto="pagina.contacto_texto"></p>
+        <a class="boton boton--primario" target="_blank" rel="noopener" data-whatsapp data-texto="whatsapp.boton"></a>
+      </section>
+    </article>
+  </main>
+
+  <footer data-pie class="superficie-oscura"></footer>
+
+  <script src="assets/js/datos.js"></script>
+  <script src="assets/js/interfaz.js"></script>
+  <script src="assets/js/carrito.js"></script>
+  <script src="assets/js/tarjeta.js"></script>
+  <script src="assets/js/cabecera.js"></script>
+  <script src="assets/js/pie.js"></script>
+  <script src="assets/js/legal.js"></script>
+</body>
+</html>

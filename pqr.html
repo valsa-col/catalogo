@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Título provisional, como en las demás páginas: el nombre de la marca, para que la pestaña nunca
+       quede vacía. legal.js lo cambia por meta.titulo_pagina con el título de la página. -->
+  <title>VALSA</title>
+  <link rel="icon" href="assets/marca/valsa-favicon-v11.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/marca/favicon-180.png">
+
+  <!-- Precarga: la fuente de títulos (la única que precarga el tema). -->
+  <link rel="preload" href="assets/fuentes/gilda-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/catalogo.css">
+</head>
+<body>
+  <!-- Salto al contenido: primer elemento enfocable; invisible hasta recibir el foco con Tab. -->
+  <a class="saltar-enlace" href="#contenido" data-texto="general.saltar"></a>
+
+  <header data-cabecera></header>
+
+  <!-- Página legal (legal.js): columna de 720px con el h1 y la fecha de TEXTOS, el texto legal y el
+       bloque de contacto. -->
+  <main id="contenido" class="pagina-legal" data-pagina-legal>
+    <article class="contenedor contenedor--legal">
+      <header class="pagina-legal__cabecera">
+        <h1 class="pagina-legal__titulo" data-texto="pagina.pqr_titulo" data-titulo-pagina></h1>
+        <p class="pagina-legal__fecha" data-texto="pagina.actualizado"></p>
+      </header>
+
+      <!-- TEXTO LEGAL APROBADO. Copia del bloque "Peticiones, quejas y reclamos" de docs/legales.html (de la línea
+           INICIO a la línea FIN, sin el h2 del título, que aquí es el h1 de arriba). Las palabras no se
+           reescriben ni se corrigen. Sobre ese archivo lleva estos ajustes, que hay que repetir si se
+           vuelve a copiar:
+             - sin la línea propia de "Última actualización" (la traían Términos, Privacidad y Cuidado y
+               uso): la fecha la pone pagina.actualizado, debajo del h1. En Privacidad queda "Vigente
+               desde";
+             - los títulos de sección en h2 (en el archivo son h3), para no saltar de nivel tras el h1;
+             - las menciones de otra página del sitio ("la página de Garantía"...) son enlaces;
+             - los enlaces a otros sitios abren en pestaña nueva, con rel="noopener".
+           Va sin sangría a propósito (el <pre> de PQR depende de eso). -->
+      <div class="prosa">
+<h2>1. Para qué sirve esta página</h2>
+<p>Para que puedas pedirnos algo, quejarte o reclamar por un pedido y quede registro con número y fecha.</p>
+<h2>2. Por dónde</h2>
+<ul>
+  <li>WhatsApp +57 314 501 3448, el mismo canal donde compraste.</li>
+  <li>Correo valsahechoamano@gmail.com.</li>
+</ul>
+<p>Cualquiera de los dos sirve. No te pedimos ir a un canal distinto al que usaste para comprar.</p>
+<h2>3. Qué nos cuentas</h2>
+<p>Tu nombre y cómo contactarte, el número de pedido si lo tienes, qué pasó y qué quieres que hagamos. Si tienes fotos, mejor. No necesitas abogado ni carta formal.</p>
+<p>Si prefieres, copia este esquema, llénalo y mándalo tal cual:</p>
+<pre>Nombre completo:
+Documento:
+Teléfono o correo:
+Número de pedido (si lo tienes):
+Qué pasó:
+Qué quieres que hagamos:
+Fecha:</pre>
+<h2>4. Qué pasa después</h2>
+<ul>
+  <li>Te damos un número de radicado con la fecha y la hora en que la recibimos, por el mismo canal.</li>
+  <li>Te decimos qué sigue y en cuánto tiempo: 15 días hábiles.</li>
+  <li>Si es sobre tus datos personales, aplican los plazos de la ley: 10 días hábiles para consultas y 15 para reclamos, con las prórrogas que permite la ley.</li>
+  <li>Con el radicado puedes preguntarnos cómo va.</li>
+</ul>
+<h2>5. Qué tipo de solicitud es la tuya</h2>
+<table>
+  <thead><tr><th>Si tu solicitud es sobre</th><th>Qué hacer</th></tr></thead>
+  <tbody>
+    <tr><td>Un pedido que no llega, llegó incompleto o llegó distinto</td><td>Escríbenos con el número de pedido y fotos. Si nos pasamos del plazo acordado, puedes terminar el pedido y te devolvemos todo en máximo 15 días calendario.</td></tr>
+    <tr><td>Una falla o una pieza que no es como la describimos</td><td>Mira la <a href="garantia.html">página de Garantía</a>: son dos meses desde la entrega y el transporte de ida y de vuelta corre por nuestra cuenta.</td></tr>
+    <tr><td>Arrepentimiento de la compra</td><td>Mira la <a href="retracto.html">página de Derecho de retracto</a>: tienes 5 días hábiles desde la entrega.</td></tr>
+    <tr><td>Tus datos personales</td><td>Escríbenos a valsahechoamano@gmail.com. Consultas en 10 días hábiles, reclamos en 15.</td></tr>
+    <tr><td>Un pago o un comprobante</td><td>Escríbenos de inmediato con el comprobante. Si pagaste con tarjeta o medio electrónico, tienes 5 días hábiles para la queja y la reversión del pago.</td></tr>
+  </tbody>
+</table>
+<h2>6. Si no te gusta nuestra respuesta</h2>
+<p>Puedes acudir a la Superintendencia de Industria y Comercio. Para eso la ley pide que primero nos hayas reclamado a nosotros. Ahí puedes presentar tu petición: <a href="https://www.sic.gov.co" target="_blank" rel="noopener">https://www.sic.gov.co</a>.</p>
+<h2>7. Nuestro registro</h2>
+<p>Guardamos copia de cada PQR y de su respuesta.</p>
+      </div>
+
+      <!-- Contacto: título, texto y botón de WhatsApp con el número de la hoja. -->
+      <section class="pagina-legal__contacto" aria-labelledby="contacto-titulo" data-contacto hidden>
+        <h2 class="pagina-legal__contacto-titulo" id="contacto-titulo" data-texto="pagina.contacto_titulo"></h2>
+        <p data-texto="pagina.contacto_texto"></p>
+        <a class="boton boton--primario" target="_blank" rel="noopener" data-whatsapp data-texto="whatsapp.boton"></a>
+      </section>
+    </article>
+  </main>
+
+  <footer data-pie class="superficie-oscura"></footer>
+
+  <script src="assets/js/datos.js"></script>
+  <script src="assets/js/interfaz.js"></script>
+  <script src="assets/js/carrito.js"></script>
+  <script src="assets/js/tarjeta.js"></script>
+  <script src="assets/js/cabecera.js"></script>
+  <script src="assets/js/pie.js"></script>
+  <script src="assets/js/legal.js"></script>
+</body>
+</html>

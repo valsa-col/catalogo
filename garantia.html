@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Título provisional, como en las demás páginas: el nombre de la marca, para que la pestaña nunca
+       quede vacía. legal.js lo cambia por meta.titulo_pagina con el título de la página. -->
+  <title>VALSA</title>
+  <link rel="icon" href="assets/marca/valsa-favicon-v11.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/marca/favicon-180.png">
+
+  <!-- Precarga: la fuente de títulos (la única que precarga el tema). -->
+  <link rel="preload" href="assets/fuentes/gilda-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/catalogo.css">
+</head>
+<body>
+  <!-- Salto al contenido: primer elemento enfocable; invisible hasta recibir el foco con Tab. -->
+  <a class="saltar-enlace" href="#contenido" data-texto="general.saltar"></a>
+
+  <header data-cabecera></header>
+
+  <!-- Página legal (legal.js): columna de 720px con el h1 y la fecha de TEXTOS, el texto legal y el
+       bloque de contacto. -->
+  <main id="contenido" class="pagina-legal" data-pagina-legal>
+    <article class="contenedor contenedor--legal">
+      <header class="pagina-legal__cabecera">
+        <h1 class="pagina-legal__titulo" data-texto="pagina.garantia_titulo" data-titulo-pagina></h1>
+        <p class="pagina-legal__fecha" data-texto="pagina.actualizado"></p>
+      </header>
+
+      <!-- TEXTO LEGAL APROBADO. Copia del bloque "Garantía" de docs/legales.html (de la línea
+           INICIO a la línea FIN, sin el h2 del título, que aquí es el h1 de arriba). Las palabras no se
+           reescriben ni se corrigen. Sobre ese archivo lleva estos ajustes, que hay que repetir si se
+           vuelve a copiar:
+             - sin la línea propia de "Última actualización" (la traían Términos, Privacidad y Cuidado y
+               uso): la fecha la pone pagina.actualizado, debajo del h1. En Privacidad queda "Vigente
+               desde";
+             - los títulos de sección en h2 (en el archivo son h3), para no saltar de nivel tras el h1;
+             - las menciones de otra página del sitio ("la página de Garantía"...) son enlaces;
+             - los enlaces a otros sitios abren en pestaña nueva, con rel="noopener".
+           Va sin sangría a propósito (el <pre> de PQR depende de eso). -->
+      <div class="prosa">
+<h2>1. Qué es</h2>
+<p>Toda pieza que vendemos tiene garantía legal. Significa que respondemos por su calidad, su idoneidad, su seguridad, su buen estado y porque sea como la describimos. La garantía no cuesta nada aparte: ya está incluida en el precio.</p>
+<h2>2. Cuánto dura</h2>
+<p>Dos meses desde que recibes la pieza. Si cambiamos la pieza por otra, el plazo vuelve a correr desde la nueva entrega. Si cambiamos una parte, esa parte tiene su propia garantía. Mientras la pieza está con nosotros por garantía, el plazo se pausa.</p>
+<p>El plazo de dos meses se informa en la conversación antes de que pagues, y lo aceptas cuando confirmas el pedido.</p>
+<h2>3. Qué cubre</h2>
+<ul>
+  <li>Defectos de fabricación, armado o de materiales.</li>
+  <li>Que la pieza no corresponda a lo que informamos: material, medidas, color o acabado.</li>
+  <li>La reparación gratuita, incluido el transporte de ida y de vuelta.</li>
+</ul>
+<p>Si la pieza no se puede reparar, la cambiamos por otra igual o te devolvemos el dinero. Si la misma falla se repite, tú eliges: otra reparación, el cambio o la devolución.</p>
+<p>Cuando la garantía aplica, nosotros asumimos el transporte de ida y de vuelta, sin costo para ti: el envío de la pieza a nosotros y el reenvío de la pieza reparada o nueva a tu ciudad. Lo despachamos con <a href="https://www.envioclickpro.com.co" target="_blank" rel="noopener">EnvioClick</a>.</p>
+<h2>4. Qué no cubre</h2>
+<p>Solo lo que la ley permite excluir: fuerza mayor o caso fortuito, hecho de un tercero, uso indebido de la pieza y no seguir las instrucciones de uso y cuidado. En esos casos tenemos que probar que esa causa produjo la falla.</p>
+<p>Estos son los cuidados de la pieza y son sus instrucciones de uso:</p>
+<ul>
+  <li>Ponte la pieza de última, después del perfume y la crema.</li>
+  <li>Quítatela antes de bañarte, dormir o hacer ejercicio.</li>
+  <li>Evita el agua, el cloro, el sudor y los productos de limpieza. Si se moja, sécala con un paño suave.</li>
+  <li>Guárdala en su bolsa, sola, sin enredarla con otras piezas.</li>
+  <li>No la jales ni la fuerces: la mostacilla y el hilo no perdonan los tirones.</li>
+</ul>
+<p>Los cierres y herrajes son de acero. Con humedad, sudor, perfume, crema o cloro pueden oscurecerse o perder el acabado: eso es desgaste por uso, no un defecto de fabricación.</p>
+<h2>5. Cómo hacerla efectiva</h2>
+<p>Escríbenos al WhatsApp +57 314 501 3448 o a valsahechoamano@gmail.com con tu nombre, el número de pedido, fotos de la pieza y qué está pasando. Te respondemos con las instrucciones y te decimos cómo enviarla.</p>
+<p>No necesitas la factura: con tu nombre o el número de pedido encontramos la compra. Te damos constancia de recibo de la pieza y, cuando la devolvemos, constancia de la reparación.</p>
+<h2>6. Cuánto tarda</h2>
+<p>Cuando recibimos la pieza te confirmamos el diagnóstico en 5 días hábiles y la reparación o el cambio en 15 días hábiles.</p>
+<h2>7. Si no estás de acuerdo</h2>
+<p>Puedes radicar una PQR, que está en la <a href="pqr.html">página de PQR</a>, y si no se resuelve acudir a la Superintendencia de Industria y Comercio en <a href="https://www.sic.gov.co" target="_blank" rel="noopener">https://www.sic.gov.co</a>. Las demandas para hacer efectiva la garantía deben presentarse dentro del año siguiente al vencimiento de la garantía.</p>
+      </div>
+
+      <!-- Contacto: título, texto y botón de WhatsApp con el número de la hoja. -->
+      <section class="pagina-legal__contacto" aria-labelledby="contacto-titulo" data-contacto hidden>
+        <h2 class="pagina-legal__contacto-titulo" id="contacto-titulo" data-texto="pagina.contacto_titulo"></h2>
+        <p data-texto="pagina.contacto_texto"></p>
+        <a class="boton boton--primario" target="_blank" rel="noopener" data-whatsapp data-texto="whatsapp.boton"></a>
+      </section>
+    </article>
+  </main>
+
+  <footer data-pie class="superficie-oscura"></footer>
+
+  <script src="assets/js/datos.js"></script>
+  <script src="assets/js/interfaz.js"></script>
+  <script src="assets/js/carrito.js"></script>
+  <script src="assets/js/tarjeta.js"></script>
+  <script src="assets/js/cabecera.js"></script>
+  <script src="assets/js/pie.js"></script>
+  <script src="assets/js/legal.js"></script>
+</body>
+</html>

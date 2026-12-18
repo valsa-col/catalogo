@@ -9,8 +9,9 @@
  * ============================================================================================= */
 
 /* Anchos más angostos del contenedor de sección (el base, de 1152px, está en base.css). */
+.contenedor--legal { --contenedor-ancho: 45rem; }                 /* 720px: páginas legales (sección 9) */
 .contenedor--2xl { --contenedor-ancho: var(--container-2xl); }   /* 672px: "La del collar" */
-.contenedor--xl { --contenedor-ancho: var(--container-xl); }     /* 576px: páginas legales */
+.contenedor--xl { --contenedor-ancho: var(--container-xl); }     /* 576px: la columna legal del tema, sin uso */
 .contenedor--banda { --contenedor-ancho: var(--container-band); } /* 480px: "VALSA viene de balsa" */
 .contenedor--md { --contenedor-ancho: var(--container-md); }     /* 448px: newsletter */
 
@@ -926,16 +927,32 @@
 
 /* =============================================================================================
  * Pie (assets/js/pie.js)
- * Bloques en rejilla (1, 2 y 4 columnas) y barra inferior, sin franja encima. Va sobre el fondo de
- * página; con .superficie-oscura, en arcilla con el texto en rosa y la barra inferior en crema.
+ * Bloques en rejilla (1 columna en móvil, 2 desde 640px y 4 desde 768px) y barra inferior, sin franja
+ * encima. Va sobre el fondo de página; con .superficie-oscura, en arcilla con el texto en rosa y la
+ * barra inferior en crema.
+ * Texto del pie a 16px (el tema usa 14px; se subió para que se lea en escritorio). Enlaces, párrafos y
+ * frase comparten tamaño e interlineado, así la primera línea de cada columna queda a la misma altura.
  * ============================================================================================= */
 
-.pie { color: var(--ink); }
+.pie {
+  --pie-texto: var(--text-base);
+  --pie-interlineado: var(--text-base--line-height);
+  color: var(--ink);
+}
 
-/* Rejilla de bloques: 64px de relleno vertical y 48px de separación. */
+/* Rejilla de bloques: 64px de relleno vertical, columnas alineadas por arriba.
+ *   - Móvil: una columna, 48px entre bloques. Desde 640px: dos columnas iguales.
+ *   - Desde 768px: cuatro columnas del ancho de su contenido (auto), con separación fija, y el bloque de
+ *     las cuatro centrado en la fila del pie (justify-content). Así no queda hueco a la derecha del texto
+ *     de Ayuda y de Legal: entre una columna y la siguiente solo está la separación. Tienda lleva 280px
+ *     de ancho máximo: su párrafo de envío queda en tres líneas a 16px sin estirarse (con 240px eran
+ *     cuatro). Si las cuatro no caben, ceden la frase de marca y Tienda; los enlaces y el teléfono no
+ *     se parten (white-space: nowrap, más abajo).
+ *   - Separación: 40px de 768px a 1023px (con el texto a 15px) y 64px desde 1024px. */
 .pie__rejilla {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+  align-items: start;
   gap: var(--space-12);
   padding-block: var(--space-16);
 }
@@ -944,22 +961,40 @@
   .pie__rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-@media (min-width: 1024px) {
-  .pie__rejilla { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (min-width: 768px) {
+  .pie__rejilla {
+    grid-template-columns: repeat(4, auto);
+    justify-content: center;
+    column-gap: var(--space-10);
+  }
+
+  .pie__bloque--tienda { max-width: 17.5rem; }
 }
 
-/* Lockup horizontal: 44px de alto (56px desde 640px). */
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .pie { --pie-texto: 0.9375rem; }
+}
+
+@media (min-width: 1024px) {
+  .pie__rejilla { column-gap: var(--space-16); }
+}
+
+/* Lockup horizontal: 44px de alto (56px desde 640px). En una columna más angosta que el lockup se
+ * achica sin deformarse, pegado a la izquierda. */
 .pie__logo {
   width: auto;
+  max-width: 100%;
   height: var(--footer-logo-height);
+  object-fit: contain;
+  object-position: left center;
 }
 
-/* Frase de marca: 14px, interlineado relajado, 320px de ancho máximo. */
+/* Frase de marca: 16px, 320px de ancho máximo. */
 .pie__frase {
   max-width: 20rem;
   margin-top: var(--space-4);
-  font-size: var(--text-sm);
-  line-height: var(--leading-relaxed);
+  font-size: var(--pie-texto);
+  line-height: var(--pie-interlineado);
 }
 
 /* Redes: círculo con borde del texto al 25 %, 8px de relleno e icono de 16px. */
@@ -975,8 +1010,8 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  font-size: var(--text-sm);
-  line-height: var(--text-sm--line-height);
+  font-size: var(--pie-texto);
+  line-height: var(--pie-interlineado);
   text-decoration: none;
 }
 
@@ -997,6 +1032,9 @@
   color: var(--pie-red-hover);
 }
 
+/* El número no se parte en dos líneas. */
+.pie__red-texto { white-space: nowrap; }
+
 .pie__red:hover .pie__red-texto { text-decoration: underline; }
 
 /* Foco de las redes: el anillo rodea el círculo del icono (redondo, 2px de separación) en vez de la caja
@@ -1013,16 +1051,32 @@
 /* Encabezado de columna en estilo sobretítulo, con 16px de aire debajo. */
 .pie__titulo { margin-bottom: var(--space-4); }
 
-/* Texto de un bloque (puede traer HTML de la hoja): 14px, párrafos separados 8px, enlaces de 14px. */
+/* Texto de un bloque (puede traer HTML de la hoja): 16px, párrafos separados 12px. */
 .pie__texto {
-  font-size: var(--text-sm);
-  line-height: var(--leading-relaxed);
+  font-size: var(--pie-texto);
+  line-height: var(--pie-interlineado);
 }
 
-.pie__texto > * + * { margin-top: var(--space-2); }
+.pie__texto > * + * { margin-top: var(--space-3); }
 
 .pie__texto a { text-decoration: none; }
 .pie__texto a:hover { text-decoration: underline; }
+
+/* Lista de enlaces de Ayuda y Legal: 16px, separados 16px; en hover se subrayan con 4px de separación. */
+.pie__enlaces {
+  display: grid;
+  gap: var(--space-4);
+  font-size: var(--pie-texto);
+  line-height: var(--pie-interlineado);
+}
+
+.pie__enlaces a {
+  text-decoration: none;
+  white-space: nowrap; /* un enlace no se parte: la columna mide lo que su enlace más largo */
+}
+.pie__enlaces a:hover,
+.pie__enlaces a:focus-visible,
+.pie__enlaces a[aria-current="page"] { text-decoration: underline; }
 
 /* Barra inferior: una línea de 12px centrada, 24 × 16px de relleno y un filete arriba. */
 .pie__barra {
@@ -1046,7 +1100,8 @@
 .pie.superficie-oscura .pie__red { --pie-red-hover: var(--acento-sobre-arcilla); }
 
 .pie.superficie-oscura .pie__red:hover,
-.pie.superficie-oscura .pie__texto a:hover { color: var(--acento-sobre-arcilla); }
+.pie.superficie-oscura .pie__texto a:hover,
+.pie.superficie-oscura .pie__enlaces a:hover { color: var(--acento-sobre-arcilla); }
 
 .pie.superficie-oscura .pie__barra {
   border-top-color: color-mix(in srgb, var(--rose-te) 20%, transparent);
@@ -1851,4 +1906,185 @@
 .coleccion__volver {
   padding-bottom: var(--space-16);
   text-align: center;
+}
+
+/* =============================================================================================
+ * Páginas legales (terminos.html, privacidad.html, garantia.html, retracto.html, pqr.html y
+ * cuidado-y-uso.html; assets/js/legal.js)
+ * Una columna de 720px centrada sobre el fondo de página: título de 36px centrado con la fecha y un
+ * filete debajo, el texto legal en .prosa y, al final, el bloque de contacto.
+ * ============================================================================================= */
+
+.pagina-legal {
+  padding-block: var(--space-12) var(--space-20);
+}
+
+@media (min-width: 640px) {
+  .pagina-legal { padding-top: var(--space-16); }
+}
+
+/* Cabecera de la página: título de 36px en todos los anchos (como el tema), la fecha a 14px y un
+ * filete debajo que la separa del texto. */
+.pagina-legal__cabecera {
+  padding-bottom: var(--space-8);
+  margin-bottom: var(--space-10);
+  border-bottom: 1px solid var(--color-border);
+  text-align: center;
+}
+
+.pagina-legal__titulo {
+  font-size: var(--text-4xl);
+  line-height: var(--text-4xl--line-height);
+}
+
+.pagina-legal__fecha {
+  margin-top: var(--space-3);
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
+}
+
+/* Contacto al final: caja en crema suave, centrada, con título de 24px, texto y botón. */
+.pagina-legal__contacto {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  margin-top: var(--space-16);
+  padding: var(--space-10) var(--space-6);
+  border-radius: var(--radius-md);
+  background-color: var(--page-soft);
+  text-align: center;
+}
+
+.pagina-legal__contacto-titulo {
+  font-size: var(--text-2xl);
+  line-height: var(--text-2xl--line-height);
+}
+
+/* =============================================================================================
+ * Prosa: texto largo escrito en HTML (hoy, el de las páginas legales)
+ * Cuerpo de 17px (el del tema; no tiene token) con interlineado amplio. Párrafos, listas, h2 y h3,
+ * enlaces, tablas y bloques <pre>. Ningún elemento puede salirse de la columna en móvil.
+ * ============================================================================================= */
+
+.prosa {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  overflow-wrap: break-word;
+}
+
+/* Aire entre bloques: 16px; listas y tablas también. */
+.prosa > * + * { margin-top: var(--space-4); }
+
+/* h2 (cada sección): 24px con un filete encima, como el tema; queda por debajo del h1 de 36px. h3 (un
+ * subtítulo dentro de una sección): 20px, sin filete. Más aire antes de cada título que después. */
+.prosa h2 {
+  margin-top: var(--space-10);
+  padding-top: var(--space-8);
+  border-top: 1px solid var(--color-border);
+  font-size: var(--text-2xl);
+  line-height: var(--text-2xl--line-height);
+}
+
+.prosa h3 {
+  margin-top: var(--space-8);
+  font-size: var(--text-xl);
+  line-height: var(--text-xl--line-height);
+}
+
+.prosa > :first-child { margin-top: 0; }
+
+/* Si el texto empieza con un h2, el filete de la cabecera de la página ya hace de separación. */
+.prosa > h2:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.prosa h2 + *,
+.prosa h3 + * { margin-top: var(--space-3); }
+
+/* Listas: viñetas y números con sangría, ítems separados 8px. */
+.prosa ul,
+.prosa ol { padding-left: 1.5em; }
+
+.prosa li + li { margin-top: var(--space-2); }
+
+.prosa li::marker { color: color-mix(in srgb, var(--ink) 60%, transparent); }
+
+/* Enlaces: subrayado de 1px con 4px de separación (base.css); en hover, más grueso. Las URL largas
+ * parten donde haga falta. */
+.prosa a { overflow-wrap: anywhere; }
+
+.prosa a:hover { text-decoration-thickness: 2px; }
+
+/* Tablas: a todo el ancho, 15px, filas con filete y encabezado en crema suave. */
+.prosa table {
+  width: 100%;
+  font-size: 0.9375rem;
+  line-height: var(--leading-snug);
+}
+
+.prosa th,
+.prosa td {
+  padding: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.prosa thead th {
+  background-color: var(--page-soft);
+  border-bottom-color: color-mix(in srgb, var(--clay) 35%, transparent);
+}
+
+/* Celdas: un correo o una URL larga parte donde haga falta. */
+.prosa td { overflow-wrap: anywhere; }
+
+/* Móvil: dos columnas de texto no caben en 272-327px (la tabla de PQR medía 376px y se salía). Cada
+ * fila pasa a ser un bloque: la primera celda arriba, en 500, y la segunda debajo; el encabezado queda
+ * igual de apilado, sobre crema suave. */
+@media (max-width: 639.98px) {
+  .prosa table,
+  .prosa thead,
+  .prosa tbody,
+  .prosa tr,
+  .prosa th,
+  .prosa td { display: block; }
+
+  .prosa tr {
+    padding-block: var(--space-3);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .prosa thead tr {
+    background-color: var(--page-soft);
+    border-bottom-color: color-mix(in srgb, var(--clay) 35%, transparent);
+  }
+
+  .prosa th,
+  .prosa td {
+    padding: 0 var(--space-3);
+    border: 0;
+  }
+
+  .prosa thead th { background-color: transparent; }
+
+  .prosa th:first-child,
+  .prosa td:first-child {
+    margin-bottom: var(--space-1);
+    font-weight: var(--font-weight-medium);
+  }
+}
+
+/* Bloque preformateado (el esquema para copiar de PQR): respeta los saltos de línea, pero parte las
+ * líneas largas para no desbordar en móvil. */
+.prosa pre {
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-md);
+  background-color: var(--page-soft);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: var(--text-sm);
+  line-height: var(--leading-relaxed);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }

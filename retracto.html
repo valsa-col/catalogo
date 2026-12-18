@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Título provisional, como en las demás páginas: el nombre de la marca, para que la pestaña nunca
+       quede vacía. legal.js lo cambia por meta.titulo_pagina con el título de la página. -->
+  <title>VALSA</title>
+  <link rel="icon" href="assets/marca/valsa-favicon-v11.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/marca/favicon-180.png">
+
+  <!-- Precarga: la fuente de títulos (la única que precarga el tema). -->
+  <link rel="preload" href="assets/fuentes/gilda-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/catalogo.css">
+</head>
+<body>
+  <!-- Salto al contenido: primer elemento enfocable; invisible hasta recibir el foco con Tab. -->
+  <a class="saltar-enlace" href="#contenido" data-texto="general.saltar"></a>
+
+  <header data-cabecera></header>
+
+  <!-- Página legal (legal.js): columna de 720px con el h1 y la fecha de TEXTOS, el texto legal y el
+       bloque de contacto. -->
+  <main id="contenido" class="pagina-legal" data-pagina-legal>
+    <article class="contenedor contenedor--legal">
+      <header class="pagina-legal__cabecera">
+        <h1 class="pagina-legal__titulo" data-texto="pagina.retracto_titulo" data-titulo-pagina></h1>
+        <p class="pagina-legal__fecha" data-texto="pagina.actualizado"></p>
+      </header>
+
+      <!-- TEXTO LEGAL APROBADO. Copia del bloque "Derecho de retracto" de docs/legales.html (de la línea
+           INICIO a la línea FIN, sin el h2 del título, que aquí es el h1 de arriba). Las palabras no se
+           reescriben ni se corrigen. Sobre ese archivo lleva estos ajustes, que hay que repetir si se
+           vuelve a copiar:
+             - sin la línea propia de "Última actualización" (la traían Términos, Privacidad y Cuidado y
+               uso): la fecha la pone pagina.actualizado, debajo del h1. En Privacidad queda "Vigente
+               desde";
+             - los títulos de sección en h2 (en el archivo son h3), para no saltar de nivel tras el h1;
+             - las menciones de otra página del sitio ("la página de Garantía"...) son enlaces;
+             - los enlaces a otros sitios abren en pestaña nueva, con rel="noopener".
+           Va sin sangría a propósito (el <pre> de PQR depende de eso). -->
+      <div class="prosa">
+<h2>1. Qué es</h2>
+<p>Es tu derecho a arrepentirte de una compra a distancia sin tener que explicar por qué. Aplica a todas nuestras compras, que se cierran por WhatsApp.</p>
+<h2>2. Cuánto tiempo tienes</h2>
+<p>5 días hábiles contados desde que recibes la pieza.</p>
+<h2>3. Cómo lo ejerces</h2>
+<p>Escríbenos al WhatsApp +57 314 501 3448 o a valsahechoamano@gmail.com dentro de ese plazo, con tu nombre y el número de pedido, y dinos que quieres retractarte. No necesitas carta ni formato.</p>
+<p>Devuelves la pieza por el mismo medio en que la recibiste y en las mismas condiciones. La envías a Calle 119 A 57 35, Bogotá D.C., o a la dirección que acordemos. Los costos del envío de vuelta corren por tu cuenta.</p>
+<h2>4. Cuánto te devolvemos y cuándo</h2>
+<p>Te devolvemos todo lo que pagaste, sin descuentos ni retenciones, incluido lo que pagaste por el envío. Lo hacemos en máximo 15 días calendario desde que ejerces el derecho y nos devuelves la pieza, por el medio de pago que prefieras: el mismo con el que pagaste o el que acordemos.</p>
+<h2>5. Cuándo no aplica</h2>
+<p>La ley exceptúa unos casos. Los que podrían darse aquí:</p>
+<ul>
+  <li>Piezas hechas con tus especificaciones o claramente personalizadas, por ejemplo con tu nombre grabado, una medida especial o una combinación de colores que elegiste tú.</li>
+  <li>Servicios que ya empezamos con tu acuerdo.</li>
+</ul>
+<p>Una pieza del catálogo que se hace cuando la pides no queda por fuera solo por eso: la excepción aplica cuando la pieza se hace según tus especificaciones.</p>
+<h2>6. Si pagaste con tarjeta o con un medio de pago electrónico</h2>
+<p>Además del retracto tienes la reversión del pago. Tienes 5 días hábiles desde que supiste del problema, o desde que debiste recibir la pieza, para presentarnos la queja y avisar al emisor del medio de pago. Nosotros te damos constancia de la queja con fecha y causa.</p>
+<h2>7. Retracto no es lo mismo que garantía</h2>
+<p>El retracto es arrepentimiento: la pieza está bien y aun así la devuelves. La garantía es cuando la pieza tiene una falla o no es como la describimos. En la garantía nosotros asumimos el transporte; en el retracto, el envío de vuelta lo pagas tú.</p>
+      </div>
+
+      <!-- Contacto: título, texto y botón de WhatsApp con el número de la hoja. -->
+      <section class="pagina-legal__contacto" aria-labelledby="contacto-titulo" data-contacto hidden>
+        <h2 class="pagina-legal__contacto-titulo" id="contacto-titulo" data-texto="pagina.contacto_titulo"></h2>
+        <p data-texto="pagina.contacto_texto"></p>
+        <a class="boton boton--primario" target="_blank" rel="noopener" data-whatsapp data-texto="whatsapp.boton"></a>
+      </section>
+    </article>
+  </main>
+
+  <footer data-pie class="superficie-oscura"></footer>
+
+  <script src="assets/js/datos.js"></script>
+  <script src="assets/js/interfaz.js"></script>
+  <script src="assets/js/carrito.js"></script>
+  <script src="assets/js/tarjeta.js"></script>
+  <script src="assets/js/cabecera.js"></script>
+  <script src="assets/js/pie.js"></script>
+  <script src="assets/js/legal.js"></script>
+</body>
+</html>

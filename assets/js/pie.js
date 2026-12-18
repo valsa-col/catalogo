@@ -4,10 +4,16 @@
  * VALSA.interfaz.t). No lleva ningún texto escrito.
  *
  * El pie se arma por bloques. Cada bloque es { id, orden, crear(ui, datos) -> Node | null } y la rejilla
- * los pinta de menor a mayor orden. Para agregar uno (por ejemplo Ayuda y Legal en la sección 9):
- *   VALSA.pie.agregarBloque({ id: 'ayuda', orden: 20, crear: function (ui, datos) { ... } });
- * Si el pie ya está pintado, se vuelve a pintar solo. Órdenes de esta sección: marca 10, tienda 40
- * (el tema pone Ayuda y Legal en medio).
+ * los pinta de menor a mayor orden. Para agregar uno:
+ *   VALSA.pie.agregarBloque({ id: 'otro', orden: 50, crear: function (ui, datos) { ... } });
+ * Si el pie ya está pintado, se vuelve a pintar solo. Son cuatro, en el orden del tema:
+ *   marca 10   lockup, pie.marca_texto, WhatsApp e Instagram
+ *   ayuda 20   pie.ayuda_titulo y los enlaces pie.ayuda_1 a pie.ayuda_4 (cada uno con su _url)
+ *   legal 30   pie.legal_titulo y los enlaces pie.legal_1 a pie.legal_3 (cada uno con su _url)
+ *   tienda 40  pie.tienda_titulo, pie.tienda_texto (precios) y pie.envio_nota
+ * Un enlace sin etiqueta o sin URL no se pinta. Un enlace a otro sitio (hoy solo la SIC) abre en
+ * pestaña nueva con rel="noopener"; los del sitio abren en la misma, y el de la página actual lleva
+ * aria-current="page".
  *
  * Hueco del sitio: <footer data-pie class="superficie-oscura"></footer>. Con esa clase el pie va en
  * arcilla, con el lockup y los textos en rosa (5.15:1) y la barra inferior en crema. Empieza directo,
@@ -93,7 +99,44 @@
     return bloque;
   }
 
+  // ¿La URL (ya resuelta con ui.url) es de otro sitio? Las anclas y las rutas del sitio no lo son.
+  function esExterna(href) {
+    if (!href || href.charAt(0) === '#') return false;
+    try {
+      var u = new URL(href, window.location.href);
+      return /^https?:$/.test(u.protocol) && u.origin !== window.location.origin;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  // Columna de enlaces (Ayuda y Legal): título <prefijo>_titulo y los enlaces <prefijo>_1 ... _<cuantos>,
+  // cada uno con su pareja _url. Sin título ni enlaces, el bloque no sale.
+  function bloqueEnlaces(ui, id, prefijo, cuantos) {
+    var titulo = ui.t(prefijo + '_titulo');
+    var items = [];
+    for (var i = 1; i <= cuantos; i++) {
+      var etiqueta = ui.t(prefijo + '_' + i);
+      var href = ui.url(ui.t(prefijo + '_' + i + '_url'));
+      if (!etiqueta || !href) continue;
+      var externa = esExterna(href);
+      items.push(ui.crear('li', null, ui.crear('a', {
+        href: href,
+        target: externa ? '_blank' : null,
+        rel: externa ? 'noopener' : null,
+        'aria-current': !externa && ui.esPaginaActual(href) ? 'page' : null
+      }, etiqueta)));
+    }
+    if (!titulo && !items.length) return null;
+    var bloque = ui.crear('div', { class: 'pie__bloque pie__bloque--' + id });
+    if (titulo) bloque.appendChild(ui.crear('h2', { class: 'tagline pie__titulo' }, titulo));
+    if (items.length) bloque.appendChild(ui.crear('ul', { class: 'pie__enlaces' }, items));
+    return bloque;
+  }
+
   agregarBloque({ id: 'marca', orden: 10, crear: bloqueMarca });
+  agregarBloque({ id: 'ayuda', orden: 20, crear: function (ui) { return bloqueEnlaces(ui, 'ayuda', 'pie.ayuda', 4); } });
+  agregarBloque({ id: 'legal', orden: 30, crear: function (ui) { return bloqueEnlaces(ui, 'legal', 'pie.legal', 3); } });
   agregarBloque({ id: 'tienda', orden: 40, crear: bloqueTienda });
 
   // ------------------------------------------------------------------------------------------
