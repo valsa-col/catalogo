@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-18T21:05:14Z",
+  "generado": "2026-12-18T22:01:46Z",
   "archivo": "1ZSnsUowG0_ZiOiuTiUN-UqPirnrSxhrUgmWlW7w5oL0",
   "pestanas": {
     "PRODUCTOS": {
@@ -205,7 +205,11 @@
         ["pagina.actualizado","Última actualización: diciembre de 2026","cierre de las paginas legales "],
         ["pagina.contacto_titulo","¿Te queda alguna duda?","titulo del bloque de contacto al final de las paginas "],
         ["pagina.contacto_texto","Escríbenos por WhatsApp y te respondemos.","texto del bloque de contacto "],
-        ["meta.titulo_pagina","{{ title }} · VALSA","titulo de la pestaña de las paginas legales "]
+        ["meta.titulo_pagina","{{ title }} · VALSA","titulo de la pestaña de las paginas legales "],
+        ["error.titulo","Esta página no está.","h1 de 404.html "],
+        ["error.texto","Puede que el enlace esté incompleto o que la página haya cambiado de sitio.","texto de 404.html "],
+        ["error.boton","Volver a la tienda","boton de 404.html, enlaza a tienda.html "],
+        ["meta.titulo_error","Página no encontrada · VALSA","titulo de la pestaña en 404.html "]
       ]
     },
     "COLECCIONES": {

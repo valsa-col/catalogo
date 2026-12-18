@@ -7,9 +7,9 @@ Catálogo provisional de **VALSA**, una marca colombiana de collares hechos a ma
 VALSA está construyendo su tienda en Shopify. Mientras se termina, este catálogo cumple esa función:
 muestra los collares, deja armar un carrito y cierra el pedido por WhatsApp.
 
-Es un sitio estático: HTML, CSS y JavaScript planos, sin framework, sin paso de build, sin node y sin
-backend. Lo que está en el repo es lo que se publica. Todo el sitio está en español y los precios van en
-pesos colombianos (COP).
+Es un sitio estático: HTML, CSS y JavaScript planos, sin framework, sin dependencias y sin backend. No se
+publica el repo entero: `scripts/publicar.mjs` arma la carpeta `publico/` con lo que es público (ver
+"Cómo se publica"). Todo el sitio está en español y los precios van en pesos colombianos (COP).
 
 ## Cómo funciona
 
@@ -50,6 +50,11 @@ catalogo/
 ├── README.md        este archivo
 ├── .gitignore
 ├── .gitattributes   guarda los CSV de pruebas/fixtures/ byte por byte
+├── _headers         caché y encabezados de seguridad de Cloudflare Pages
+├── 404.html         página de error para las rutas que no existen
+├── scripts/
+│   └── publicar.mjs arma publico/ para Cloudflare Pages (ver "Cómo se publica")
+├── publico/         salida del build; no está en el repo (.gitignore)
 ├── assets/
 │   ├── MANIFIESTO-marca-y-fuentes.txt   qué es cada archivo de marca y de dónde salió
 │   ├── css/         hojas de estilo del sitio
@@ -124,8 +129,54 @@ siguientes del trabajo.
 
 ## Cómo se publica
 
-El sitio se publica en **Cloudflare Pages**, conectado a la rama `main` de este repo: lo que entra a
-`main` se publica tal cual, sin paso de build.
+El sitio se publica en **Cloudflare Pages**, en https://valsa-catalogo.pages.dev (el subdominio gratuito
+de Pages; no hay dominio propio). El proyecto está conectado a la rama `main`: cada push a `main` vuelve
+a correr el build y publica solo.
+
+- **Comando de build:** `node scripts/publicar.mjs` (Node sin dependencias: no hay `package.json` ni npm).
+- **Directorio de salida:** `publico`.
+- **Rama de producción:** `main`.
+
+`scripts/publicar.mjs` borra `publico/`, la vuelve a crear y copia solo esta lista blanca:
+
+- las páginas de la raíz: `index.html`, `tienda.html`, `producto.html`, `coleccion.html`, `carrito.html`,
+  las seis legales (`terminos.html`, `privacidad.html`, `garantia.html`, `retracto.html`, `pqr.html`,
+  `cuidado-y-uso.html`) y `404.html`;
+- `_headers`, `assets/` e `img/` enteras (sin ningún `.zip`);
+- de `datos/`, solo `hoja.json`, `respaldo.json` y `fotos-locales.json`.
+
+Después lee la hoja y escribe `sitemap.xml` (portada, tienda, cada colección y cada collar, con la fecha
+del build) y `robots.txt`. El dominio de las dos sale de la constante `DOMINIO`, arriba del script.
+
+**Queda fuera:** `docs/`, `pruebas/`, `datos/fuente/` (el Excel), `scripts/`, `README.md`, `.gitignore`,
+`.gitattributes` y cualquier `.zip`. No se borran del repo: solo no se copian.
+
+**Si algo falla, no se publica nada.** Si falta un archivo de la lista blanca o la hoja no responde, el
+script termina con error y sin `publico/`, y Cloudflare deja en línea la versión anterior.
+
+Para probarlo en local, desde la raíz del repo: `node scripts/publicar.mjs` y, para verlo,
+`python3 -m http.server 8000 --directory publico`.
+
+### Pasos en Cloudflare (para Antonio)
+
+No hay dominio propio: todo se queda en el subdominio gratis de pages.dev, así que no se toca DNS, ni
+certificados, ni SSL.
+
+1. Crear la cuenta: entra a dash.cloudflare.com/sign-up y regístrate con el correo de VALSA. El plan Free
+   es gratis y no pide tarjeta.
+2. Abre el correo y confirma la cuenta, y entra al panel.
+3. Menú de la izquierda: Workers & Pages, luego Create, luego la pestaña Pages, luego Connect to Git.
+4. Autoriza GitHub si lo pide y elige el repo valsa-col/catalogo.
+5. En "Set up builds and deployments": Framework preset = None. Build command = node scripts/publicar.mjs.
+   Build output directory = publico. Deja la rama de producción en main.
+6. Ponle al proyecto el nombre valsa-catalogo. El subdominio sale de ese nombre, así que tiene que ser
+   exactamente ese para que el sitio quede en valsa-catalogo.pages.dev. Si Cloudflare avisa que ya está
+   tomado, no elijas otro a la ligera: avísame, porque cambia la constante DOMINIO y hay que volver a
+   generar el sitemap y el robots.
+7. Save and Deploy y espera el primer build, que tarda un par de minutos.
+8. Cuando termine, abre https://valsa-catalogo.pages.dev y comprueba que abre la portada.
+9. De ahí en adelante, cada push a main vuelve a correr el build y publica solo. No hay nada más que
+   configurar: el certificado de *.pages.dev lo pone Cloudflare.
 
 No se usa GitHub Pages: su política no permite alojar una tienda.
 

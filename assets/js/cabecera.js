@@ -80,8 +80,9 @@
   }
 
   // Ruta de un enlace o de la página, con "/" e "/index.html" como la misma.
+  // Ruta sin "index.html" ni ".html": Cloudflare Pages sirve /tienda.html como /tienda.
   function ruta(href) {
-    try { return new URL(href, window.location.href).pathname.replace(/\/index\.html$/, '/'); }
+    try { return new URL(href, window.location.href).pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, ''); }
     catch (e) { return null; }
   }
 

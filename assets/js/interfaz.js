@@ -119,13 +119,14 @@
     }
   }
 
-  // ¿La URL apunta a la página actual? (para aria-current). Compara ruta y consulta, sin el ancla.
+  // ¿La URL apunta a la página actual? (para aria-current). Compara ruta y consulta, sin el ancla y sin el
+  // ".html": Cloudflare Pages sirve /tienda.html como /tienda, y los enlaces de la hoja llevan la extensión.
   function esPaginaActual(href) {
     if (!href || href.charAt(0) === '#') return false;
     try {
       var u = new URL(href, window.location.href);
       var aqui = window.location;
-      var ruta = function (p) { return p.replace(/\/index\.html$/, '/'); };
+      var ruta = function (p) { return p.replace(/\/index\.html$/, '/').replace(/\.html$/, ''); };
       return u.origin === aqui.origin && ruta(u.pathname) === ruta(aqui.pathname) && u.search === aqui.search;
     } catch (e) {
       return false;

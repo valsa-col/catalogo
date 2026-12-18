@@ -1,0 +1,28 @@
+# _headers · encabezados que Cloudflare Pages pone a cada respuesta. Lo lee del directorio de salida
+# (scripts/publicar.mjs lo copia a publico/).
+# Ojo: si una ruta cumple varias reglas, recibe los encabezados de todas, y un mismo encabezado se junta
+# con comas. Por eso la regla de las fuentes va después de /assets/* y primero quita ("! Cache-Control")
+# el valor heredado: si no, las fuentes llevarían dos max-age a la vez.
+# Por qué cada caché: las fuentes no cambian (un año); las fotos cambian de vez en cuando (un mes); el CSS
+# y el JS se corrigen seguido y no llevan hash en el nombre (una hora); datos/ lo pide el JS con no-store
+# (cinco minutos); el HTML se revalida siempre, porque trae los enlaces nuevos.
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+/img/*
+  Cache-Control: public, max-age=2592000
+
+/assets/*
+  Cache-Control: public, max-age=3600
+
+/assets/fuentes/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+/datos/*
+  Cache-Control: public, max-age=300
+
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate

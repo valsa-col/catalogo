@@ -1,5 +1,9 @@
-# .gitignore del catálogo de VALSA: sitio estático sin build.
-# No se ignoran img/, datos/, assets/ ni docs/: todo eso se publica.
+# .gitignore del catálogo de VALSA: sitio estático. Lo que se publica no es el repo entero sino publico/,
+# que arma scripts/publicar.mjs con una lista blanca (ver README, "Cómo se publica").
+# No se ignoran img/, datos/, assets/ ni docs/: son parte del repo, se publiquen o no.
+
+# Carpeta de salida del build: se arma de cero en cada publicación
+publico/
 
 # Sistema operativo
 .DS_Store
