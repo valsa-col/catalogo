@@ -9,6 +9,8 @@
  * AA pide 4.5:1 para texto normal y 3:1 para texto grande (24px, o 18.66px en negrita).
  * ============================================================================================
  *
+ *   Acento activo: ARENA. Fondo de página: crema.
+ *
  *   Pareja (texto sobre fondo)                 Contraste   Normal   Grande
  *   arcilla  #653024 sobre crema  #F4EAB9        8.65:1     pasa     pasa
  *   rosa     #dca8b5 sobre crema                 1.68:1     NO       NO     solo relleno, nunca texto
@@ -16,26 +18,30 @@
  *   arena    #c09c83 sobre crema                 2.08:1     NO       NO     solo relleno, nunca texto
  *   arcilla sobre rosa  (texto de botón)         5.15:1     pasa     pasa
  *   arcilla sobre oliva (texto de botón)         5.07:1     pasa     pasa
- *   arcilla sobre arena (texto de botón)         4.16:1     NO       pasa   ver nota 1
+ *   arcilla sobre arena (texto de botón)         4.16:1     NO       pasa   no se usa: ver ajuste 1
  *   oliva sobre arcilla (texto sobre oscuro)     5.07:1     pasa     pasa
  *   crema sobre arcilla (texto sobre oscuro)     8.65:1     pasa     pasa
  *
  *   Otras parejas que usa el diseño:
- *   rosa sobre arcilla (acento en la cabecera)   5.15:1     pasa     pasa
- *   arena sobre arcilla (acento en la cabecera)  4.16:1     NO       pasa   ver nota 2
+ *   arena sobre arcilla                          4.16:1     NO       pasa   no se usa: ver ajuste 2
  *   crema sobre arcilla suave #703629 (hover)    7.70:1     pasa     pasa
- *   arcilla texto #55281e sobre arena            4.87:1     pasa     pasa
  *   destructivo #770005 sobre crema              9.69:1     pasa     pasa
  *   arcilla sobre crema suave #faf4dc (campos)   9.51:1     pasa     pasa
  *
+ *   Ajustes aplicados por tener el acento en arena:
+ *   1. Texto sobre relleno de acento (botones de acento, insignia de bajo pedido):
+ *      --texto-sobre-acento: #55281e (--clay-text) sobre arena   4.87:1   pasa   pasa
+ *   2. Acento como detalle sobre arcilla (hover de enlaces de la cabecera):
+ *      --acento-sobre-arcilla: #d1b4a0 (--arena-soft) sobre arcilla   5.37:1   pasa   pasa
+ *   Si el acento vuelve a rosa u oliva, el ajuste 1 puede quedarse (#55281e da 6.04:1 sobre rosa y
+ *   5.94:1 sobre oliva) y el ajuste 2 vuelve a var(--accent).
+ *
+ *   Borde de un control (WCAG 1.4.11 pide 3:1):
+ *   borde de campos, desplegables y cuadros de color: arcilla al 60 % sobre crema (#9e7a60)
+ *                                                 3.20:1     pasa (antes, al 25 %: 1.53:1)
+ *
  *   Regla: sobre crema el único color de texto es el arcilla. Los acentos son rellenos con texto arcilla
  *   encima, o detalles sobre arcilla.
- *
- *   Nota 1. Con el acento en arena, el texto pequeño sobre el relleno de acento (botones, insignia) no
- *   llega a AA. Ajuste propuesto, sin aplicar: --texto-sobre-acento: var(--clay-text) (4.87:1).
- *   Nota 2. Con el acento en arena, un detalle de acento como texto sobre arcilla (hover de enlaces) no
- *   llega a AA. Ajuste propuesto, sin aplicar: --acento-sobre-arcilla: var(--arena-soft) (5.37:1).
- *   Con el acento en rosa (el activo) o en oliva no hace falta ningún ajuste.
  */
 
 /* --------------------------------------------------------------------------------------------
@@ -94,11 +100,12 @@
   --acento-arena-suave: var(--arena-soft);
 
   /* El acento del sitio. Cambiando esta línea cambia todo el sitio (rosa, oliva o arena). */
-  --acento: var(--acento-rosa);
+  --acento: var(--acento-arena);
 
   --accent: var(--acento);                /* nombre del documento; los componentes usan este */
-  --texto-sobre-acento: var(--clay);      /* con arena: var(--clay-text), ver nota 1 */
-  --acento-sobre-arcilla: var(--accent);  /* con arena: var(--arena-soft), ver nota 2 */
+  --texto-sobre-acento: var(--clay-text);     /* #55281e: 4.87:1 sobre arena (ajuste 1) */
+  --acento-sobre-arcilla: var(--arena-soft);  /* #d1b4a0: 5.37:1 sobre arcilla (ajuste 2); con
+                                                 rosa u oliva vuelve a var(--accent) */
 
   /* ------------------------------------------------------------------------------------------
    * Papeles de página
@@ -116,7 +123,7 @@
   --color-foreground: var(--clay);
   --color-secondary: var(--page-soft);
   --color-border: color-mix(in srgb, var(--clay) 18%, transparent);
-  --color-input: color-mix(in srgb, var(--clay) 25%, transparent);
+  --color-input: color-mix(in srgb, var(--clay) 60%, transparent); /* 3.20:1 sobre crema; el tema usa 25 % */
   --color-ring: var(--clay);
   --color-overlay: rgb(0 0 0 / 0.8);
 

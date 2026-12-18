@@ -1,0 +1,641 @@
+/*
+ * catalogo.css · componentes del catálogo de VALSA. Medidas y estados de docs/referencia-diseno.md
+ * (secciones 2 y 3). Necesita tokens.css y base.css cargados antes.
+ * Puntos de quiebre del documento: 640px y 1024px, siempre min-width (móvil primero).
+ */
+
+/* =============================================================================================
+ * Contenedores
+ * ============================================================================================= */
+
+/* Anchos más angostos del contenedor de sección (el base, de 1152px, está en base.css). */
+.contenedor--2xl { --contenedor-ancho: var(--container-2xl); }   /* 672px: "La del collar" */
+.contenedor--xl { --contenedor-ancho: var(--container-xl); }     /* 576px: páginas legales */
+.contenedor--banda { --contenedor-ancho: var(--container-band); } /* 480px: "VALSA viene de balsa" */
+.contenedor--md { --contenedor-ancho: var(--container-md); }     /* 448px: newsletter */
+
+/* Texto centrado dentro del contenedor. */
+.contenedor--centrado { text-align: center; }
+
+/* Un hijo del contenedor que ocupa todo el ancho. */
+.contenedor > .ancho-completo { grid-column: 1 / -1; }
+
+/* Fila de cabecera y pie: máximo 1152px, centrada, con 16px de relleno lateral. */
+.ancho-pagina {
+  max-width: var(--page-width);
+  margin-inline: auto;
+  padding-inline: var(--page-margin);
+}
+
+/* =============================================================================================
+ * Texto
+ * ============================================================================================= */
+
+/* Sobretítulo: DM Sans 500 en mayúsculas, 11.5px, tracking 0.42em. */
+.tagline {
+  font-family: var(--font-sans);
+  font-size: var(--tagline-size);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.4;
+  letter-spacing: var(--tracking-tagline);
+  text-transform: uppercase;
+}
+
+/* Mensaje de estado de 14px (por ejemplo "{título} está en tu carrito"). */
+.mensaje {
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
+}
+
+/* Mensaje de error, en el color destructivo. Solo sobre fondos claros. */
+.mensaje--error { color: var(--color-destructive); }
+
+/* =============================================================================================
+ * Iconos y balsa
+ * ============================================================================================= */
+
+/* Icono de trazo pintado en currentColor con una máscara. 20px por defecto. */
+.icono {
+  display: inline-block;
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  background-color: currentColor;
+  -webkit-mask: var(--icono-mascara) center / contain no-repeat;
+  mask: var(--icono-mascara) center / contain no-repeat;
+}
+
+.icono--bolsa { --icono-mascara: url("../marca/iconos/icon-bag.svg"); }
+.icono--mas { --icono-mascara: url("../marca/iconos/icon-plus.svg"); }
+.icono--cerrar { --icono-mascara: url("../marca/iconos/icon-close.svg"); }
+.icono--menu { --icono-mascara: url("../marca/iconos/icon-menu.svg"); }
+.icono--abajo { --icono-mascara: url("../marca/iconos/icon-chevron-down.svg"); }
+.icono--izquierda { --icono-mascara: url("../marca/iconos/icon-chevron-left.svg"); }
+.icono--derecha { --icono-mascara: url("../marca/iconos/icon-chevron-right.svg"); }
+.icono--papelera { --icono-mascara: url("../marca/iconos/icon-trash.svg"); }
+.icono--whatsapp { --icono-mascara: url("../marca/iconos/icon-whatsapp.svg"); }
+.icono--instagram { --icono-mascara: url("../marca/iconos/icon-instagram.svg"); }
+.icono--correo { --icono-mascara: url("../marca/iconos/icon-mail.svg"); }
+
+/* Silueta de la balsa en el color del texto (32 × 20px por defecto). */
+.balsa {
+  display: inline-block;
+  flex: none;
+  width: 2rem;
+  height: 1.25rem;
+  background-color: currentColor;
+  -webkit-mask: url("../marca/balsa.svg") center / contain no-repeat;
+  mask: url("../marca/balsa.svg") center / contain no-repeat;
+}
+
+/* Divisor: línea, balsa y línea, en el color del texto. Líneas de 64px (112px desde 640px) al 25 %. */
+.divisor {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+}
+
+.divisor::before,
+.divisor::after {
+  content: "";
+  width: 4rem;
+  height: 1px;
+  background-color: currentColor;
+  opacity: 0.25;
+}
+
+@media (min-width: 640px) {
+  .divisor::before,
+  .divisor::after { width: 7rem; }
+}
+
+/* Divisor que cierra la ficha antes del pie: 48px de relleno y el color del texto al 40 %. */
+.divisor--seccion {
+  padding-block: var(--space-12);
+  color: color-mix(in srgb, var(--ink) 40%, transparent);
+}
+
+/* =============================================================================================
+ * Botones
+ * ============================================================================================= */
+
+/* Base: 40px de alto, DM Sans 14px 500, radio 8px. */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 2.5rem;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--text-sm--line-height);
+  letter-spacing: var(--tracking-wide);
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color var(--duration-hover) var(--ease-out-soft),
+    border-color var(--duration-hover) var(--ease-out-soft),
+    color var(--duration-hover) var(--ease-out-soft);
+}
+
+.boton .icono { width: 1rem; height: 1rem; }
+
+/* Deshabilitado: opacidad 0.5 y cursor de no permitido. */
+.boton:disabled,
+.boton[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Primario: relleno de arcilla con texto en el color de página; hover en arcilla suave. */
+.boton--primario {
+  background-color: var(--clay);
+  border-color: var(--clay);
+  color: var(--on-clay);
+}
+
+.boton--primario:hover:not(:disabled, [aria-disabled="true"]) {
+  background-color: var(--clay-soft);
+  border-color: var(--clay-soft);
+}
+
+/* Contorno: borde de arcilla; en hover se rellena de arcilla. */
+.boton--contorno {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.boton--contorno:hover:not(:disabled, [aria-disabled="true"]) {
+  background-color: var(--clay);
+  border-color: var(--clay);
+  color: var(--on-clay);
+}
+
+/* Botón de la tarjeta: 36px, a todo el ancho, borde del texto al 25 %; en hover se rellena de arcilla. */
+.boton--tarjeta {
+  width: 100%;
+  min-height: 2.25rem;
+  border-color: color-mix(in srgb, var(--ink) 25%, transparent);
+  color: var(--ink);
+}
+
+.boton--tarjeta:hover:not(:disabled, [aria-disabled="true"]) {
+  background-color: var(--clay);
+  border-color: var(--clay);
+  color: var(--on-clay);
+}
+
+/* Relleno de acento con texto arcilla (papel --accent del documento); en hover pasa a arcilla. */
+.boton--acento {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--texto-sobre-acento);
+}
+
+.boton--acento:hover:not(:disabled, [aria-disabled="true"]) {
+  background-color: var(--clay);
+  border-color: var(--clay);
+  color: var(--on-clay);
+}
+
+/* Grande: el de la ficha ("Agregar al carrito"), relleno de 14 × 32px y sombra suave. */
+.boton--grande {
+  padding: var(--space-3-5) var(--space-8);
+  box-shadow: var(--shadow-sm);
+}
+
+/* A todo el ancho ("Ir a pagar"). */
+.boton--ancho { width: 100%; }
+
+/* Botón de icono: círculo de 40px (icono de 20px) con área táctil de 44px. */
+.boton-icono {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: var(--space-2-5);
+  border-radius: var(--radius-full);
+  color: var(--ink);
+  text-decoration: none;
+  transition: background-color var(--duration-hover) var(--ease-out-soft);
+}
+
+.boton-icono::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  transform: translate(-50%, -50%);
+}
+
+.boton-icono:hover:not(:disabled, [aria-disabled="true"]) {
+  background-color: var(--color-secondary);
+}
+
+.boton-icono:disabled,
+.boton-icono[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Chip de filtro activo: recuadro de arcilla con texto de 12px y una ×; hover en arcilla suave. */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  padding: var(--space-1) var(--space-2-5);
+  background-color: var(--clay);
+  color: var(--on-clay);
+  font-size: var(--text-xs);
+  line-height: var(--text-xs--line-height);
+  transition: background-color var(--duration-hover) var(--ease-out-soft);
+}
+
+.chip .icono { width: 0.75rem; height: 0.75rem; }
+
+.chip:hover:not(:disabled) { background-color: var(--clay-soft); }
+
+/* =============================================================================================
+ * Fotos
+ * ============================================================================================= */
+
+/* Bloque de foto con proporción fija (4:5) sobre papel de foto; la imagen lo cubre. */
+.foto {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-sm);
+  background-color: var(--paper-foto);
+}
+
+.foto > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Foto cuadrada (1:1): solo las tarjetas de colección. */
+.foto--cuadrada { aspect-ratio: 1; }
+
+/* Sin foto: bloque de color, nunca el icono de imagen rota. */
+.foto--vacia { background-color: var(--arena-soft); }
+
+/* Insignia sobre la foto: esquina superior izquierda, 10.4px en mayúsculas, radio 0. */
+.insignia {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  z-index: 1;
+  padding: var(--space-1) var(--space-2-5);
+  font-size: var(--text-2xs);
+  line-height: 1.2;
+  letter-spacing: var(--tracking-badge);
+  text-transform: uppercase;
+}
+
+/* Bajo pedido: relleno de acento con texto arcilla (como "Última unidad" en el tema). */
+.insignia--bajo-pedido {
+  background-color: var(--accent);
+  color: var(--texto-sobre-acento);
+}
+
+/* Agotado: relleno de arcilla con texto en el color de página. */
+.insignia--agotado {
+  background-color: var(--clay);
+  color: var(--on-clay);
+}
+
+/* =============================================================================================
+ * Tarjeta de producto y rejilla
+ * ============================================================================================= */
+
+/* Tarjeta: foto 4:5, fila de información y botón "Agregar". */
+.tarjeta-producto {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.tarjeta-producto__enlace {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Segunda foto: encima de la primera, entra con un fundido solo si el dispositivo tiene hover. */
+.tarjeta-producto__foto-2 {
+  opacity: 0;
+  transition: opacity var(--duration-card-swap) var(--ease-out-soft);
+}
+
+@media (hover: hover) {
+  .tarjeta-producto:hover .tarjeta-producto__foto-2 { opacity: 1; }
+}
+
+/* Información: título y meta a la izquierda, precio a la derecha, 12px debajo de la foto. */
+.tarjeta-producto__info {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.tarjeta-producto__texto { min-width: 0; }
+
+.tarjeta-producto__titulo {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 400;
+  line-height: var(--text-lg--line-height);
+}
+
+/* Meta: "Colección · color · color", en una línea con puntos suspensivos. */
+.tarjeta-producto__meta {
+  overflow: hidden;
+  font-size: var(--text-xs);
+  line-height: var(--text-xs--line-height);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tarjeta-producto__precio {
+  flex: none;
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
+}
+
+.tarjeta-producto__boton { margin-top: var(--space-2); }
+
+/* Rejilla de productos: 2 columnas, 3 desde 640px y 4 desde 1024px; 16px entre columnas, 40px entre filas. */
+.rejilla-productos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--space-4);
+  row-gap: var(--space-10);
+}
+
+@media (min-width: 640px) {
+  .rejilla-productos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1024px) {
+  .rejilla-productos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* =============================================================================================
+ * Ficha
+ * ============================================================================================= */
+
+/* Tabla de datos de la ficha (material, largo, cierre, disponibilidad): 2 columnas a 14px. */
+.ficha-datos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  padding-block: var(--space-5);
+  border-block: 1px solid color-mix(in srgb, var(--color-border) 50%, transparent);
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
+}
+
+.ficha-datos dd { margin: 0; }
+
+/* =============================================================================================
+ * Formularios
+ * ============================================================================================= */
+
+/* Campo de texto: borde --color-input, fondo --page-soft, relleno de 8 × 12px, radio 0. */
+.campo,
+.desplegable {
+  display: block;
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-input);
+  border-radius: 0;
+  background-color: var(--page-soft);
+  color: var(--ink);
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
+  transition: border-color var(--duration-hover) var(--ease-out-soft);
+}
+
+/* Foco: el borde pasa al color del texto y, además, el anillo de 2px del sitio (el de base.css). */
+.campo:focus-visible,
+.desplegable:focus-visible {
+  border-color: var(--ink);
+}
+
+.campo:disabled,
+.desplegable:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Campo de precio: 112px de ancho. */
+.campo--precio { width: 7rem; }
+
+/* Desplegable: <select> nativo con la misma caja que el campo. */
+.desplegable { cursor: pointer; }
+
+/* Casilla de filtro: fila de 44px con casilla nativa de 16px en arcilla, 12px de separación. */
+.casilla {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--touch-target);
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
+  cursor: pointer;
+}
+
+.casilla input {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--clay);
+  cursor: pointer;
+}
+
+/* Foco de la casilla: el anillo de 2px del sitio. El cuadro de color no recibe el foco: lo recibe la
+   casilla de la misma fila. */
+.casilla input:focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 2px;
+}
+
+/* Cuadro de color del filtro: 16 × 16px, borde --color-input. El color va en --muestra. */
+.muestra-color {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  border: 1px solid var(--color-input);
+  background-color: var(--muestra, var(--swatch-sin-token));
+}
+
+/* Grupo del panel de filtros: 28px entre grupos, leyenda en sobretítulo, opciones en 2 columnas. */
+.grupo-filtro + .grupo-filtro { margin-top: var(--space-7); }
+
+.grupo-filtro__leyenda { margin-bottom: var(--space-2); }
+
+.grupo-filtro__opciones {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--space-4);
+}
+
+/* =============================================================================================
+ * Panel lateral (filtros y carrito)
+ * ============================================================================================= */
+
+/* Un <dialog> que entra desde la derecha. A pantalla completa en móvil; 380px (filtros) o 448px
+   (carrito) desde 640px. Para cerrarlo con animación, el JS le pone .cerrando y llama a close() al
+   terminar la animación. */
+.panel-lateral {
+  --panel-ancho: var(--panel-width);
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  max-height: 100%;
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: 0;
+  background-color: var(--color-background);
+  color: var(--ink);
+  box-shadow: var(--shadow-lg);
+}
+
+.panel-lateral[open] {
+  display: flex;
+  flex-direction: column;
+  animation: panel-entra var(--duration-panel-in) var(--ease-out-soft);
+}
+
+.panel-lateral::backdrop {
+  background-color: var(--color-overlay);
+}
+
+.panel-lateral[open]::backdrop {
+  animation: fondo-aparece var(--duration-panel-in) var(--ease-out-soft);
+}
+
+.panel-lateral.cerrando {
+  animation: panel-sale var(--duration-panel-out) var(--ease-standard) forwards;
+}
+
+.panel-lateral.cerrando::backdrop {
+  animation: fondo-desaparece var(--duration-panel-out) var(--ease-standard) forwards;
+}
+
+@keyframes panel-entra { from { transform: translateX(100%); } }
+@keyframes panel-sale { to { transform: translateX(100%); } }
+@keyframes fondo-aparece { from { opacity: 0; } }
+@keyframes fondo-desaparece { to { opacity: 0; } }
+
+@media (min-width: 640px) {
+  .panel-lateral {
+    width: var(--panel-ancho);
+    border-left: 1px solid var(--color-border);
+  }
+}
+
+/* Panel del carrito: 448px. */
+.panel-lateral--carrito { --panel-ancho: var(--container-md); }
+
+/* Cabecera: título en Gilda de 24px y la X a la derecha, con filete inferior. */
+.panel-lateral__cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-6);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.panel-lateral__titulo {
+  font-size: var(--text-2xl);
+  line-height: var(--text-2xl--line-height);
+}
+
+/* Cuerpo con scroll propio y 24px de relleno. */
+.panel-lateral__cuerpo {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-6);
+  overscroll-behavior: contain;
+}
+
+/* Pie: filete superior y 12px entre botones; el botón primario ocupa el resto. */
+.panel-lateral__pie {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-6);
+  border-top: 1px solid var(--color-border);
+}
+
+.panel-lateral__pie .boton--primario { flex: 1; }
+
+/* Pie del carrito: fondo arena suave y 20 × 24px de relleno. */
+.panel-lateral--carrito .panel-lateral__pie {
+  flex-direction: column;
+  padding: var(--space-5) var(--space-6);
+  background-color: var(--arena-soft);
+}
+
+/* =============================================================================================
+ * Estados vacíos
+ * ============================================================================================= */
+
+/* Estado vacío: centrado, con 80px de relleno vertical; texto y, debajo, un botón de contorno. */
+.estado-vacio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  padding-block: var(--space-20);
+  text-align: center;
+}
+
+/* Icono del estado vacío del carrito: bolsa de 40px en el color del texto al 25 %. */
+.estado-vacio__icono {
+  width: 2.5rem;
+  height: 2.5rem;
+  color: color-mix(in srgb, var(--ink) 25%, transparent);
+}
+
+/* =============================================================================================
+ * Aviso flotante de WhatsApp
+ * ============================================================================================= */
+
+/* Círculo de arcilla fijo abajo a la derecha, icono de 20px; en hover escala 1.05. */
+.aviso-whatsapp {
+  position: fixed;
+  right: var(--space-5);
+  bottom: var(--space-5);
+  z-index: 40;
+  display: inline-flex;
+  padding: var(--space-3-5);
+  border-radius: var(--radius-full);
+  background-color: var(--clay);
+  color: var(--on-clay);
+  box-shadow: var(--shadow-elevated);
+  text-decoration: none;
+  transition: transform var(--duration-hover) var(--ease-out-soft);
+}
+
+.aviso-whatsapp:hover { transform: scale(1.05); }
+
+.aviso-whatsapp:focus-visible { outline-color: var(--clay); }

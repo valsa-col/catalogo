@@ -171,6 +171,11 @@ textarea {
   resize: vertical;
 }
 
+/* El fieldset no impone su ancho mínimo (los grupos de filtros encogen en móvil). */
+fieldset {
+  min-width: 0;
+}
+
 /* Foco: anillo de 2px con 2px de separación, en el color de foco de la superficie. */
 :focus-visible {
   outline: 2px solid var(--color-ring);

@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Pruebas · estilos base y tokens</title>
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/catalogo.css">
+  <style>
+    /* Estilos solo de esta página de muestra: no forman parte del sitio. */
+    .aviso-pruebas { background: #fff3c4; color: #222; border-bottom: 1px solid #e0c060; padding: .6rem 1rem; font-size: 14px; }
+    .barra-pruebas {
+      position: sticky; top: 0; z-index: 30;
+      display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem;
+      padding: .6rem 1rem; background: var(--color-background); border-bottom: 1px solid var(--color-border);
+    }
+    .barra-pruebas__grupo { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+    .barra-pruebas .boton { min-height: 2rem; padding: .25rem .75rem; }
+    .barra-pruebas .boton[aria-pressed="true"] { background: var(--clay); border-color: var(--clay); color: var(--on-clay); }
+    .barra-pruebas__estado { font-size: var(--text-xs); }
+    main { padding-block: var(--space-10) var(--space-24); }
+    .seccion-muestra { margin-top: var(--space-16); }
+    .seccion-muestra > h2 { margin-bottom: var(--space-2); }
+    .seccion-muestra > .explicacion { font-size: var(--text-sm); margin-bottom: var(--space-6); max-width: 46rem; }
+    .subtitulo-muestra { margin: var(--space-8) 0 var(--space-3); }
+    .rejilla-muestra { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); }
+    .rejilla-estados { display: grid; gap: var(--space-4) var(--space-3); grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); align-items: start; }
+    .estado-muestra { display: flex; flex-direction: column; gap: var(--space-2); align-items: flex-start; }
+    .estado-muestra > .tagline { opacity: .8; }
+    .color-muestra { border: 1px solid var(--color-border); }
+    .color-muestra__caja { height: 5.5rem; display: flex; align-items: flex-end; padding: .5rem; font-family: var(--font-display); font-size: var(--text-2xl); }
+    .color-muestra__datos { padding: .5rem; font-size: var(--text-xs); line-height: 1.5; }
+    .color-muestra__datos code { font-size: 11px; }
+    .escala-fila { display: grid; grid-template-columns: 9rem 1fr; gap: var(--space-4); align-items: baseline; padding-block: var(--space-2); border-bottom: 1px solid var(--color-border); }
+    .escala-fila code { font-size: 12px; }
+    .escala-fila > * { min-width: 0; }
+    @media (max-width: 639px) { .escala-fila { grid-template-columns: minmax(0, 1fr); gap: var(--space-1); } }
+    .barra-espacio { max-width: 100%; }
+    .barra-espacio { height: .75rem; background: var(--clay); }
+    .caja-radio, .caja-sombra { height: 5rem; display: flex; align-items: center; justify-content: center; font-size: var(--text-xs); text-align: center; }
+    .caja-radio { background: var(--accent); color: var(--texto-sobre-acento); }
+    .caja-sombra { background: var(--page-soft); }
+    .tabla-contraste-envoltura { overflow-x: auto; }
+    .tabla-contraste { width: 100%; min-width: 36rem; font-size: var(--text-sm); }
+    .tabla-contraste th, .tabla-contraste td { padding: .45rem .5rem; border-bottom: 1px solid var(--color-border); text-align: left; vertical-align: middle; }
+    .ejemplo-contraste { display: inline-block; padding: .2rem .6rem; font-size: var(--text-sm); white-space: nowrap; }
+    .pasa { font-weight: 500; }
+    .no-pasa { font-weight: 500; text-decoration: underline wavy; text-underline-offset: 3px; }
+    .muestra-superficie { padding: var(--space-8) var(--space-6); }
+    .whatsapp-estatico { position: static; }
+    .tarjeta-demo { max-width: 16rem; }
+    .grupo-ficha { max-width: 28rem; }
+  </style>
+</head>
+<body>
+  <div class="aviso-pruebas"><strong>Página de pruebas.</strong> No forma parte del sitio ni está en su menú. Sirve para revisar
+    tokens, estilos base y componentes antes de armar páginas.</div>
+
+  <div class="barra-pruebas" role="region" aria-label="Controles de la muestra">
+    <div class="barra-pruebas__grupo" role="group" aria-label="Acento">
+      <span class="tagline">Acento</span>
+      <button type="button" class="boton boton--contorno" data-acento="rosa" aria-pressed="false">Rosa</button>
+      <button type="button" class="boton boton--contorno" data-acento="oliva" aria-pressed="false">Oliva</button>
+      <button type="button" class="boton boton--contorno" data-acento="arena" aria-pressed="true">Arena</button>
+    </div>
+    <div class="barra-pruebas__grupo" role="group" aria-label="Fondo">
+      <span class="tagline">Fondo</span>
+      <button type="button" class="boton boton--contorno" data-fondo="crema" aria-pressed="true">Crema</button>
+      <button type="button" class="boton boton--contorno" data-fondo="rosa" aria-pressed="false">Rosa</button>
+      <button type="button" class="boton boton--contorno" data-fondo="oliva" aria-pressed="false">Oliva</button>
+    </div>
+    <span class="barra-pruebas__estado" id="estado-variables"></span>
+  </div>
+
+  <main class="contenedor">
+    <header>
+      <p class="tagline">Sección 3 · estilos base</p>
+      <h1>Tokens y componentes</h1>
+      <p class="explicacion" style="margin-top: var(--space-4)">Los botones de arriba solo cambian variables
+        (<code>--acento</code>, <code>--page</code> y <code>--page-soft</code>): sirven para comparar. El valor que manda
+        es el de <code>assets/css/tokens.css</code>.</p>
+    </header>
+
+    <!-- 1. Paleta -->
+    <section class="seccion-muestra" aria-labelledby="t-paleta">
+      <h2 id="t-paleta">Paleta</h2>
+      <p class="explicacion">Cada color con su hex, su variable y el contraste que da como texto sobre crema. Sobre crema el
+        único color de texto es el arcilla; los acentos son rellenos.</p>
+      <div class="rejilla-muestra" id="paleta"></div>
+      <h3 class="subtitulo-muestra">Papeles activos</h3>
+      <div class="rejilla-muestra" id="papeles"></div>
+      <h3 class="subtitulo-muestra">Muestras de color de los filtros</h3>
+      <div class="rejilla-muestra" id="muestras-filtro" style="grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));"></div>
+    </section>
+
+    <!-- 2. Tipografía, espaciado, radios y sombras -->
+    <section class="seccion-muestra" aria-labelledby="t-escala">
+      <h2 id="t-escala">Escala de texto</h2>
+      <p class="explicacion">DM Sans para el texto; Gilda Display (solo 400) para los títulos.</p>
+      <div id="escala-texto"></div>
+      <h3 class="subtitulo-muestra">Títulos</h3>
+      <div class="escala-fila"><code>h1</code><h1 style="margin:0">Coral Mosaico</h1></div>
+      <div class="escala-fila"><code>h2</code><h2 style="margin:0">Cada una tiene su ritmo</h2></div>
+      <div class="escala-fila"><code>h3</code><h3 style="margin:0">Huerta</h3></div>
+      <div class="escala-fila"><code>.tagline</code><p class="tagline">Seis colecciones</p></div>
+
+      <h3 class="subtitulo-muestra" id="s-espaciado">Espaciado</h3>
+      <div id="escala-espacio"></div>
+
+      <h3 class="subtitulo-muestra" id="s-radios">Radios</h3>
+      <div class="rejilla-muestra">
+        <div class="caja-radio" style="border-radius: var(--radius-none)">--radius-none<br>0</div>
+        <div class="caja-radio" style="border-radius: var(--radius-sm)">--radius-sm<br>6px · fotos</div>
+        <div class="caja-radio" style="border-radius: var(--radius-md)">--radius-md<br>8px · botones</div>
+        <div class="caja-radio" style="border-radius: var(--radius-full)">--radius-full<br>iconos</div>
+      </div>
+
+      <h3 class="subtitulo-muestra">Sombras</h3>
+      <div class="rejilla-muestra">
+        <div class="caja-sombra" style="box-shadow: var(--shadow-sm)">--shadow-sm</div>
+        <div class="caja-sombra" style="box-shadow: var(--shadow-elevated)">--shadow-elevated</div>
+        <div class="caja-sombra" style="box-shadow: var(--shadow-lg)">--shadow-lg</div>
+      </div>
+    </section>
+
+    <!-- 3. Componentes -->
+    <section class="seccion-muestra" aria-labelledby="t-componentes">
+      <h2 id="t-componentes">Componentes</h2>
+      <p class="explicacion">Cada uno con sus estados. Hover y foco están forzados para verlos sin el mouse; los reales
+        también funcionan al pasar el mouse o con el teclado.</p>
+
+      <h3 class="subtitulo-muestra" id="s-botones">Botones</h3>
+      <div id="botones"></div>
+
+      <h3 class="subtitulo-muestra">Botón de icono</h3>
+      <div class="rejilla-estados" id="botones-icono"></div>
+
+      <h3 class="subtitulo-muestra" id="s-campos">Campo y desplegable</h3>
+      <div class="rejilla-estados">
+        <div class="estado-muestra"><span class="tagline">Normal</span><input class="campo" placeholder="80.000" aria-label="Campo normal"></div>
+        <div class="estado-muestra"><span class="tagline">Foco</span><input class="campo forzar-foco" value="110.000" aria-label="Campo con foco"></div>
+        <div class="estado-muestra"><span class="tagline">Deshabilitado</span><input class="campo" value="70.000" disabled aria-label="Campo deshabilitado"></div>
+        <div class="estado-muestra"><span class="tagline">Precio (112px)</span><input class="campo campo--precio" placeholder="80.000" aria-label="Campo de precio"></div>
+      </div>
+      <div class="rejilla-estados" style="margin-top: var(--space-4)">
+        <div class="estado-muestra"><span class="tagline">Normal</span><select class="desplegable" aria-label="Desplegable normal" id="desplegable-orden"></select></div>
+        <div class="estado-muestra"><span class="tagline">Foco</span><select class="desplegable forzar-foco" aria-label="Desplegable con foco"><option>novedad</option></select></div>
+        <div class="estado-muestra"><span class="tagline">Deshabilitado</span><select class="desplegable" disabled aria-label="Desplegable deshabilitado"><option>novedad</option></select></div>
+      </div>
+
+      <h3 class="subtitulo-muestra" id="s-casillas">Casillas de filtro y chips</h3>
+      <div class="grupo-filtro__opciones" style="max-width: 24rem" id="casillas-demo"></div>
+      <div class="rejilla-estados" style="margin-top: var(--space-4)">
+        <div class="estado-muestra"><span class="tagline">Chip</span><button type="button" class="chip">Coral <span class="icono icono--cerrar" aria-hidden="true"></span></button></div>
+        <div class="estado-muestra"><span class="tagline">Hover</span><button type="button" class="chip forzar-hover">Rojo <span class="icono icono--cerrar" aria-hidden="true"></span></button></div>
+        <div class="estado-muestra"><span class="tagline">Foco</span><button type="button" class="chip forzar-foco">$70.000 – $110.000 <span class="icono icono--cerrar" aria-hidden="true"></span></button></div>
+      </div>
+
+      <h3 class="subtitulo-muestra" id="s-fotos">Foto e insignias</h3>
+      <div class="rejilla-estados">
+        <div class="estado-muestra" style="align-items: stretch"><span class="tagline">Bajo pedido</span>
+          <div class="foto"><img src="../img/LDC-HUE-001/01-700.jpg" alt="" width="700" height="875"><span class="insignia insignia--bajo-pedido" data-texto="tarjeta.insignia_bajo_pedido"></span></div></div>
+        <div class="estado-muestra" style="align-items: stretch"><span class="tagline">Agotado</span>
+          <div class="foto"><img src="../img/LDC-ELM-001/01-700.jpg" alt="" width="700" height="875"><span class="insignia insignia--agotado" data-texto="tarjeta.agotado"></span></div></div>
+        <div class="estado-muestra" style="align-items: stretch"><span class="tagline">Foto 1:1</span>
+          <div class="foto foto--cuadrada"><img src="../img/LDC-REC-001/modelo-700.jpg" alt="" width="700" height="875"></div></div>
+        <div class="estado-muestra" style="align-items: stretch"><span class="tagline">Sin foto</span>
+          <div class="foto foto--vacia"></div></div>
+      </div>
+
+      <h3 class="subtitulo-muestra" id="s-tarjeta">Tarjeta de producto (Coral Mosaico, LDC-COR-002)</h3>
+      <div class="rejilla-estados" id="tarjetas-estado" style="grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));"></div>
+
+      <h3 class="subtitulo-muestra" id="s-rejilla">Rejilla de productos</h3>
+      <p class="explicacion">2 columnas en móvil, 3 desde 640px y 4 desde 1024px. Cambia el ancho de la ventana para verlo.</p>
+      <div class="rejilla-productos" id="rejilla"></div>
+
+      <h3 class="subtitulo-muestra" id="s-ficha">Tabla de datos de la ficha</h3>
+      <dl class="ficha-datos grupo-ficha" id="ficha-datos"></dl>
+
+      <h3 class="subtitulo-muestra" id="s-panel">Panel lateral</h3>
+      <div class="rejilla-estados">
+        <button type="button" class="boton boton--contorno" data-abrir="panel-filtros"><span data-texto="tienda.filtros"></span></button>
+        <button type="button" class="boton boton--contorno" data-abrir="panel-carrito"><span class="icono icono--bolsa" aria-hidden="true"></span><span data-texto="carrito.titulo"></span></button>
+      </div>
+
+      <h3 class="subtitulo-muestra" id="s-whatsapp">Aviso de WhatsApp</h3>
+      <p class="explicacion">En el sitio va fijo abajo a la derecha; aquí está en su sitio para compararlo.</p>
+      <div class="rejilla-estados">
+        <div class="estado-muestra"><span class="tagline">Normal</span><a class="aviso-whatsapp whatsapp-estatico" href="#" data-etiqueta="whatsapp.boton"><span class="icono icono--whatsapp" aria-hidden="true"></span></a></div>
+        <div class="estado-muestra"><span class="tagline">Hover</span><a class="aviso-whatsapp whatsapp-estatico forzar-hover" href="#" data-etiqueta="whatsapp.boton"><span class="icono icono--whatsapp" aria-hidden="true"></span></a></div>
+        <div class="estado-muestra"><span class="tagline">Foco</span><a class="aviso-whatsapp whatsapp-estatico forzar-foco" href="#" data-etiqueta="whatsapp.boton"><span class="icono icono--whatsapp" aria-hidden="true"></span></a></div>
+      </div>
+
+      <h3 class="subtitulo-muestra">Divisor de la balsa</h3>
+      <div class="divisor"><span class="balsa" aria-hidden="true"></span></div>
+      <div class="divisor divisor--seccion"><span class="balsa" aria-hidden="true"></span></div>
+
+      <h3 class="subtitulo-muestra" id="s-vacios">Estados vacíos y mensajes</h3>
+      <div class="estado-vacio" style="border: 1px dashed var(--color-border)">
+        <p data-texto="tienda.vacio"></p>
+        <button type="button" class="boton boton--contorno" data-texto="tienda.limpiar_todos"></button>
+      </div>
+      <p class="mensaje" style="margin-top: var(--space-4)" id="mensaje-carrito"></p>
+      <p class="mensaje mensaje--error" style="margin-top: var(--space-2)" data-texto="ficha.error_agregar"></p>
+
+      <h3 class="subtitulo-muestra" id="s-superficies">Superficies</h3>
+      <div class="superficie-oscura muestra-superficie">
+        <p class="tagline" data-texto="home.intro_eyebrow"></p>
+        <h2 style="margin-block: var(--space-3)" data-texto="home.intro_titular"></h2>
+        <div class="rejilla-estados" style="margin-block: var(--space-4)">
+          <button type="button" class="boton-icono" aria-label="Menú"><span class="icono icono--menu" aria-hidden="true"></span></button>
+          <button type="button" class="boton-icono forzar-hover" aria-label="Menú (hover)"><span class="icono icono--menu" aria-hidden="true"></span></button>
+          <button type="button" class="boton boton--acento">Acento sobre arcilla</button>
+        </div>
+        <div class="divisor"><span class="balsa" aria-hidden="true"></span></div>
+      </div>
+      <div class="superficie-clara muestra-superficie">
+        <div class="balsa" style="width: 2.5rem; height: 1.5rem; opacity: .7" aria-hidden="true"></div>
+        <h2 style="margin-block: var(--space-4)" data-texto="home.historia_titular"></h2>
+        <p style="line-height: var(--leading-relaxed)" data-texto="home.historia_texto"></p>
+      </div>
+    </section>
+
+    <!-- 4. Contraste -->
+    <section class="seccion-muestra" aria-labelledby="t-contraste">
+      <h2 id="t-contraste">Parejas de contraste</h2>
+      <p class="explicacion">Calculadas en vivo con los valores de las variables (fórmula WCAG 2.x). AA pide 4.5:1 para texto
+        normal y 3:1 para texto grande. Las tres últimas filas siguen a los botones de acento y de fondo.</p>
+      <div class="tabla-contraste-envoltura">
+        <table class="tabla-contraste">
+          <thead><tr><th>Pareja</th><th>Ejemplo</th><th>Contraste</th><th>Texto normal</th><th>Texto grande</th></tr></thead>
+          <tbody id="tabla-contraste"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Paneles laterales de muestra -->
+  <dialog class="panel-lateral" id="panel-filtros" aria-labelledby="panel-filtros-titulo">
+    <div class="panel-lateral__cabecera">
+      <h2 class="panel-lateral__titulo" id="panel-filtros-titulo" data-texto="tienda.filtros"></h2>
+      <button type="button" class="boton-icono" data-cerrar data-etiqueta="tienda.cerrar_filtros"><span class="icono icono--cerrar" aria-hidden="true"></span></button>
+    </div>
+    <div class="panel-lateral__cuerpo">
+      <fieldset class="grupo-filtro"><legend class="tagline grupo-filtro__leyenda" data-texto="tienda.coleccion"></legend><div class="grupo-filtro__opciones" id="filtro-colecciones"></div></fieldset>
+      <fieldset class="grupo-filtro"><legend class="tagline grupo-filtro__leyenda" data-texto="tienda.color"></legend><div class="grupo-filtro__opciones" id="filtro-colores"></div></fieldset>
+      <fieldset class="grupo-filtro"><legend class="tagline grupo-filtro__leyenda" data-texto="tienda.precio"></legend>
+        <div style="display:flex; gap: var(--space-3); align-items:center">
+          <input class="campo campo--precio" inputmode="numeric" data-etiqueta="tienda.precio_min" placeholder="70.000">
+          <input class="campo campo--precio" inputmode="numeric" data-etiqueta="tienda.precio_max" placeholder="110.000">
+        </div>
+      </fieldset>
+      <fieldset class="grupo-filtro"><legend class="tagline grupo-filtro__leyenda" data-texto="tienda.ordenar"></legend><select class="desplegable" id="filtro-orden" data-etiqueta="tienda.ordenar"></select></fieldset>
+    </div>
+    <div class="panel-lateral__pie">
+      <button type="button" class="boton boton--contorno" data-texto="tienda.limpiar"></button>
+      <button type="button" class="boton boton--primario" id="ver-resultados"></button>
+    </div>
+  </dialog>
+
+  <dialog class="panel-lateral panel-lateral--carrito" id="panel-carrito" aria-labelledby="panel-carrito-titulo">
+    <div class="panel-lateral__cabecera">
+      <div><h2 class="panel-lateral__titulo" id="panel-carrito-titulo" data-texto="carrito.titulo"></h2><p class="mensaje" data-texto="carrito.vacio_subtitulo"></p></div>
+      <button type="button" class="boton-icono" data-cerrar data-etiqueta="carrito.cerrar"><span class="icono icono--cerrar" aria-hidden="true"></span></button>
+    </div>
+    <div class="panel-lateral__cuerpo">
+      <div class="estado-vacio">
+        <span class="icono icono--bolsa estado-vacio__icono" aria-hidden="true"></span>
+        <p data-texto="carrito.vacio_texto"></p>
+        <button type="button" class="boton boton--contorno" data-texto="carrito.ver_coleccion"></button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="../assets/js/datos.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var D = VALSA.datos;
+      var raizDoc = document.documentElement;
+
+      function crear(etiqueta, clase, texto) {
+        var el = document.createElement(etiqueta);
+        if (clase) el.className = clase;
+        if (texto != null) el.textContent = texto;
+        return el;
+      }
+
+      // ------------------------------------------------------------------------------------------
+      // Estados forzados: copia las reglas :hover y :focus-visible a .forzar-hover y .forzar-foco.
+      // ------------------------------------------------------------------------------------------
+      (function forzarEstados() {
+        var nuevas = [];
+        Array.prototype.forEach.call(document.styleSheets, function (hoja) {
+          if (!/assets\/css\/(base|catalogo)\.css/.test(hoja.href || '')) return;
+          var reglas;
+          try { reglas = hoja.cssRules; } catch (e) { return; } // abierta como archivo: sin acceso
+          (function recorrer(lista) {
+            Array.prototype.forEach.call(lista, function (r) {
+              if (!r.selectorText) { if (r.cssRules) recorrer(r.cssRules); return; }
+              if (r.selectorText.indexOf(':not(:focus-visible)') > -1) return;
+              var partes = r.selectorText.split(/,(?![^(]*\))/).filter(function (s) { return /:hover|:focus-visible/.test(s); });
+              if (!partes.length) return;
+              var selector = partes.map(function (s) {
+                return s.replace(/:hover/g, '.forzar-hover').replace(/:focus-visible/g, '.forzar-foco');
+              }).join(',');
+              nuevas.push(selector + '{' + r.style.cssText + '}');
+            });
+          })(reglas);
+        });
+        var estilo = document.createElement('style');
+        estilo.textContent = nuevas.join('\n');
+        document.head.appendChild(estilo);
+      })();
+
+      // ------------------------------------------------------------------------------------------
+      // Contraste WCAG
+      // ------------------------------------------------------------------------------------------
+      function valor(variable) { return getComputedStyle(raizDoc).getPropertyValue(variable).trim(); }
+      function aRgb(hex) {
+        hex = hex.replace('#', '');
+        if (hex.length === 3) hex = hex.replace(/./g, '$&$&');
+        return [0, 2, 4].map(function (i) { return parseInt(hex.substr(i, 2), 16); });
+      }
+      function luminancia(hex) {
+        var c = aRgb(hex).map(function (v) { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+        return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+      }
+      function contraste(a, b) {
+        var la = luminancia(a), lb = luminancia(b);
+        return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+      }
+      function fmt(n) { return n.toFixed(2) + ':1'; }
+
+      // Color de una variable como hex, tal como lo resuelve el navegador (sirve también para color-mix).
+      // Si tiene transparencia y se da un fondo, se compone sobre él.
+      var sonda = document.body.appendChild(crear('span'));
+      sonda.hidden = true;
+      function aHex(variable, fondoHex) {
+        sonda.style.color = 'var(' + variable + ')';
+        var s = getComputedStyle(sonda).color;
+        var n = (s.match(/-?[\d.]+(?:e-?\d+)?/g) || []).map(Number);
+        var rgb = s.indexOf('color(') === 0 ? n.slice(0, 3).map(function (x) { return x * 255; }) : n.slice(0, 3);
+        var a = n.length > 3 ? n[3] : 1;
+        if (a < 1 && fondoHex) {
+          var f = aRgb(fondoHex);
+          rgb = rgb.map(function (v, i) { return v * a + f[i] * (1 - a); });
+        }
+        return '#' + rgb.map(function (v) { return ('0' + Math.round(v).toString(16)).slice(-2); }).join('');
+      }
+
+      // ------------------------------------------------------------------------------------------
+      // Paleta
+      // ------------------------------------------------------------------------------------------
+      var paleta = [
+        ['Arcilla', '--clay'], ['Arcilla suave', '--clay-soft'], ['Arcilla texto', '--clay-text'],
+        ['Crema', '--crema'], ['Crema suave', '--crema-soft'], ['Papel de foto', '--paper-foto'],
+        ['Rosa té', '--rose-te'], ['Rosa té suave', '--rose-te-soft'],
+        ['Oliva mineral', '--olive-mineral'], ['Oliva suave', '--olive-mineral-soft'],
+        ['Arena', '--arena'], ['Arena suave', '--arena-soft'], ['Destructivo', '--color-destructive']
+      ];
+      var papeles = [
+        ['Fondo de página', '--page'], ['Fondo suave', '--page-soft'], ['Acento', '--accent'],
+        ['Texto', '--ink'], ['Texto sobre arcilla', '--on-clay'], ['Texto sobre acento', '--texto-sobre-acento']
+      ];
+
+      function tarjetaColor(nombre, variable) {
+        var hex = valor(variable);
+        var c = contraste(hex, valor('--crema'));
+        var caja = crear('div', 'color-muestra');
+        var muestra = crear('div', 'color-muestra__caja', 'Aa');
+        muestra.style.background = 'var(' + variable + ')';
+        muestra.style.color = luminancia(hex) > 0.18 ? 'var(--clay)' : 'var(--crema)';
+        var datos = crear('div', 'color-muestra__datos');
+        datos.innerHTML = '<strong></strong><br><code></code><br><span></span><br><span></span>';
+        datos.children[0].textContent = nombre;
+        datos.children[2].textContent = variable;
+        datos.children[4].textContent = hex;
+        datos.children[6].textContent = 'Como texto sobre crema: ' + fmt(c) + (c >= 4.5 ? ' · sirve' : c >= 3 ? ' · solo grande' : ' · no sirve');
+        caja.appendChild(muestra); caja.appendChild(datos);
+        return caja;
+      }
+
+      function pintarPaleta() {
+        var p = document.getElementById('paleta'); p.innerHTML = '';
+        paleta.forEach(function (x) { p.appendChild(tarjetaColor(x[0], x[1])); });
+        var q = document.getElementById('papeles'); q.innerHTML = '';
+        papeles.forEach(function (x) { q.appendChild(tarjetaColor(x[0], x[1])); });
+      }
+
+      var muestrasFiltro = ['vinotinto', 'oliva', 'rosado', 'azul', 'verde', 'aguamarina', 'morado', 'rojo', 'naranja',
+        'amarillo', 'cafe', 'negro', 'gris', 'blanco', 'dorado', 'plateado', 'sin-token'];
+      muestrasFiltro.forEach(function (m) {
+        var fila = crear('div', 'casilla');
+        var cuadro = crear('span', 'muestra-color');
+        cuadro.style.setProperty('--muestra', 'var(--swatch-' + m + ')');
+        fila.appendChild(cuadro);
+        fila.appendChild(crear('code', '', '--swatch-' + m));
+        fila.lastChild.style.fontSize = '11px';
+        document.getElementById('muestras-filtro').appendChild(fila);
+      });
+
+      // ------------------------------------------------------------------------------------------
+      // Escalas
+      // ------------------------------------------------------------------------------------------
+      [['2xs', '10.4px'], ['xs', '12px'], ['sm', '14px'], ['base', '16px'], ['lg', '18px'], ['xl', '20px'],
+        ['2xl', '24px'], ['3xl', '30px'], ['4xl', '36px'], ['5xl', '48px'], ['7xl', '72px']].forEach(function (t) {
+        var fila = crear('div', 'escala-fila');
+        fila.appendChild(crear('code', '', '--text-' + t[0] + ' · ' + t[1]));
+        var ejemplo = crear('p', '', 'Collares hechos a mano');
+        ejemplo.style.fontSize = 'var(--text-' + t[0] + ')';
+        ejemplo.style.lineHeight = t[0] === '2xs' ? '1.2' : 'var(--text-' + t[0] + '--line-height)';
+        if (['2xl', '3xl', '4xl', '5xl', '7xl'].indexOf(t[0]) > -1) ejemplo.style.fontFamily = 'var(--font-display)';
+        fila.appendChild(ejemplo);
+        document.getElementById('escala-texto').appendChild(fila);
+      });
+
+      ['0-5', '1', '1-5', '2', '2-5', '3', '3-5', '4', '5', '6', '7', '8', '9', '10', '12', '14', '16', '20', '24',
+        '28', '36', '40', '72'].forEach(function (s) {
+        var fila = crear('div', 'escala-fila');
+        var px = parseFloat(s.replace('-', '.')) * 4;
+        fila.appendChild(crear('code', '', '--space-' + s + ' · ' + px + 'px'));
+        var barra = crear('div', 'barra-espacio');
+        barra.style.width = 'var(--space-' + s + ')';
+        fila.appendChild(barra);
+        document.getElementById('escala-espacio').appendChild(fila);
+      });
+
+      // ------------------------------------------------------------------------------------------
+      // Botones con sus estados
+      // ------------------------------------------------------------------------------------------
+      var variantes = [
+        ['Primario', 'boton boton--primario', 'Agregar al carrito'],
+        ['Contorno', 'boton boton--contorno', 'Limpiar filtros'],
+        ['Tarjeta', 'boton boton--tarjeta', 'Agregar', true],
+        ['Acento', 'boton boton--acento', 'Ver la colección'],
+        ['Grande (ficha)', 'boton boton--primario boton--grande', 'Agregar al carrito']
+      ];
+      var estados = [['Normal', ''], ['Hover', 'forzar-hover'], ['Foco', 'forzar-foco'], ['Deshabilitado', 'disabled']];
+      variantes.forEach(function (v) {
+        document.getElementById('botones').appendChild(crear('p', 'tagline', v[0])).style.margin = 'var(--space-4) 0 var(--space-2)';
+        var fila = crear('div', 'rejilla-estados');
+        fila.style.gridTemplateColumns = 'repeat(auto-fill, minmax(13rem, 1fr))';
+        estados.forEach(function (e) {
+          var celda = crear('div', 'estado-muestra');
+          celda.appendChild(crear('span', 'tagline', e[0]));
+          var b = crear('button', v[1]);
+          b.type = 'button';
+          if (v[3]) b.appendChild(crear('span', 'icono icono--mas')).setAttribute('aria-hidden', 'true');
+          b.appendChild(document.createTextNode(v[2]));
+          if (e[1] === 'disabled') b.disabled = true; else if (e[1]) b.classList.add(e[1]);
+          celda.appendChild(b);
+          fila.appendChild(celda);
+        });
+        document.getElementById('botones').appendChild(fila);
+      });
+
+      estados.forEach(function (e) {
+        var celda = crear('div', 'estado-muestra');
+        celda.appendChild(crear('span', 'tagline', e[0]));
+        var b = crear('button', 'boton-icono');
+        b.type = 'button';
+        b.setAttribute('aria-label', 'Carrito');
+        b.appendChild(crear('span', 'icono icono--bolsa')).setAttribute('aria-hidden', 'true');
+        if (e[1] === 'disabled') b.disabled = true; else if (e[1]) b.classList.add(e[1]);
+        celda.appendChild(b);
+        document.getElementById('botones-icono').appendChild(celda);
+      });
+
+      // ------------------------------------------------------------------------------------------
+      // Tabla de contraste
+      // ------------------------------------------------------------------------------------------
+      var parejas = [
+        ['arcilla sobre crema', '--clay', '--crema'],
+        ['rosa sobre crema', '--rose-te', '--crema'],
+        ['oliva sobre crema', '--olive-mineral', '--crema'],
+        ['arena sobre crema', '--arena', '--crema'],
+        ['arcilla sobre rosa (botón)', '--clay', '--rose-te'],
+        ['arcilla sobre oliva (botón)', '--clay', '--olive-mineral'],
+        ['arcilla sobre arena (no se usa: ajuste 1)', '--clay', '--arena'],
+        ['oliva sobre arcilla', '--olive-mineral', '--clay'],
+        ['crema sobre arcilla', '--crema', '--clay'],
+        ['rosa sobre arcilla', '--rose-te', '--clay'],
+        ['arena sobre arcilla (no se usa: ajuste 2)', '--arena', '--clay'],
+        ['crema sobre arcilla suave (hover)', '--crema', '--clay-soft'],
+        ['arcilla texto sobre arena', '--clay-text', '--arena'],
+        ['destructivo sobre crema', '--color-destructive', '--crema'],
+        ['arcilla sobre crema suave (campos)', '--clay', '--crema-soft'],
+        ['en vivo: texto sobre el fondo activo', '--ink', '--page'],
+        ['en vivo: texto sobre el acento activo (ajuste 1)', '--texto-sobre-acento', '--accent'],
+        ['en vivo: acento sobre arcilla (ajuste 2)', '--acento-sobre-arcilla', '--clay'],
+        ['en vivo: borde de campo sobre el fondo activo (control, pide 3:1)', '--color-input', '--page', 'control']
+      ];
+      function pintarContraste() {
+        var cuerpo = document.getElementById('tabla-contraste');
+        cuerpo.innerHTML = '';
+        parejas.forEach(function (p) {
+          var fondo = aHex(p[2]);
+          var frente = aHex(p[1], fondo); // un color con transparencia se compone sobre el fondo
+          var c = contraste(frente, fondo);
+          var tr = crear('tr');
+          tr.appendChild(crear('td', '', p[0]));
+          var td = crear('td');
+          var ej = crear('span', 'ejemplo-contraste', 'Collar ' + frente + ' / ' + fondo);
+          ej.style.color = 'var(' + p[1] + ')';
+          ej.style.background = 'var(' + p[2] + ')';
+          if (p[3] === 'control') { ej.style.color = 'var(--ink)'; ej.style.border = '2px solid var(' + p[1] + ')'; }
+          td.appendChild(ej); tr.appendChild(td);
+          tr.appendChild(crear('td', '', fmt(c)));
+          if (p[3] === 'control') tr.appendChild(crear('td', '', '— (no es texto)'));
+          else tr.appendChild(crear('td', c >= 4.5 ? 'pasa' : 'no-pasa', c >= 4.5 ? 'pasa' : 'no pasa'));
+          tr.appendChild(crear('td', c >= 3 ? 'pasa' : 'no-pasa', c >= 3 ? 'pasa' : 'no pasa'));
+          cuerpo.appendChild(tr);
+        });
+      }
+
+      // ------------------------------------------------------------------------------------------
+      // Controles de acento y fondo: solo cambian variables.
+      // ------------------------------------------------------------------------------------------
+      var fondos = {
+        crema: ['var(--crema)', 'var(--crema-soft)'],
+        rosa: ['var(--rose-te)', 'var(--rose-te-soft)'],
+        oliva: ['var(--olive-mineral)', 'var(--olive-mineral-soft)']
+      };
+      var actual = { acento: 'arena', fondo: 'crema' };
+      function aplicar() {
+        raizDoc.style.setProperty('--acento', 'var(--acento-' + actual.acento + ')');
+        // Ajuste 2 de tokens.css: con arena, el detalle sobre arcilla es el arena suave; con los otros, el acento.
+        raizDoc.style.setProperty('--acento-sobre-arcilla', actual.acento === 'arena' ? 'var(--arena-soft)' : 'var(--accent)');
+        raizDoc.style.setProperty('--page', fondos[actual.fondo][0]);
+        raizDoc.style.setProperty('--page-soft', fondos[actual.fondo][1]);
+        document.querySelectorAll('[data-acento]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.acento === actual.acento); });
+        document.querySelectorAll('[data-fondo]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.fondo === actual.fondo); });
+        document.getElementById('estado-variables').textContent =
+          '--acento: ' + actual.acento + ' · --page: ' + actual.fondo +
+          ' · texto sobre acento ' + fmt(contraste(valor('--texto-sobre-acento'), valor('--accent')));
+        pintarPaleta();
+        pintarContraste();
+      }
+      document.querySelectorAll('[data-acento]').forEach(function (b) {
+        b.addEventListener('click', function () { actual.acento = b.dataset.acento; aplicar(); });
+      });
+      document.querySelectorAll('[data-fondo]').forEach(function (b) {
+        b.addEventListener('click', function () { actual.fondo = b.dataset.fondo; aplicar(); });
+      });
+      aplicar();
+
+      // ------------------------------------------------------------------------------------------
+      // Paneles laterales: abrir, cerrar con la X, Esc o clic en el fondo, con la animación de salida.
+      // ------------------------------------------------------------------------------------------
+      function cerrarPanel(panel) {
+        if (!panel.open || panel.classList.contains('cerrando')) return;
+        panel.classList.add('cerrando');
+        panel.addEventListener('animationend', function fin() {
+          panel.removeEventListener('animationend', fin);
+          panel.classList.remove('cerrando');
+          panel.close();
+          raizDoc.classList.remove('scroll-bloqueado');
+        });
+      }
+      document.querySelectorAll('[data-abrir]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          document.getElementById(b.dataset.abrir).showModal();
+          raizDoc.classList.add('scroll-bloqueado');
+        });
+      });
+      document.querySelectorAll('.panel-lateral').forEach(function (panel) {
+        panel.addEventListener('cancel', function (e) { e.preventDefault(); cerrarPanel(panel); });
+        panel.addEventListener('click', function (e) { if (e.target === panel) cerrarPanel(panel); });
+        panel.querySelectorAll('[data-cerrar]').forEach(function (x) { x.addEventListener('click', function () { cerrarPanel(panel); }); });
+      });
+
+      // ------------------------------------------------------------------------------------------
+      // Datos reales de la hoja: textos, tarjeta de Coral Mosaico, rejilla, ficha y filtros.
+      // ------------------------------------------------------------------------------------------
+      function sinTildes(s) { return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
+
+      function imagenConRespaldo(foto, clase, alt) {
+        var img = crear('img', clase);
+        img.alt = alt;
+        img.width = 700; img.height = 875;
+        img.onerror = function () {
+          if (foto.alternativaPequena && img.getAttribute('src') !== foto.alternativaPequena) img.src = foto.alternativaPequena;
+          else img.remove();
+        };
+        img.src = foto.pequena;
+        return img;
+      }
+
+      function tarjeta(c, nombreColeccion, estado) {
+        var f = D.fotos(c);
+        var art = crear('article', 'tarjeta-producto');
+        var enlace = crear('a', 'tarjeta-producto__enlace');
+        enlace.href = '#';
+        var foto = crear('div', 'foto' + (f.producto ? '' : ' foto--vacia'));
+        if (f.producto) foto.appendChild(imagenConRespaldo(f.producto, '', D.texto('tarjeta.alt', { title: c.nombre })));
+        if (f.modelo) foto.appendChild(imagenConRespaldo(f.modelo, 'tarjeta-producto__foto-2', ''));
+        if (c.insignia === 'bajo_pedido') foto.appendChild(crear('span', 'insignia insignia--bajo-pedido', D.texto('tarjeta.insignia_bajo_pedido')));
+        enlace.appendChild(foto);
+        var info = crear('div', 'tarjeta-producto__info');
+        var texto = crear('div', 'tarjeta-producto__texto');
+        texto.appendChild(crear('h3', 'tarjeta-producto__titulo', c.nombre));
+        texto.appendChild(crear('p', 'tarjeta-producto__meta', [nombreColeccion].concat(c.colores).join(' · ')));
+        info.appendChild(texto);
+        info.appendChild(crear('p', 'tarjeta-producto__precio', D.precio(c.precio_cop)));
+        enlace.appendChild(info);
+        art.appendChild(enlace);
+        var boton = crear('button', 'boton boton--tarjeta tarjeta-producto__boton');
+        boton.type = 'button';
+        boton.appendChild(crear('span', 'icono icono--mas')).setAttribute('aria-hidden', 'true');
+        boton.appendChild(document.createTextNode(D.texto(estado === 'disabled' ? 'tarjeta.agotado' : 'tarjeta.agregar')));
+        art.appendChild(boton);
+        if (estado === 'hover') art.classList.add('forzar-hover');
+        if (estado === 'foco') enlace.classList.add('forzar-foco');
+        if (estado === 'hover-boton') boton.classList.add('forzar-hover');
+        if (estado === 'disabled') boton.disabled = true;
+        return art;
+      }
+
+      D.cargar().then(function (r) {
+        document.querySelectorAll('[data-texto]').forEach(function (el) { el.textContent = D.texto(el.dataset.texto); });
+        document.querySelectorAll('[data-etiqueta]').forEach(function (el) { el.setAttribute('aria-label', D.texto(el.dataset.etiqueta)); });
+
+        var nombres = {};
+        r.colecciones.forEach(function (c) { nombres[c.slug] = c.nombre; });
+        var coral = r.collares.filter(function (c) { return c.sku === 'LDC-COR-002'; })[0];
+
+        if (coral) {
+          var contenedor = document.getElementById('tarjetas-estado');
+          [['Normal', ''], ['Hover · foto 2', 'hover'], ['Foco', 'foco'], ['Botón en hover', 'hover-boton'], ['Deshabilitado', 'disabled']]
+            .forEach(function (e) {
+              var celda = crear('div', 'estado-muestra');
+              celda.style.alignItems = 'stretch';
+              celda.appendChild(crear('span', 'tagline', e[0]));
+              celda.appendChild(tarjeta(coral, nombres[coral.coleccion], e[1]));
+              contenedor.appendChild(celda);
+            });
+
+          var ficha = document.getElementById('ficha-datos');
+          [['ficha.material', coral.material || D.texto('ficha.sin_dato')],
+            ['ficha.largo', coral.largo_cm ? D.texto('ficha.largo_valor', { value: coral.largo_cm }) : D.texto('ficha.sin_dato')],
+            ['ficha.cierre', coral.cierre || D.texto('ficha.sin_dato')],
+            ['ficha.disponibilidad', D.texto('ficha.disponible')]].forEach(function (d) {
+            ficha.appendChild(crear('dt', '', D.texto(d[0])));
+            ficha.appendChild(crear('dd', '', d[1]));
+          });
+          document.getElementById('mensaje-carrito').textContent = D.texto('ficha.ya_en_carrito', { title: coral.nombre });
+        }
+
+        // Rejilla: una pieza de cada colección y dos más, para ver las columnas.
+        var vistas = {};
+        var elegidos = r.collares.filter(function (c) { if (vistas[c.coleccion]) return false; vistas[c.coleccion] = true; return true; });
+        elegidos = elegidos.concat(r.collares.filter(function (c) { return elegidos.indexOf(c) === -1; }).slice(0, 8 - elegidos.length));
+        elegidos.forEach(function (c) { document.getElementById('rejilla').appendChild(tarjeta(c, nombres[c.coleccion], '')); });
+
+        // Panel de filtros con colecciones y colores reales.
+        r.colecciones.forEach(function (c) {
+          var l = crear('label', 'casilla');
+          l.appendChild(crear('input')).type = 'checkbox';
+          l.appendChild(document.createTextNode(c.nombre));
+          document.getElementById('filtro-colecciones').appendChild(l);
+        });
+        var colores = [];
+        r.collares.forEach(function (c) { c.colores.forEach(function (x) { if (colores.indexOf(x) === -1) colores.push(x); }); });
+        colores.sort(function (a, b) { return a.localeCompare(b, 'es'); });
+        function casillaColor(nombre, destino, marcada) {
+          var l = crear('label', 'casilla');
+          var input = l.appendChild(crear('input'));
+          input.type = 'checkbox';
+          input.checked = !!marcada;
+          var cuadro = l.appendChild(crear('span', 'muestra-color'));
+          cuadro.style.setProperty('--muestra', 'var(--swatch-' + sinTildes(nombre) + ', var(--swatch-sin-token))');
+          l.appendChild(document.createTextNode(nombre));
+          destino.appendChild(l);
+        }
+        colores.forEach(function (x) { casillaColor(x, document.getElementById('filtro-colores')); });
+        colores.slice(0, 4).forEach(function (x, i) { casillaColor(x, document.getElementById('casillas-demo'), i === 1); });
+
+        ['tienda.orden_novedad', 'tienda.orden_precio_asc', 'tienda.orden_precio_desc'].forEach(function (k) {
+          ['filtro-orden', 'desplegable-orden'].forEach(function (id) {
+            document.getElementById(id).appendChild(crear('option', '', D.texto(k)));
+          });
+        });
+        document.getElementById('ver-resultados').textContent = D.texto('tienda.resultados_varios', { count: r.collares.length });
+        document.body.setAttribute('data-listo', 'si');
+      });
+    })();
+  </script>
+</body>
+</html>
