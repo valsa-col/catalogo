@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Pruebas · cabecera y pie</title>
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/catalogo.css">
+  <style>
+    /* Estilos solo de esta página de prueba: no forman parte del sitio. */
+    .aviso-pruebas { background: #fff3c4; color: #222; border-bottom: 1px solid #e0c060; padding: .6rem 1rem; font-size: 14px; }
+    .portada-prueba { min-height: 70vh; display: grid; place-items: center; padding: 2rem; text-align: center; }
+    .bloque-prueba { margin-block: var(--space-12); }
+    .bloque-prueba h2 { margin-bottom: var(--space-3); }
+    .bloque-prueba p { font-size: var(--text-sm); max-width: 46rem; }
+    .controles { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; margin-top: var(--space-4); }
+    .nota-ancho { font-size: var(--text-sm); }
+    .lista-faltantes { margin-top: var(--space-3); font-size: var(--text-sm); font-family: ui-monospace, monospace; }
+    .comparacion { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); margin-top: var(--space-4); }
+    .comparacion figure { border: 1px solid var(--color-border); }
+    .comparacion__fondo { height: 7.5rem; display: grid; place-items: center; padding: 1rem; }
+    .comparacion__fondo img { max-height: 3.5rem; width: auto; }
+    .comparacion figcaption { padding: .5rem .75rem; font-size: var(--text-xs); line-height: 1.5; }
+    .relleno { height: 60vh; border: 1px dashed var(--color-border); display: grid; place-items: center; font-size: var(--text-sm); }
+  </style>
+</head>
+<body>
+  <div class="aviso-pruebas"><strong>Página de pruebas.</strong> No forma parte del sitio ni está en su menú. Monta la cabecera,
+    el pie y el aviso de WhatsApp con los textos de la hoja. Los scripts se cargan en orden inverso a propósito.</div>
+
+  <header data-cabecera></header>
+
+  <main>
+    <section class="portada-prueba superficie-oscura" data-portada>
+      <p>Portada de prueba (<code>data-portada</code>). El aviso de WhatsApp aparece al pasarla y se esconde al llegar al pie.</p>
+    </section>
+
+    <div class="contenedor">
+      <section class="bloque-prueba">
+        <h2>Controles</h2>
+        <p class="nota-ancho" id="nota-ancho"></p>
+        <div class="controles">
+          <button type="button" class="boton boton--contorno" data-carrito="0">Carrito en 0</button>
+          <button type="button" class="boton boton--contorno" data-carrito="3">Carrito en 3</button>
+          <button type="button" class="boton boton--primario" id="ver-faltantes">Claves de texto que faltaron</button>
+        </div>
+        <div class="lista-faltantes" id="faltantes" aria-live="polite"></div>
+      </section>
+
+      <section class="bloque-prueba">
+        <h2>Logo y lockup sobre los dos fondos</h2>
+        <p>Para decidir el color de la marca en la cabecera y el pie. Los contrastes son del color de las letras contra el fondo.</p>
+        <div class="comparacion">
+          <figure><div class="comparacion__fondo" style="background: var(--crema)"><img src="../assets/marca/valsa-wordmark-rosa-v11.svg" alt="Wordmark rosa sobre crema" width="380" height="94"></div>
+            <figcaption>Wordmark rosa sobre crema (descartado): 1.68:1</figcaption></figure>
+          <figure><div class="comparacion__fondo" style="background: var(--crema)"><img src="../assets/marca/valsa-wordmark-arcilla-v11.svg" alt="Wordmark arcilla sobre crema" width="380" height="94"></div>
+            <figcaption>Wordmark arcilla sobre crema (el que usa la cabecera): 8.65:1</figcaption></figure>
+          <figure><div class="comparacion__fondo" style="background: var(--clay)"><img src="../assets/marca/valsa-wordmark-rosa-v11.svg" alt="Wordmark rosa sobre arcilla" width="380" height="94"></div>
+            <figcaption>Wordmark rosa sobre arcilla (como en el tema): 5.15:1</figcaption></figure>
+          <figure><div class="comparacion__fondo" style="background: var(--crema)"><img src="../assets/marca/valsa-lockup-horizontal-oliva-v11.svg" alt="Lockup oliva sobre crema" width="689" height="185"></div>
+            <figcaption>Lockup oliva sobre crema (descartado): 1.71:1</figcaption></figure>
+          <figure><div class="comparacion__fondo" style="background: var(--clay)"><img src="../assets/marca/valsa-lockup-horizontal-oliva-v11.svg" alt="Lockup oliva sobre arcilla" width="689" height="185"></div>
+            <figcaption>Lockup oliva sobre arcilla (el que usa el pie, como en el tema): 5.07:1</figcaption></figure>
+        </div>
+      </section>
+
+      <div class="relleno">Relleno para probar el scroll de la cabecera.</div>
+    </div>
+  </main>
+
+  <footer data-pie class="superficie-oscura"></footer>
+
+  <!-- Orden inverso a propósito: cabecera y pie no pueden depender del orden de carga. -->
+  <script src="../assets/js/pie.js"></script>
+  <script src="../assets/js/cabecera.js"></script>
+  <script src="../assets/js/interfaz.js"></script>
+  <script src="../assets/js/datos.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var nota = document.getElementById('nota-ancho');
+      function medir() {
+        var a = window.innerWidth;
+        nota.textContent = 'Ancho de la ventana: ' + a + 'px · ' + (a < 640 ? 'móvil (menos de 640px)' : a < 1024 ? 'tableta (640 a 1023px)' : 'escritorio (1024px o más)');
+      }
+      window.addEventListener('resize', medir);
+      medir();
+
+      document.querySelectorAll('[data-carrito]').forEach(function (b) {
+        b.addEventListener('click', function () { VALSA.cabecera.actualizarCarrito(Number(b.dataset.carrito)); });
+      });
+
+      document.getElementById('ver-faltantes').addEventListener('click', function () {
+        var lista = VALSA.interfaz ? VALSA.interfaz.faltantes() : [];
+        var caja = document.getElementById('faltantes');
+        caja.textContent = lista.length ? 'Faltaron: ' + lista.join(' · ') : 'No faltó ninguna clave.';
+      });
+
+      // Marca de "lista" para las pruebas automáticas.
+      VALSA.interfaz.cargarDatos().then(function () {
+        setTimeout(function () { document.body.setAttribute('data-listo', 'si'); }, 0);
+      });
+    })();
+  </script>
+</body>
+</html>

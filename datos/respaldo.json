@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-18T07:59:22Z",
+  "generado": "2026-12-18T13:01:10Z",
   "archivo": "1ZSnsUowG0_ZiOiuTiUN-UqPirnrSxhrUgmWlW7w5oL0",
   "pestanas": {
     "PRODUCTOS": {
@@ -130,7 +130,7 @@
         ["pie.ayuda_titulo","Ayuda","footer-group.json"],
         ["pie.legal_titulo","Legal","footer-group.json"],
         ["pie.tienda_titulo","Tienda","footer-group.json"],
-        ["pie.tienda_texto","<p>Precios en pesos colombianos.</p><p>Envío a Bogotá y Cundinamarca: $10.000. Resto de Colombia: $17.000. Entrega en 2 a 5 días hábiles.</p>","footer-group.json (HTML)"],
+        ["pie.tienda_texto","<p>Precios en pesos colombianos.</p>","footer-group.json (HTML)"],
         ["pie.anio","© {{año}} VALSA · Colombia","footer.liquid"],
         ["pie.envio_nota","Envío a Bogotá y Cundinamarca: $10.000. Resto de Colombia: $17.000. Entrega en 2 a 5 días hábiles.","settings: cart_shipping_note"],
         ["whatsapp.boton","Escribir por WhatsApp","locales/es.json: whatsapp.fab_label"],
@@ -140,7 +140,19 @@
         ["whatsapp.cierre","Quedo pendiente para confirmar disponibilidad y coordinar el pago.","nueva"],
         ["whatsapp.marca_bajo_pedido","· bajo pedido","nueva"],
         ["whatsapp.numero","573154221794","solo digitos, como lo pide wa.me"],
-        ["whatsapp.numero_visible","+57 315 422 1794","como se muestra en pantalla"]
+        ["whatsapp.numero_visible","+57 315 422 1794","como se muestra en pantalla"],
+        ["nav.inicio","Inicio","menu de la cabecera: etiqueta"],
+        ["nav.inicio_url","index.html","menu de la cabecera: destino"],
+        ["nav.tienda","Tienda","menu de la cabecera: etiqueta"],
+        ["nav.tienda_url","tienda.html","menu de la cabecera: destino"],
+        ["nav.colecciones","Colecciones","menu de la cabecera: etiqueta; sus hijos salen de COLECCIONES"],
+        ["nav.colecciones_url","tienda.html","menu de la cabecera: destino"],
+        ["nav.contacto","Contacto","menu de la cabecera: etiqueta"],
+        ["nav.contacto_url","#contacto","menu de la cabecera: destino (ancla del pie)"],
+        ["pie.instagram_url","","si esta vacio, el icono de Instagram no se muestra"],
+        ["general.cargando","Valsa","locales/es.json: loader.label (se perdio al escribir la fila 91 y se restaura aqui)"],
+        ["marca.nombre","VALSA","nombre de la marca para aria-labels y textos que la necesiten"],
+        ["pie.instagram","Instagram","etiqueta del enlace de Instagram en el pie"]
       ]
     },
     "COLECCIONES": {
