@@ -237,9 +237,10 @@ fieldset {
   transform: translateY(-200%);
 }
 
+/* Aparece sobre la cabecera, que es arcilla: el anillo va en crema (8.65:1), como el de la cabecera. */
 .saltar-enlace:focus-visible {
   transform: none;
-  outline-color: var(--clay);
+  outline-color: var(--crema);
 }
 
 /* Movimiento reducido: todo aparece de una vez. */

@@ -176,6 +176,17 @@
   color: var(--on-clay);
 }
 
+/* Botón "Filtros" de la tienda: borde de los campos (--color-input); en hover solo el borde pasa al
+   color del texto, sin relleno (documento, 3.1, .tienda__open). */
+.boton--filtros {
+  border-color: var(--color-input);
+  color: var(--ink);
+}
+
+.boton--filtros:hover:not(:disabled, [aria-disabled="true"]) {
+  border-color: var(--ink);
+}
+
 /* Botón de la tarjeta: 36px, a todo el ancho, borde del texto al 25 %; en hover se rellena de arcilla. */
 .boton--tarjeta {
   width: 100%;
@@ -650,11 +661,21 @@
 
 /* =============================================================================================
  * Cabecera (assets/js/cabecera.js)
- * Fija arriba, sobre el fondo de página. A partir de 40px de scroll pasa a fondo con transparencia y
- * una línea fina abajo.
+ * Fija arriba, en arcilla, con el wordmark, los enlaces y los iconos en rosa. A partir de 40px de scroll
+ * pasa a arcilla al 96 % con desenfoque y una línea fina rosa al 20 % abajo. El 96 % es el mínimo para
+ * que el rosa no baje de 4.5:1 con algo claro debajo (4.67:1 sobre crema, 4.61:1 sobre una foto blanca).
+ * Contrastes sobre arcilla #653024: rosa #dca8b5 5.15:1; arena suave #d1b4a0 (hover) 5.37:1; crema
+ * #f4eab9 (anillo de foco y contador) 8.65:1.
  * ============================================================================================= */
 
 .cabecera {
+  --ink: var(--rose-te);
+  --ink-subtle: var(--rose-te);
+  --color-background: var(--clay);
+  --color-ring: var(--crema);                                       /* el anillo arcilla no se vería */
+  --color-secondary: var(--clay-soft);                              /* hover de los botones de icono */
+  --color-border: color-mix(in srgb, var(--rose-te) 20%, transparent);
+  --cabecera-hover: var(--arena-soft);
   position: sticky;
   top: 0;
   z-index: 50;
@@ -668,7 +689,7 @@
 
 .cabecera--scroll {
   border-bottom-color: var(--color-border);
-  background-color: color-mix(in srgb, var(--color-background) 85%, transparent);
+  background-color: color-mix(in srgb, var(--color-background) 96%, transparent);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
 }
@@ -679,6 +700,10 @@
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
+
+/* El desplegable de colecciones de escritorio sigue en arena (.superficie-clara): ahí el anillo de foco
+ * vuelve a arcilla, porque el crema sobre arena no se vería. */
+.cabecera .superficie-clara { --color-ring: var(--clay); }
 
 /* Fila: marca, menú y acciones repartidos a los extremos, 12px de relleno vertical. */
 .cabecera__fila {
@@ -728,6 +753,12 @@
 
 .cabecera__enlace:hover,
 .cabecera__enlace[aria-current="page"] { text-decoration: underline; }
+
+/* Hover de los enlaces y de la flecha de la cabecera: arena suave (5.37:1 sobre arcilla). */
+.cabecera__enlace:hover,
+.cabecera__desplegar:hover,
+.cabecera__movil-enlace:hover,
+.cabecera__movil-subenlace:hover { color: var(--cabecera-hover); }
 
 /* Botón del desplegable de colecciones: flecha de 16px que gira 180° al abrir. */
 .cabecera__desplegar {
@@ -797,7 +828,7 @@
   height: 14px;
 }
 
-/* Carrito con su contador: círculo de 18px en el acento, arriba a la derecha. */
+/* Carrito con su contador: círculo de 18px en crema, arriba a la derecha. */
 .cabecera__carrito { position: relative; }
 
 .cabecera__contador {
@@ -808,8 +839,8 @@
   height: 18px;
   padding-inline: var(--space-1);
   border-radius: var(--radius-full);
-  background-color: var(--accent);
-  color: var(--texto-sobre-acento);
+  background-color: var(--crema);   /* crema con el número en arcilla: 8.65:1, y se despega de la cabecera */
+  color: var(--clay);
   font-size: var(--text-2xs);
   font-weight: var(--font-weight-medium);
   line-height: 18px;
@@ -821,7 +852,8 @@
 .cabecera__menu-boton[aria-expanded="true"] .cabecera__icono-abrir { display: none; }
 .cabecera__menu-boton[aria-expanded="true"] .cabecera__icono-cerrar { display: inline-block; }
 
-/* Panel del menú móvil: ocupa la pantalla bajo la cabecera, con scroll propio. */
+/* Panel del menú móvil: ocupa la pantalla bajo la cabecera, con scroll propio. Toma los colores de la
+ * cabecera: arcilla, enlaces en rosa y la línea de arriba en rosa al 20 %. */
 .cabecera__panel {
   position: fixed;
   top: var(--cabecera-alto, 4rem);
@@ -894,25 +926,11 @@
 
 /* =============================================================================================
  * Pie (assets/js/pie.js)
- * Franja de arena con la balsa, bloques en rejilla (1, 2 y 4 columnas) y barra inferior. Va sobre el
- * fondo de página; con .superficie-oscura, en arcilla con el texto en oliva, como en el tema.
+ * Bloques en rejilla (1, 2 y 4 columnas) y barra inferior, sin franja encima. Va sobre el fondo de
+ * página; con .superficie-oscura, en arcilla con el texto en rosa y la barra inferior en crema.
  * ============================================================================================= */
 
 .pie { color: var(--ink); }
-
-/* Franja de arena de 64px con una balsa de 25.6 × 16px en arcilla texto al 28 %. */
-.pie__franja {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: var(--space-16);
-}
-
-.pie__balsa {
-  width: 1.6rem;
-  height: 1rem;
-  color: color-mix(in srgb, var(--clay-text) 28%, transparent);
-}
 
 /* Rejilla de bloques: 64px de relleno vertical y 48px de separación. */
 .pie__rejilla {
@@ -1006,7 +1024,7 @@
 .pie__texto a { text-decoration: none; }
 .pie__texto a:hover { text-decoration: underline; }
 
-/* Barra inferior: 12px centrado, 24 × 16px de relleno y un filete arriba. */
+/* Barra inferior: una línea de 12px centrada, 24 × 16px de relleno y un filete arriba. */
 .pie__barra {
   padding: var(--space-6) var(--space-4);
   border-top: 1px solid var(--color-border);
@@ -1017,17 +1035,21 @@
 
 .pie__barra > * + * { margin-top: var(--space-1); }
 
-/* Pie sobre arcilla, como en el tema: texto en oliva y la barra inferior en el color de página. */
+/* Pie sobre arcilla: texto, iconos y lockup en rosa (5.15:1), los enlaces en hover en arena suave
+ * (5.37:1), la barra inferior y el anillo de foco en crema (8.65:1), como en la cabecera. */
 .pie.superficie-oscura {
-  --ink: var(--olive-mineral);
-  --color-ring: var(--olive-mineral);
+  --ink: var(--rose-te);
+  --color-ring: var(--crema);
   color: var(--ink);
 }
 
 .pie.superficie-oscura .pie__red { --pie-red-hover: var(--acento-sobre-arcilla); }
 
+.pie.superficie-oscura .pie__red:hover,
+.pie.superficie-oscura .pie__texto a:hover { color: var(--acento-sobre-arcilla); }
+
 .pie.superficie-oscura .pie__barra {
-  border-top-color: color-mix(in srgb, var(--olive-mineral) 30%, transparent);
+  border-top-color: color-mix(in srgb, var(--rose-te) 20%, transparent);
   color: var(--on-clay);
 }
 
@@ -1191,8 +1213,14 @@
 
 .tarjeta-coleccion:hover { border-color: var(--clay); }
 
-/* Foto cuadrada (1:1) sobre papel de foto, al ras de la tarjeta. */
+/* Foto cuadrada (1:1) sobre papel de foto, al ras de la tarjeta. La foto de modelo es 4:5: se recorta
+ * al centro. */
 .tarjeta-coleccion__foto { border-radius: 0; }
+
+.tarjeta-coleccion__foto > img {
+  object-fit: cover;
+  object-position: center;
+}
 
 /* Cuerpo: 12px de relleno (16px desde 640px); nombre en Gilda de 24px y frase de 14px. */
 .tarjeta-coleccion__cuerpo { padding: var(--space-3); }
@@ -1232,14 +1260,13 @@
   .intro { padding-block: var(--space-28); }
 }
 
-/* Rejilla de destacados: la de producto (16px entre columnas, 40px entre filas), pero con 2 columnas hasta
- * 1024px y 3 desde ahí, para que los seis destacados queden en filas completas. La rejilla base sigue
- * como en el documento (2, 3 desde 640px y 4 desde 1024px) para la tienda. */
-@media (min-width: 640px) {
-  .rejilla-productos--portada { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
+/* Rejilla de destacados: la de producto (16px entre columnas, 40px entre filas), pero con 1 columna en
+ * móvil para que cada pieza se vea grande y 3 desde 640px, donde los tres destacados quedan en una fila
+ * (en tableta y en escritorio). La rejilla base sigue como en el documento (2, 3 desde 640px y 4 desde 1024px)
+ * para la tienda. */
+.rejilla-productos--portada { grid-template-columns: minmax(0, 1fr); }
 
-@media (min-width: 1024px) {
+@media (min-width: 640px) {
   .rejilla-productos--portada { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
@@ -1247,4 +1274,62 @@
 .seccion-destacados__pie {
   margin-top: var(--space-10);
   text-align: center;
+}
+
+/* =============================================================================================
+ * Tienda (tienda.html, assets/js/tienda.js; documento, 2.4)
+ * Barra con el botón "Filtros" y los chips, la rejilla de producto y el panel lateral de filtros. Los
+ * componentes son los de arriba (.boton, .chip, .rejilla-productos, .estado-vacio, .panel-lateral,
+ * .grupo-filtro, .casilla, .muestra-color, .campo, .desplegable); aquí solo va el acomodo de la página.
+ * ============================================================================================= */
+
+/* Barra: fondo de página, 56px de relleno arriba y 24px abajo, borde inferior de --color-border al 50 %. */
+.barra-tienda {
+  padding-top: var(--space-14);
+  padding-bottom: var(--space-6);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-border) 50%, transparent);
+}
+
+/* Chips de los filtros activos: 16px debajo del botón, 8px entre chips. */
+.barra-tienda__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+/* Insignia del botón "Filtros" con el número de filtros activos: círculo de 18px en el acento con texto
+ * arcilla oscurecida de 10.4px (como el contador del carrito; 4.87:1). */
+.boton__contador {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding-inline: var(--space-1);
+  border-radius: var(--radius-full);
+  background-color: var(--accent);
+  color: var(--texto-sobre-acento);
+  font-size: var(--text-2xs);
+  font-weight: var(--font-weight-medium);
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+/* Resultados: 48px de relleno vertical. */
+.resultados-tienda { padding-block: var(--space-12); }
+
+/* Precio en el panel: los dos campos en fila con la palabra entre ellos, y el rango real debajo (12px). */
+.grupo-filtro__precio {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
+}
+
+.grupo-filtro__nota {
+  margin-top: var(--space-2);
+  font-size: var(--text-xs);
+  line-height: var(--text-xs--line-height);
 }

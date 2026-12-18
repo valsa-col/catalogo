@@ -7,6 +7,7 @@
  * carga de datos. Sin datos (ni hoja ni respaldo), la cabecera queda vacía.
  *
  * API: VALSA.cabecera.actualizarCarrito(n) cambia el contador sin recargar (la usa la sección 8).
+ *      VALSA.cabecera.marcarActivos() recalcula el enlace activo del menú (la usa la tienda al filtrar).
  */
 (function () {
   'use strict';
@@ -14,7 +15,7 @@
   var VALSA = (window.VALSA = window.VALSA || {});
   if (VALSA.cabecera) return;
 
-  var RUTA_LOGO = 'assets/marca/valsa-wordmark-arcilla-v11.svg'; // 8.65:1 sobre el crema
+  var RUTA_LOGO = 'assets/marca/valsa-wordmark-rosa-v11.svg'; // 5.15:1 sobre la cabecera arcilla
   var RUTA_BANDERA = 'assets/marca/iconos/icon-flag-co.svg';
   var UMBRAL_SCROLL = 40;  // px de scroll a partir de los que la cabecera pasa a "con scroll"
   var GRACIA_MS = 150;     // margen antes de cerrar el desplegable al sacar el mouse
@@ -44,7 +45,8 @@
     actualizarCarrito: function (n) {
       carrito.piezas = Math.max(0, parseInt(n, 10) || 0);
       pintarContador();
-    }
+    },
+    marcarActivos: function () { marcarActivos(); }
   };
 
   // ------------------------------------------------------------------------------------------
@@ -68,12 +70,46 @@
     });
   }
 
+  // Enlaces pintados (escritorio y móvil), para poder recalcular cuál es el activo sin repintar.
+  var vinculos = [];
+
   function enlace(ui, clase, item) {
-    return ui.crear('a', {
-      class: clase,
-      href: item.href,
-      'aria-current': ui.esPaginaActual(item.href) ? 'page' : null
-    }, item.etiqueta);
+    var a = ui.crear('a', { class: clase, href: item.href }, item.etiqueta);
+    vinculos.push({ el: a, clave: item.clave || null, href: item.href });
+    return a;
+  }
+
+  // Ruta de un enlace o de la página, con "/" e "/index.html" como la misma.
+  function ruta(href) {
+    try { return new URL(href, window.location.href).pathname.replace(/\/index\.html$/, '/'); }
+    catch (e) { return null; }
+  }
+
+  // Marca con aria-current el enlace activo, según la página y el estado de los filtros:
+  // - menú principal: el enlace cuya página es esta; si dos apuntan a la misma (Tienda y Colecciones van
+  //   a tienda.html), con una colección filtrada en la URL es Colecciones y si no, el otro;
+  // - colecciones del desplegable: solo la que coincide exacta con la URL (página y parámetros).
+  // La tienda la vuelve a llamar cada vez que cambia los filtros.
+  function marcarActivos() {
+    var ui = VALSA.interfaz;
+    if (!ui) return;
+    var aqui = ruta(window.location.href);
+    var hayColeccion = !!new URLSearchParams(window.location.search).get('coleccion');
+    var principales = vinculos.filter(function (v) { return v.clave && v.href.charAt(0) !== '#' && ruta(v.href) === aqui; });
+    var claves = {};
+    principales.forEach(function (v) { claves[v.clave] = true; });
+    var elegida = null;
+    if (Object.keys(claves).length === 1) elegida = principales[0].clave;
+    else if (Object.keys(claves).length > 1) {
+      elegida = hayColeccion && claves['nav.colecciones']
+        ? 'nav.colecciones'
+        : principales.filter(function (v) { return v.clave !== 'nav.colecciones'; })[0].clave;
+    }
+    vinculos.forEach(function (v) {
+      var activo = v.clave ? v.clave === elegida : ui.esPaginaActual(v.href);
+      if (activo) v.el.setAttribute('aria-current', 'page');
+      else v.el.removeAttribute('aria-current');
+    });
   }
 
   // ------------------------------------------------------------------------------------------
@@ -310,6 +346,7 @@
       prepararMenuMovil(ui, hueco, botonMenu, panel);
     }
     pintarContador();
+    marcarActivos();
 
     // Estado "con scroll".
     var revisar = function () { hueco.classList.toggle('cabecera--scroll', window.scrollY > UMBRAL_SCROLL); };

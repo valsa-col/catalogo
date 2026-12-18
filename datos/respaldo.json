@@ -1,11 +1,11 @@
 {
-  "generado": "2026-12-18T13:41:00Z",
+  "generado": "2026-12-18T17:18:29Z",
   "archivo": "1ZSnsUowG0_ZiOiuTiUN-UqPirnrSxhrUgmWlW7w5oL0",
   "pestanas": {
     "PRODUCTOS": {
       "encabezados": ["sku","nombre","slug","coleccion","color_1","color_2","material","largo_cm","cierre","precio_cop","disponible","insignia","descripcion","foto_producto_id","foto_modelo_id","fecha_alta","destacado"],
       "filas": [
-        ["LDC-COR-002","Coral Mosaico","coral-mosaico","coral","Rojo","Azul","Mostacilla","230","Enrollar","110000","TRUE","","","1-tNcuVmszikd4VKL15QPQBHEzav9zDHp","1AlSRUGyK2BdQvVPelQobd5_js2Qzx0G8","2026-12-18","TRUE"],
+        ["LDC-COR-002","Coral Mosaico","coral-mosaico","coral","Rojo","Azul","Mostacilla","230","Enrollar","110000","TRUE","","","1-tNcuVmszikd4VKL15QPQBHEzav9zDHp","1AlSRUGyK2BdQvVPelQobd5_js2Qzx0G8","2026-12-18","2"],
         ["LDC-COR-005","Coral Cerezo","coral-cerezo","coral","Rojo","Rosado","Mostacilla","230","Enrollar","110000","TRUE","","","1tFNHKG2ipRA2-PxnDuqUIE7psYnG-JB7","1CplCwo6gT1b3AR7C2piY5nuWja37BCdn","2026-12-18",""],
         ["LDC-COR-007","Coral Syrah","coral-syrah","coral","Vinotinto","Morado","Mostacilla","230","Enrollar","110000","TRUE","","","1MIEtQvrQ5F3Ql4z7d5Jkp5AKct14R1qu","1wb6Bx4zZN2ZUvZb6eMLICjWFZ1z6vwil","2026-12-18",""],
         ["LDC-COR-008","Coral Acacia","coral-acacia","coral","Verde","","Mostacilla","230","Enrollar","110000","TRUE","","","1_bZXhyBwBTPZ-ObHgP5bvh3MPgGeJSij","1QoKXjuj1KsV253xAy48LDQiTv684QUrZ","2026-12-18",""],
@@ -13,13 +13,13 @@
         ["LDC-COR-010","Coral Otoño","coral-otono","coral","Blanco","Vinotinto","Mostacilla","230","Enrollar","110000","TRUE","","","1fQTR9QRsJkN39QtR5SPqXE5tFEvAVw_l","1kgv7n6N1lVuooxgSCApvgNNoqqocd30p","2026-12-18",""],
         ["LDC-COR-011","Coral Glaciar","coral-glaciar","coral","Azul","","Mostacilla","230","Enrollar","110000","TRUE","","","15cG1nK6q0elMS4XcWtrj7MJh5BoPTFlT","180NRF1HkkF2BLoOfSa2GfH3tZn0RMcvT","2026-12-18",""],
         ["LDC-COR-012","Coral Medusa","coral-medusa","coral","Aguamarina","","Mostacilla","230","Enrollar","110000","TRUE","","","11xYh7no8Xiag10XBtXjbgq2frvjLa-ei","1jxpLRUxmfsZsLXgG52YE0CxahAA79Nec","2026-12-18",""],
-        ["LDC-COB-001","Cobra Índigo","cobra-indigo","cobra","Azul","","Murano","180","Enrollar","80000","TRUE","","","1IwhCMo34CfmIFMyujbt2NEyF-f65BEqI","1KRpwYoQh_99_GS5BFJcYTcC08oXjy7qM","2026-12-18","TRUE"],
+        ["LDC-COB-001","Cobra Índigo","cobra-indigo","cobra","Azul","","Murano","180","Enrollar","80000","TRUE","","","1IwhCMo34CfmIFMyujbt2NEyF-f65BEqI","1KRpwYoQh_99_GS5BFJcYTcC08oXjy7qM","2026-12-18",""],
         ["LDC-COB-002","Cobra Lavanda","cobra-lavanda","cobra","Morado","","Murano","180","Enrollar","80000","TRUE","","","10m0k-Qt7FVs_btV-_jEQYmVOZtO0fhnT","1YfaftbknTVxJBJ_CiworkcFOcVfZkHLM","2026-12-18",""],
         ["LDC-COB-004","Cobra Negra","cobra-negra","cobra","Negro","","Murano","180","Enrollar","80000","TRUE","","","1MKzTJE8Xdfwi-KWUiQ425gQSwQJhzh5G","1mDvHz8CV7s1QwH_yMmwwyOvn3gC4ZLeY","2026-12-18",""],
         ["LDC-COB-005","Cobra de Mar","cobra-de-mar","cobra","Aguamarina","","Murano","180","Enrollar","80000","TRUE","","","1t2w_qaO3rNyLPkobowGhi0hfsUbKdQJR","1UL52ZK5oYRaDaxr1r6JxY3Tsz7uwqTat","2026-12-18",""],
         ["LDC-COB-007","Cobra Volcán","cobra-volcan","cobra","Rojo","","Murano","180","Enrollar","80000","TRUE","","","10LyKH9qp7In85twjjh1GIOaibx4HO9Qf","1w2Svt-pJFlH4TljcsAYHXn1Rn7V46sPF","2026-12-18",""],
         ["LDC-COB-008","Cobra de Canela","cobra-de-canela","cobra","Café","","Murano","180","Enrollar","80000","TRUE","","","1YprvDjrTgBbqbLoCn1qa_QWZKi9jA5Ul","1LKKcdxY-MzhrAVuLIuQrxXGitehYEpGc","2026-12-18",""],
-        ["LDC-HUE-001","Uva","uva","huerta","Morado","Azul","Piedras Naturales","42","Pico de Loro","70000","TRUE","bajo_pedido","","1v5IMHol-UEQ6Wo0pEWQCvtvxS5_bYgKc","1Yf8MJ4zwIJlXY5ebXdl-rZQ9sV9eXP7n","2026-12-18","TRUE"],
+        ["LDC-HUE-001","Uva","uva","huerta","Morado","Azul","Piedras Naturales","42","Pico de Loro","70000","TRUE","bajo_pedido","","1v5IMHol-UEQ6Wo0pEWQCvtvxS5_bYgKc","1Yf8MJ4zwIJlXY5ebXdl-rZQ9sV9eXP7n","2026-12-18",""],
         ["LDC-HUE-002","Agraz","agraz","huerta","Morado","Azul","Piedras Naturales","42","Pico de Loro","70000","TRUE","bajo_pedido","","1XKB37C8Z8PQufO3bwnV551kW_DD5nkyi","1UOhWyesmtQTaqv92O456UQGj0bBtgVT1","2026-12-18",""],
         ["LDC-HUE-003","Kiwi","kiwi","huerta","Verde","Rosado","Piedras Naturales","42","Pico de Loro","70000","TRUE","bajo_pedido","","1cdP1GfEjF7oK8A1sxXps0ONjJJJtF4bJ","1U2FSggmXvn38Hlz0Ia6mIYbXZxhHADt3","2026-12-18",""],
         ["LDC-HUE-004","Tamarindo","tamarindo","huerta","Naranja","Dorado","Piedras Naturales","42","Pico de Loro","70000","TRUE","bajo_pedido","","1nB_i9Wl9azvYO0zJdsmAnaiqI8lL14rA","1GxaqbErQDY1gYFh43FOGzUohyJhJqkXX","2026-12-18",""],
@@ -29,17 +29,17 @@
         ["LDC-HUE-009","Arándano","arandano","huerta","Azul","Verde","Piedras Naturales","42","Pico de Loro","70000","TRUE","bajo_pedido","","19wNMzAfbonqxFfyC2P2kKCyb498_xTyH","1CKVMuhoQgcDIJZJQTvVZm1HymfvyNw4k","2026-12-18",""],
         ["LDC-HUE-011","Frambuesa","frambuesa","huerta","Rosado","Verde","Piedras Naturales","42","Pico de Loro","70000","TRUE","bajo_pedido","","16AV6Y4PCJpybeWX8gpwIHi4wKSFTd8Xo","1b47JZz0QSZFZ-oe8DzeMdGE52w7o91vm","2026-12-18",""],
         ["LDC-HUE-012","Uva Verde","uva-verde","huerta","Verde","","Piedras Naturales","42","Pico de Loro","70000","TRUE","bajo_pedido","","1xK69WJxfXlJbx9-b8HeFj1kknhW4ugd-","1vDwufNdZfXvuIKRJ6p4jN5HQNXnxOfIC","2026-12-18",""],
-        ["LDC-ELM-001","Fuego","fuego","elemento","Rojo","","Piedra Picada","162","Enrollar","70000","TRUE","bajo_pedido","","1mOgrgIv9ihECHBSWgUZvMETvn2xnXyVd","1uOd6rQijl-XtydfL3q40h0t5YkgmsypY","2026-12-18","TRUE"],
+        ["LDC-ELM-001","Fuego","fuego","elemento","Rojo","","Piedra Picada","162","Enrollar","70000","TRUE","bajo_pedido","","1mOgrgIv9ihECHBSWgUZvMETvn2xnXyVd","1uOd6rQijl-XtydfL3q40h0t5YkgmsypY","2026-12-18","1"],
         ["LDC-ELM-002","Agua","agua","elemento","Azul","","Piedra Picada","162","Enrollar","70000","TRUE","","","1OSAYRjefB9188mb-B_iIiIRtpIVa_3g_","1bQ1sz1VW6-S2ceyQOPF9wkFBAWQFvP2e","2026-12-18",""],
         ["LDC-ELM-003","Tierra","tierra","elemento","Verde","","Piedra Picada","162","Enrollar","70000","TRUE","","","1PsIJ32jenitfZ5b8d-FRWzH6a08ZU9kn","1tedH3AQVG-fgHNlMNTSAqM_53Xx_bN7O","2026-12-18",""],
         ["LDC-ELM-004","Aire","aire","elemento","Aguamarina","","Piedra Picada","162","Enrollar","70000","TRUE","","","1UdyxjhC4REhklpRehcywCIbJ-gM4d9QW","1m0gRiMvQo8cxQfOjXb1helvhBOgDztSB","2026-12-18",""],
-        ["LDC-REC-001","Santorini","santorini","recuerdos","Azul","","Mostacilla","42","Pico de Loro","70000","TRUE","","","1uwpAwLh-u0Sm7vjumNdnpL-Cv4kFZoFj","1jYqMkcRyBCRoONZGVDZClVdNueERlGWb","2026-12-18","TRUE"],
+        ["LDC-REC-001","Santorini","santorini","recuerdos","Azul","","Mostacilla","42","Pico de Loro","70000","TRUE","","","1uwpAwLh-u0Sm7vjumNdnpL-Cv4kFZoFj","1jYqMkcRyBCRoONZGVDZClVdNueERlGWb","2026-12-18","3"],
         ["LDC-REC-002","Moscú","moscu","recuerdos","Rojo","","Mostacilla","42","Pico de Loro","70000","TRUE","","","1enMMbFoCYtk0gA6HpC3AMfEW86ACsJ9x","1PdAcUKDavM7Bz1LwAP98LfHr9ql-UXLy","2026-12-18",""],
         ["LDC-REC-003","París","paris","recuerdos","Morado","","Mostacilla","42","Pico de Loro","70000","TRUE","","","1UUFaSFC--h8moGF8A_ypYpwDNZWjCa0o","1zU5LVsvO5R0IpmiDlLj0tio3pVr7BJsw","2026-12-18",""],
         ["LDC-REC-004","Amazonas ","amazonas","recuerdos","Verde","","Mostacilla","42","Pico de Loro","70000","TRUE","","","1KvuVTGPY5I0DT-9giTTyUITZ96hMfDlE","1VmoCigNRZXqRK3GrjxgcqTDfT6m63UUb","2026-12-18",""],
         ["LDC-REC-005","Venecia","venecia","recuerdos","Rosado","Vinotinto","Mostacilla","42","Pico de Loro","70000","TRUE","","","1jpW4qg-U00R0eh-ncRUTzyYNWbue9qvo","1UixvHbVtw8kbEFgc3n6O7rIb3I84jADG","2026-12-18",""],
         ["LDC-REC-006","Londres","londres","recuerdos","Aguamarina","Negro","Mostacilla","42","Pico de Loro","75000","TRUE","","","11Guu414K82MhI_QyubETNFabeZfOw-xp","1U6S29WxcvgVsLwmefSSh1yzkPwYZNFWF","2026-12-18",""],
-        ["LDC-RAI-001","Cala","cala","raices","Azul","","Murano","150","Enrollar","80000","TRUE","","","1jfWntpVbS4uVLe8Hw3WZFoYay_eWUHs3","1oR7hs81AasVAIneuvtyxwVP7pux9UYWT","2026-12-18","TRUE"],
+        ["LDC-RAI-001","Cala","cala","raices","Azul","","Murano","150","Enrollar","80000","TRUE","","","1jfWntpVbS4uVLe8Hw3WZFoYay_eWUHs3","1oR7hs81AasVAIneuvtyxwVP7pux9UYWT","2026-12-18",""],
         ["LDC-RAI-002","Oliva","oliva","raices","Verde","","Murano","150","Enrollar","80000","TRUE","","","12AixRlIKgufnzXeLPo3qwlc81mhIqkFx","1QqbI5ggePA6LDulzbfhPE32lixfW2X52","2026-12-18",""],
         ["LDC-RAI-003","Brisa","brisa","raices","Aguamarina","","Murano","150","Enrollar","80000","TRUE","","","1TIh6yrq6-Ckv6S3tSMTjehZsOh05TvAZ","1jfhsZU-e_beIelBoJn-AOmLyA6aLJjTy","2026-12-18",""],
         ["LDC-RAI-004","Laguna","laguna","raices","Aguamarina","","Murano","150","Enrollar","80000","TRUE","","","1ejpg6DkV7O20XSxLulD_jpadCX1BE39i","14KrG1kUEUoVEEj2OBr9udHGKuP8Xcdg7","2026-12-18",""],
@@ -147,8 +147,6 @@
         ["nav.tienda_url","tienda.html","menu de la cabecera: destino"],
         ["nav.colecciones","Colecciones","menu de la cabecera: etiqueta; sus hijos salen de COLECCIONES"],
         ["nav.colecciones_url","tienda.html","menu de la cabecera: destino"],
-        ["nav.contacto","Contacto","menu de la cabecera: etiqueta"],
-        ["nav.contacto_url","#contacto","menu de la cabecera: destino (ancla del pie)"],
         ["pie.instagram_url","","si esta vacio, el icono de Instagram no se muestra"],
         ["general.cargando","Valsa","locales/es.json: loader.label (se perdio al escribir la fila 91 y se restaura aqui)"],
         ["marca.nombre","VALSA","nombre de la marca para aria-labels y textos que la necesiten"],
@@ -158,18 +156,24 @@
         ["home.destacados_enlace","Ver todos los collares","PROPUESTO por Instinct: etiqueta del enlace a la tienda"],
         ["meta.titulo_home","VALSA · Accesorios hechos a mano","PROPUESTO: titulo de la pestaña del navegador en la portada"],
         ["meta.descripcion_home","Collares hechos a mano en Colombia. Seis colecciones y pedido por WhatsApp.","PROPUESTO: meta description de la portada"],
-        ["general.saltar","Saltar al contenido","enlace de salto al contenido, primero en el orden de tabulacion"]
+        ["general.saltar","Saltar al contenido","enlace de salto al contenido, primero en el orden de tabulacion"],
+        ["tienda.to","a","conector del rango de precios: se lee '70.000 a 110.000' "],
+        ["meta.titulo_tienda","Collares · VALSA","PROPUESTO: titulo de la pestaña del navegador en tienda.html "],
+        ["meta.descripcion_tienda","Collares hechos a mano. Precios en pesos colombianos, envío a toda Colombia.","PROPUESTO: meta description de tienda.html "],
+        ["ficha.no_encontrado","No encontramos ese collar.","PROPUESTO: titulo del estado vacio de la ficha cuando el sku no esta en la hoja "],
+        ["ficha.no_encontrado_texto","Puede que ya no esté disponible o que el enlace esté incompleto. En la tienda están todas las piezas que hay hoy.","PROPUESTO: texto del estado vacio de la ficha "],
+        ["ficha.volver_tienda","Ver todos los collares","PROPUESTO: boton del estado vacio de la ficha, enlaza a tienda.html "]
       ]
     },
     "COLECCIONES": {
-      "encabezados": ["nombre","slug","frase","orden"],
+      "encabezados": ["nombre","slug","frase","orden","sku_portada"],
       "filas": [
-        ["Coral","coral","Largos, livianos y con mil vueltas posibles.","1"],
-        ["Cobra","cobra","Brillo de vidrio que se desliza por el cuello.","2"],
-        ["Huerta","huerta","Redonditos, jugosos y de todos los colores.","3"],
-        ["Elemento","elemento","Fuego, agua, tierra y aire, en piedra.","4"],
-        ["Recuerdos","recuerdos","Lugares que se quedan contigo.","5"],
-        ["Raíces","raices","Piezas largas, tejidas en tonos de tierra y agua.","6"]
+        ["Coral","coral","Largos, livianos y con mil vueltas posibles.","1","LDC-COR-005"],
+        ["Cobra","cobra","Brillo de vidrio que se desliza por el cuello.","2","LDC-COB-005"],
+        ["Huerta","huerta","Redonditos, jugosos y de todos los colores.","3","LDC-HUE-007"],
+        ["Elemento","elemento","Fuego, agua, tierra y aire, en piedra.","4","LDC-ELM-001"],
+        ["Recuerdos","recuerdos","Lugares que se quedan contigo.","5","LDC-REC-001"],
+        ["Raíces","raices","Piezas largas, tejidas en tonos de tierra y agua.","6","LDC-RAI-002"]
       ]
     }
   }

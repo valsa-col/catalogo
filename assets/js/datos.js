@@ -40,10 +40,12 @@
  *   foto_modelo_id    texto    opcional     otra cosa, se ignora con aviso.
  *   fecha_alta        fecha    opcional     ISO (AAAA-MM-DD). Para ordenar por novedad; si falta o no es una
  *                                           fecha, queda en null y va al final de ese orden.
- *   destacado         booleano opcional     Va en la tira de destacados de la portada. Misma regla que
- *                                           disponible (TRUE, SI, SÍ, 1 o X); vacío, otro valor o sin la
- *                                           columna: false. No es obligatoria: si la pestaña no la trae,
- *                                           no entra el respaldo por eso.
+ *   destacado         número   opcional     Posición en los destacados de la portada: 1, 2, 3... Salen los
+ *                                           de número más bajo, en ese orden. Vacío, 0 o sin la columna: no
+ *                                           es destacado (false). Un valor viejo de verdadero (TRUE, SI, SÍ o
+ *                                           X) cuenta como destacado sin orden: true, y va después de los
+ *                                           numerados. Otro valor (negativo, texto): false, con aviso. No es
+ *                                           obligatoria: si la pestaña no la trae, no entra el respaldo por eso.
  *
  *   Un sku o un slug repetido: se queda el primero que pasa la validación y los demás se descartan.
  *   Las filas descartadas por otra razón (incluidas las no disponibles) no reservan su sku ni su slug.
@@ -52,7 +54,7 @@
  *     { sku, nombre, slug, coleccion, color_1, color_2, colores: [color_1, color_2 sin vacíos],
  *       material, largo_cm (número o null), cierre, precio_cop (número > 0), disponible: true,
  *       insignia ("bajo_pedido" o null), descripcion, foto_producto_id, foto_modelo_id,
- *       fecha_alta ("AAAA-MM-DD" o null), destacado (true o false) }
+ *       fecha_alta ("AAAA-MM-DD" o null), destacado (número > 0, true sin orden, o false) }
  *   El orden de la lista es el de la hoja.
  *
  * TEXTOS · clave, valor (la columna "nota" es para quien edita la hoja y no se carga)
@@ -66,10 +68,13 @@
  *   VALSA.datos.texto(clave, { nombre: valor }). Los nombres son los que están escritos en la hoja
  *   (count, title, sku, año...).
  *
- * COLECCIONES · nombre, slug, frase, orden
+ * COLECCIONES · nombre, slug, frase, orden, sku_portada (opcional)
  *   slug obligatorio y único (se pasa a minúsculas); fila sin slug o repetida se descarta con aviso.
  *   orden es un número; la lista sale ordenada por él y las que no lo tengan van al final.
- *   Forma: { nombre, slug, frase, orden (número o null) }
+ *   sku_portada es el collar cuya foto de modelo va en la tarjeta de la colección en la portada. Se pasa a
+ *   mayúsculas; vacío, sin la columna o sin la forma LDC-XXX-NNN: "" (con aviso en el último caso). Si el
+ *   SKU no está entre los collares mostrados, se avisa; quien pinte decide qué foto poner en su lugar.
+ *   Forma: { nombre, slug, frase, orden (número o null), sku_portada ("" si no hay) }
  *
  * FOTOS · ver VALSA.datos.fotos()
  *   Manda la copia del repo: img/<SKU>/01-1400.jpg y 01-700.jpg (modelo-1400.jpg y modelo-700.jpg para la
@@ -331,7 +336,12 @@
         avisar(avisos, donde + ' (' + slug + '): orden "' + o.orden + '" no es un número, va al final');
         orden = null;
       }
-      lista.push({ nombre: o.nombre, slug: slug, frase: o.frase, orden: orden });
+      var skuPortada = String(o.sku_portada || '').toUpperCase();
+      if (skuPortada && !FORMA_SKU.test(skuPortada)) {
+        avisar(avisos, donde + ' (' + slug + '): sku_portada "' + o.sku_portada + '" sin la forma LDC-XXX-NNN, se ignora');
+        skuPortada = '';
+      }
+      lista.push({ nombre: o.nombre, slug: slug, frase: o.frase, orden: orden, sku_portada: skuPortada });
     });
     // Orden estable: por "orden" y, a igual orden o sin él, como vienen en la hoja.
     return lista
@@ -421,6 +431,17 @@
         else avisar(avisos, donde + ': fecha_alta "' + o.fecha_alta + '" no es una fecha ISO, se ignora');
       }
 
+      // destacado: número de orden (> 0), true para un verdadero viejo sin número, false si no.
+      var destacado = false;
+      var valorDestacado = String(o.destacado || '');
+      if (valorDestacado) {
+        var posicion = leerNumero(valorDestacado); // null para el 0 y para lo que no es número
+        if (posicion !== null) destacado = posicion;
+        else if (/^0+(?:[.,]0+)?$/.test(valorDestacado)) destacado = false;
+        else if (VERDADEROS.indexOf(quitarTildes(valorDestacado.toLowerCase())) !== -1) destacado = true;
+        else avisar(avisos, donde + ': destacado "' + o.destacado + '" no es un número positivo, no va en destacados');
+      }
+
       function leerId(campo) {
         var id = o[campo];
         if (!id) return '';
@@ -447,7 +468,7 @@
         foto_producto_id: leerId('foto_producto_id'),
         foto_modelo_id: leerId('foto_modelo_id'),
         fecha_alta: fecha,
-        destacado: VERDADEROS.indexOf(quitarTildes(String(o.destacado || '').toLowerCase())) !== -1
+        destacado: destacado
       });
     });
     return lista;
@@ -631,6 +652,13 @@
       var colecciones = validarColecciones(tablas.COLECCIONES, avisos);
       var textos = validarTextos(tablas.TEXTOS, avisos);
       var collares = validarProductos(tablas.PRODUCTOS, colecciones, avisos);
+      var skusMostrados = Object.create(null);
+      collares.forEach(function (c) { skusMostrados[c.sku] = true; });
+      colecciones.forEach(function (c) {
+        if (c.sku_portada && !skusMostrados[c.sku_portada]) {
+          avisar(avisos, 'COLECCIONES (' + c.slug + '): sku_portada "' + c.sku_portada + '" no está entre los collares mostrados');
+        }
+      });
 
       // Claves que no están en la hoja: se completan con las del respaldo.
       if (origen === 'hoja' && respaldo.ok) {

@@ -9,7 +9,7 @@
  *
  * Partes:
  *   - Enlace a producto.html?sku=<SKU> con la foto 4:5 (01-700/01-1400) y, si existe, la de modelo encima,
- *     que entra al pasar el mouse. Sin foto, un bloque de color.
+ *     que entra al pasar el mouse (y que recién entonces se descarga). Sin foto, un bloque de color.
  *   - Insignia "bajo pedido" cuando el campo insignia del collar es bajo_pedido. Los collares no
  *     disponibles no llegan a la lista (datos.js), así que aquí no hay "Agotado".
  *   - Título, meta "Colección · color · color" y precio.
@@ -58,11 +58,14 @@
   }
 
   // <img> de una foto de datos.fotos(): la pequeña con srcset a la grande y la otra fuente de alternativa.
-  function imagen(foto, clase, alt, sizes) {
+  // diferida: la foto no se pide al pintar; src y srcset quedan en data-src y data-srcset hasta que
+  // cargarDiferida() los pasa (la foto de modelo, que solo se ve al pasar el mouse).
+  function imagen(foto, clase, alt, sizes, diferida) {
+    var prefijo = diferida ? ' data-' : ' ';
     return '<img' +
       (clase ? ' class="' + clase + '"' : '') +
-      ' src="' + esc(foto.pequena) + '"' +
-      ' srcset="' + esc(foto.pequena) + ' 700w, ' + esc(foto.grande) + ' 1400w"' +
+      prefijo + 'src="' + esc(foto.pequena) + '"' +
+      prefijo + 'srcset="' + esc(foto.pequena) + ' 700w, ' + esc(foto.grande) + ' 1400w"' +
       ' sizes="' + esc(sizes) + '"' +
       ' width="700" height="875" loading="lazy" decoding="async"' +
       ' alt="' + esc(alt) + '"' +
@@ -79,7 +82,8 @@
     var href = ui ? ui.url('producto.html?sku=' + encodeURIComponent(collar.sku)) : 'producto.html?sku=' + encodeURIComponent(collar.sku);
     var fotos = VALSA.datos ? VALSA.datos.fotos(collar) : { producto: null, modelo: null };
 
-    // Foto: la de producto; encima, la de modelo, que entra al pasar el mouse (decorativa).
+    // Foto: la de producto; encima, la de modelo, que entra al pasar el mouse (decorativa). La de modelo
+    // es diferida: se pide la primera vez que el mouse entra en la tarjeta, así en táctil no se descarga.
     var foto = '';
     if (collar.insignia === 'bajo_pedido') {
       var insignia = texto('tarjeta.insignia_bajo_pedido');
@@ -87,7 +91,7 @@
     }
     if (fotos.producto) {
       foto += imagen(fotos.producto, '', texto('tarjeta.alt', { title: collar.nombre }), sizes);
-      if (fotos.modelo) foto += imagen(fotos.modelo, 'tarjeta-producto__foto-2', '', sizes);
+      if (fotos.modelo) foto += imagen(fotos.modelo, 'tarjeta-producto__foto-2', '', sizes, true);
     }
     var claseFoto = 'foto' + (fotos.producto ? '' : ' foto--vacia');
 
@@ -117,6 +121,24 @@
     }
     return html + '</article>';
   }
+
+  // Foto de modelo: se pide al primer paso del mouse por la tarjeta (solo puntero de mouse: en táctil el
+  // cambio de foto no existe y la descarga sobraría).
+  function cargarDiferida(img) {
+    var srcset = img.getAttribute('data-srcset');
+    var src = img.getAttribute('data-src');
+    img.removeAttribute('data-srcset');
+    img.removeAttribute('data-src');
+    if (srcset) img.srcset = srcset;
+    if (src) img.src = src;
+  }
+
+  document.addEventListener('pointerover', function (e) {
+    if (e.pointerType && e.pointerType !== 'mouse') return;
+    var tarjetaEl = e.target && e.target.closest ? e.target.closest('.tarjeta-producto') : null;
+    if (!tarjetaEl) return;
+    Array.prototype.forEach.call(tarjetaEl.querySelectorAll('img[data-src]'), cargarDiferida);
+  });
 
   // Un solo manejador para todos los botones "Agregar" de la página.
   document.addEventListener('click', function (e) {

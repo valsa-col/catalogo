@@ -10,8 +10,9 @@
  * (el tema pone Ayuda y Legal en medio).
  *
  * Hueco del sitio: <footer data-pie class="superficie-oscura"></footer>. Con esa clase el pie va en
- * arcilla con el texto en oliva, como en el tema (sobre crema el lockup oliva no se lee: 1.71:1).
- * Atributos del hueco: data-sin-franja quita la franja de arena (la ficha termina con el divisor).
+ * arcilla, con el lockup y los textos en rosa (5.15:1) y la barra inferior en crema. Empieza directo,
+ * sin franja encima.
+ * El primer pie de la página lleva id="contacto": los enlaces viejos a "#contacto" siguen cayendo ahí.
  *
  * Necesita datos.js e interfaz.js en la página, en cualquier orden. Sin datos, el pie queda vacío.
  */
@@ -21,7 +22,7 @@
   var VALSA = (window.VALSA = window.VALSA || {});
   if (VALSA.pie) return;
 
-  var RUTA_LOCKUP = 'assets/marca/valsa-lockup-horizontal-oliva-v11.svg';
+  var RUTA_LOCKUP = 'assets/marca/valsa-lockup-horizontal-rosa-v11.svg'; // 5.15:1 sobre arcilla
 
   var bloques = [];
   var contexto = null; // { ui, datos } cuando ya hay datos para pintar
@@ -74,16 +75,19 @@
     return ui.crear('div', { class: 'pie__bloque pie__bloque--marca' }, piezas);
   }
 
-  // Tienda: título y texto. El texto trae HTML de la hoja y se inserta tal cual.
+  // Tienda: título, texto y, debajo, la nota de envío. El texto trae HTML de la hoja y se inserta tal
+  // cual; la nota es texto plano.
   function bloqueTienda(ui) {
     var titulo = ui.t('pie.tienda_titulo');
     var html = ui.t('pie.tienda_texto');
-    if (!titulo && !html) return null;
+    var envio = ui.t('pie.envio_nota');
+    if (!titulo && !html && !envio) return null;
     var bloque = ui.crear('div', { class: 'pie__bloque pie__bloque--tienda' });
     if (titulo) bloque.appendChild(ui.crear('h2', { class: 'tagline pie__titulo' }, titulo));
-    if (html) {
+    if (html || envio) {
       var texto = ui.crear('div', { class: 'pie__texto' });
-      texto.innerHTML = html;
+      if (html) texto.innerHTML = html;
+      if (envio) texto.appendChild(ui.crear('p', { class: 'pie__envio' }, envio));
       bloque.appendChild(texto);
     }
     return bloque;
@@ -100,13 +104,9 @@
     var datos = contexto.datos;
     hueco.textContent = '';
     hueco.classList.add('pie');
-    // El primer pie de la página es el destino del enlace "#contacto" del menú.
+    // El primer pie de la página conserva id="contacto": el menú ya no lo enlaza, pero los enlaces
+    // viejos a "#contacto" siguen cayendo aquí.
     if (!hueco.id && !document.getElementById('contacto')) hueco.id = 'contacto';
-
-    if (!hueco.hasAttribute('data-sin-franja')) {
-      hueco.appendChild(ui.crear('div', { class: 'pie__franja superficie-clara' },
-        ui.crear('span', { class: 'balsa pie__balsa', 'aria-hidden': 'true' })));
-    }
 
     var rejilla = ui.crear('div', { class: 'pie__rejilla ancho-pagina' });
     bloques.slice().sort(function (a, b) { return (a.orden || 0) - (b.orden || 0); }).forEach(function (b) {
@@ -116,11 +116,10 @@
     });
     if (rejilla.children.length) hueco.appendChild(rejilla);
 
+    // Barra inferior: una sola línea, "© año VALSA · Colombia".
     var anio = String(new Date().getFullYear());
-    var lineas = [ui.t('pie.anio', { 'año': anio, anio: anio }), ui.t('pie.envio_nota')].filter(Boolean);
-    if (lineas.length) {
-      hueco.appendChild(ui.crear('div', { class: 'pie__barra' }, lineas.map(function (l) { return ui.crear('p', null, l); })));
-    }
+    var derechos = ui.t('pie.anio', { 'año': anio, anio: anio });
+    if (derechos) hueco.appendChild(ui.crear('div', { class: 'pie__barra' }, ui.crear('p', null, derechos)));
   }
 
   function pintarTodos() {
@@ -140,6 +139,14 @@
       if (!r) return; // sin datos ni respaldo: el pie queda vacío
       contexto = { ui: ui, datos: r };
       pintarTodos();
+      // Un enlace viejo a "#contacto": el id llega con el pie, después de que el navegador intentó el
+      // salto. Se repite cuando la página terminó de pintar su contenido (el cuadro siguiente).
+      if (window.location.hash === '#contacto') {
+        window.requestAnimationFrame(function () {
+          var destino = document.getElementById('contacto');
+          if (destino) destino.scrollIntoView();
+        });
+      }
     });
   }
 

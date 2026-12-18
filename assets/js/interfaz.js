@@ -82,6 +82,23 @@
     return valor;
   }
 
+  // Llena el HTML escrito con huecos: [data-texto="clave"] recibe el texto y [data-etiqueta="clave"] el
+  // aria-label. Si la clave falta, el elemento se quita (nunca queda vacío ni con la clave a la vista) y
+  // queda anotada en faltantes().
+  function llenarTextos(raiz) {
+    raiz = raiz || document;
+    Array.prototype.forEach.call(raiz.querySelectorAll('[data-texto]'), function (el) {
+      var valor = t(el.getAttribute('data-texto'));
+      if (valor) el.textContent = valor;
+      else el.remove();
+    });
+    Array.prototype.forEach.call(raiz.querySelectorAll('[data-etiqueta]'), function (el) {
+      var valor = t(el.getAttribute('data-etiqueta'));
+      if (valor) el.setAttribute('aria-label', valor);
+      else el.remove();
+    });
+  }
+
   // Claves de TEXTOS en el orden de la hoja.
   function claves() {
     return resultado && resultado.textos ? Object.keys(resultado.textos) : [];
@@ -184,6 +201,7 @@
     listo: listo,
     cargarDatos: cargarDatos,
     t: t,
+    llenarTextos: llenarTextos,
     claves: claves,
     url: url,
     esPaginaActual: esPaginaActual,

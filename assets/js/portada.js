@@ -4,15 +4,18 @@
  * Llena la página cuando cargan los datos (VALSA.interfaz.cargarDatos):
  *   - <head>: el título sale de meta.titulo_home y la meta description de meta.descripcion_home.
  *   - Hero: el alt del lockup sale de home.hero_alt; la foto de fondo es img/portada/hero-750.jpg en
- *     móvil e img/portada/hero-2000.jpg desde 640px y, si no carga, la foto de modelo del primer collar
- *     destacado (reemplazo provisional). El parallax suave sigue al scroll.
+ *     móvil e img/portada/hero-2000.jpg desde 640px y, si no carga, la foto de modelo del destacado
+ *     número 1 (reemplazo provisional). El parallax suave sigue al scroll.
  *   - Cada elemento con data-texto="clave" recibe ese texto de TEXTOS (también el enlace de salto al
  *     contenido, general.saltar, fuera de <main>). Si la clave falta, el elemento se quita (y queda
  *     anotada en VALSA.interfaz.faltantes()).
- *   - Colecciones: una tarjeta por fila de COLECCIONES, con la primera foto del primer collar disponible
- *     de esa colección (orden de la hoja). Sin collar con foto, la tarjeta lleva solo el nombre.
- *   - Destacados: los collares con destacado = true, en rejilla, con VALSA.tarjeta(). Sin destacados, la
- *     sección no sale.
+ *   - Colecciones: una tarjeta por fila de COLECCIONES, con la foto de modelo del collar que diga
+ *     sku_portada. Si la columna viene vacía, el SKU no está o no tiene foto de modelo, va la foto de
+ *     producto del primer collar disponible de la colección (orden de la hoja). Sin ninguna, la tarjeta
+ *     lleva solo el nombre.
+ *   - Destacados: los MAX_DESTACADOS collares con el número de destacado más bajo, en ese orden (un
+ *     verdadero viejo sin número va después), en rejilla, con VALSA.tarjeta(). Sin destacados, la sección
+ *     no sale.
  * Los bloques empiezan ocultos (hidden) y se muestran solo si quedaron con contenido.
  *
  * No lleva ningún texto escrito. Necesita datos.js, interfaz.js y tarjeta.js, en cualquier orden.
@@ -25,8 +28,22 @@
 
   var PARALLAX_FACTOR = 0.18;  // desplazamiento de la foto por px de scroll (documento, 1.6)
   var PARALLAX_TOPE = 700;     // px de scroll a partir de los que la foto ya no baja más
-  // Rejilla de destacados: 2 columnas hasta 1024px y 3 desde ahí (columna de 1152px con 16px entre columnas).
-  var SIZES_DESTACADOS = '(min-width: 1024px) 374px, 50vw';
+  var MAX_DESTACADOS = 3;
+  // Rejilla de destacados: 1 columna en móvil y 3 desde 640px (columna de 1152px con 16px entre columnas).
+  var SIZES_DESTACADOS = '(min-width: 1024px) 374px, (min-width: 640px) 33vw, 100vw';
+  // Tarjetas de colección: 2 columnas y 3 desde 1024px (columna de 1152px con 12px entre columnas).
+  var SIZES_COLECCIONES = '(min-width: 1024px) 376px, 50vw';
+
+  // Destacados en su orden: por número (más bajo primero), los "true" sin número al final y, a igualdad,
+  // el orden de la hoja. Devuelve como mucho MAX_DESTACADOS.
+  function destacados(collares) {
+    return collares
+      .map(function (c, i) { return { c: c, i: i, n: typeof c.destacado === 'number' ? c.destacado : Infinity }; })
+      .filter(function (x) { return x.c.destacado; })
+      .sort(function (a, b) { return (a.n - b.n) || (a.i - b.i); })
+      .slice(0, MAX_DESTACADOS)
+      .map(function (x) { return x.c; });
+  }
 
   // ------------------------------------------------------------------------------------------
   // Foto del hero
@@ -43,7 +60,7 @@
     var ui = VALSA.interfaz;
     if (!ui) return;
     ui.cargarDatos().then(function (r) {
-      var destacado = r ? r.collares.filter(function (c) { return c.destacado; })[0] : null;
+      var destacado = r ? destacados(r.collares)[0] : null;
       var foto = destacado && VALSA.datos ? VALSA.datos.fotos(destacado).modelo : null;
       if (!foto) {
         // Sin destacado o sin foto de modelo: el hero queda en arcilla con el lockup.
@@ -154,24 +171,37 @@
     if (!lista) return;
     r.colecciones.forEach(function (coleccion) {
       if (!coleccion.nombre) return;
-      // Primer collar de la colección (orden de la hoja; la lista ya trae solo los disponibles) que
-      // tenga foto de producto.
-      var foto = null;
-      for (var i = 0; i < r.collares.length && !foto; i++) {
-        if (r.collares[i].coleccion === coleccion.slug) foto = VALSA.datos.fotos(r.collares[i]).producto;
+      // De reserva: primer collar de la colección (orden de la hoja; la lista ya trae solo los
+      // disponibles) que tenga foto de producto.
+      var reserva = null;
+      for (var i = 0; i < r.collares.length && !reserva; i++) {
+        if (r.collares[i].coleccion === coleccion.slug) reserva = VALSA.datos.fotos(r.collares[i]).producto;
       }
+      // La que se quiere: la foto de modelo del collar de sku_portada.
+      var elegido = null;
+      if (coleccion.sku_portada) {
+        elegido = r.collares.filter(function (c) { return c.sku === coleccion.sku_portada; })[0] || null;
+      }
+      var modelo = elegido ? VALSA.datos.fotos(elegido).modelo : null;
+      var foto = modelo || reserva;
 
       var partes = [];
       if (foto) {
+        // Las dos fotos son 4:5; la caja es cuadrada y el CSS las recorta al centro (object-fit: cover).
+        // Si la de modelo no carga, el manejador de interfaz.js pasa a la de reserva (una sola alternativa:
+        // la de producto, que es la que se pide para este caso, en vez de la copia de Drive de la modelo).
         partes.push(ui.crear('div', { class: 'foto foto--cuadrada tarjeta-coleccion__foto' },
           ui.crear('img', {
             src: foto.pequena,
+            srcset: foto.pequena + ' 700w, ' + foto.grande + ' 1400w',
+            sizes: SIZES_COLECCIONES,
             width: 700,
             height: 875,
             alt: '',
             loading: 'lazy',
             decoding: 'async',
-            'data-alternativa': foto.alternativaPequena,
+            'data-alternativa': modelo && reserva ? reserva.pequena : foto.alternativaPequena,
+            'data-portada-de': modelo ? elegido.sku : null,
             'data-foto': true
           })));
       }
@@ -193,8 +223,7 @@
   function pintarDestacados(r) {
     var rejilla = document.querySelector('[data-destacados]');
     if (!rejilla || typeof VALSA.tarjeta !== 'function') return;
-    var html = r.collares
-      .filter(function (c) { return c.destacado; })
+    var html = destacados(r.collares)
       .map(function (c) { return VALSA.tarjeta(c, { nivel: 3, sizes: SIZES_DESTACADOS }); })
       .join('');
     rejilla.innerHTML = html;
