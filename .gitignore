@@ -1,18 +1,22 @@
-# Build and Release Folders
-bin-debug/
-bin-release/
-[Oo]bj/
-[Bb]in/
+# .gitignore del catálogo de VALSA: sitio estático sin build.
+# No se ignoran img/, datos/, assets/ ni docs/: todo eso se publica.
 
-# Other files and folders
-.settings/
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
 
-# Executables
-*.swf
-*.air
-*.ipa
-*.apk
+# Editores
+.vscode/
+.idea/
+*.swp
+*~
 
-# Project files, i.e. `.project`, `.actionScriptProperties` and `.flexProperties`
-# should NOT be excluded as they contain compiler settings and other important
-# information for Eclipse / Flash Builder.
+# Temporales
+*.tmp
+*.log
+.cache/
+node_modules/
+
+# Paquetes ZIP (las imágenes y la marca llegan en ZIP, pero no se suben al repo)
+*.zip
