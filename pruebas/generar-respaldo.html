@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Pruebas · generar respaldo</title>
+  <style>
+    body { font: 14px/1.5 system-ui, sans-serif; margin: 0 auto; padding: 1rem; max-width: 760px; color: #222; }
+    .aviso-pruebas { background: #fff3c4; border: 1px solid #e0c060; padding: .6rem .8rem; margin-bottom: 1rem; }
+    button { font: inherit; padding: .4rem .9rem; margin: 0 .4rem .4rem 0; cursor: pointer; }
+    #estado { white-space: pre-wrap; background: #f6f6f6; padding: .6rem; min-height: 3rem; font-family: ui-monospace, monospace; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="aviso-pruebas"><strong>Página de mantenimiento.</strong> No forma parte del sitio ni está en su menú.</div>
+
+  <h1>Generar el respaldo de la hoja</h1>
+  <p>Lee las tres pestañas de la hoja (PRODUCTOS, TEXTOS y COLECCIONES) y descarga
+    <code>respaldo.json</code>. Hay que moverlo a <code>datos/respaldo.json</code>, en lugar del anterior.
+    Si alguna pestaña no responde o no trae las columnas esperadas, no se descarga nada.</p>
+  <p>El segundo botón revisa qué SKU tienen sus cuatro fotos en <code>img/</code> y descarga
+    <code>fotos-locales.json</code>, que va en <code>datos/fotos-locales.json</code>. Úsalo cuando se agregue
+    una carpeta de fotos al repo.</p>
+  <p>La página tiene que abrirse servida (<code>python3 -m http.server 8000</code>), no como archivo.</p>
+
+  <button type="button" id="generar">Generar respaldo.json</button>
+  <button type="button" id="fotos">Generar fotos-locales.json</button>
+  <div id="estado">Listo.</div>
+
+  <script src="../assets/js/datos.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var I = VALSA.datos.interno;
+      var LIMITE_MS = 20000; // aquí hay tiempo: es una tarea manual
+      var ARCHIVOS_FOTO = ['01-1400.jpg', '01-700.jpg', 'modelo-1400.jpg', 'modelo-700.jpg'];
+      var estado = document.getElementById('estado');
+
+      function anotar(linea) { estado.textContent += '\n' + linea; }
+      function ahoraISO() { return new Date().toISOString().replace(/\.\d{3}Z$/, 'Z'); }
+
+      function descargar(nombre, contenido) {
+        var blob = new Blob([contenido], { type: 'application/json' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = nombre;
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+      }
+
+      // Lee hoja.json y las tres pestañas. Resuelve con { archivo, pestanas } o rechaza con el motivo.
+      function leerPestanas() {
+        return I.pedir(I.RAIZ + 'datos/hoja.json', LIMITE_MS).then(JSON.parse).then(function (hoja) {
+          anotar('Hoja: ' + hoja.archivo);
+          return Promise.all(I.PESTANAS.map(function (nombre) {
+            var url = I.urlExportacion(hoja.archivo, hoja.pestanas[nombre].gid);
+            return I.pedir(url, LIMITE_MS).then(function (texto) {
+              if (/^\s*<(?:!doctype|html)/i.test(texto)) throw new Error(nombre + ': llegó HTML y no CSV (¿la hoja es pública?)');
+              var tabla = I.csvATabla(texto);
+              var problema = I.revisarTabla(nombre, tabla);
+              if (problema) throw new Error(problema);
+              anotar(nombre + ': ' + tabla.filas.length + ' filas, ' + tabla.encabezados.length + ' columnas');
+              return tabla;
+            }, function (e) { throw new Error(nombre + ': ' + e.message); });
+          })).then(function (tablas) {
+            var pestanas = {};
+            I.PESTANAS.forEach(function (n, i) { pestanas[n] = tablas[i]; });
+            return { archivo: hoja.archivo, pestanas: pestanas };
+          });
+        });
+      }
+
+      // Mismo formato que el respaldo que ya está en el repo: una fila por línea, para que los diff se lean bien.
+      function serializarRespaldo(r) {
+        var J = function (v) { return JSON.stringify(v); };
+        var l = ['{', '  "generado": ' + J(r.generado) + ',', '  "archivo": ' + J(r.archivo) + ',', '  "pestanas": {'];
+        I.PESTANAS.forEach(function (n, i) {
+          var p = r.pestanas[n];
+          l.push('    ' + J(n) + ': {');
+          l.push('      "encabezados": ' + J(p.encabezados) + ',');
+          l.push('      "filas": [');
+          l.push(p.filas.map(function (f) { return '        ' + J(f); }).join(',\n'));
+          l.push('      ]');
+          l.push('    }' + (i < I.PESTANAS.length - 1 ? ',' : ''));
+        });
+        l.push('  }', '}', '');
+        return l.join('\n');
+      }
+
+      document.getElementById('generar').addEventListener('click', function () {
+        estado.textContent = 'Leyendo la hoja…';
+        leerPestanas().then(function (datos) {
+          var respaldo = { generado: ahoraISO(), archivo: datos.archivo, pestanas: datos.pestanas };
+          descargar('respaldo.json', serializarRespaldo(respaldo));
+          anotar('\nListo: se descargó respaldo.json (' + respaldo.generado + '). Muévelo a datos/respaldo.json.');
+        }).catch(function (e) {
+          anotar('\nNo se generó nada: ' + e.message);
+        });
+      });
+
+      // true si el archivo está, false si el servidor dice que no (404). Un error de red no es un "no": detiene
+      // todo, para no descargar una lista equivocada.
+      function existe(url) {
+        return fetch(url, { method: 'HEAD', cache: 'no-store' }).then(function (r) {
+          if (r.ok) return true;
+          if (r.status === 404) return false;
+          throw new Error(url + ' respondió HTTP ' + r.status);
+        }, function (e) {
+          throw new Error('no se pudo comprobar ' + url + ' (' + e.message + ')');
+        });
+      }
+
+      // Revisa los SKU de a uno (y sus 4 archivos de a uno) para no saturar el servidor.
+      function revisarFotos(skus) {
+        var resultado = [];
+        return skus.reduce(function (cadena, sku) {
+          return cadena.then(function () {
+            var cuantos = 0;
+            return ARCHIVOS_FOTO.reduce(function (c, archivo) {
+              return c.then(function () {
+                return existe(I.RAIZ + 'img/' + sku + '/' + archivo).then(function (si) { if (si) cuantos++; });
+              });
+            }, Promise.resolve()).then(function () { resultado.push({ sku: sku, cuantos: cuantos }); });
+          });
+        }, Promise.resolve()).then(function () { return resultado; });
+      }
+
+      document.getElementById('fotos').addEventListener('click', function () {
+        estado.textContent = 'Leyendo los SKU de la hoja…';
+        leerPestanas().then(function (datos) {
+          var tabla = datos.pestanas.PRODUCTOS;
+          var col = tabla.encabezados.map(function (h) { return String(h).trim().toLowerCase(); }).indexOf('sku');
+          var skus = [];
+          tabla.filas.forEach(function (f) {
+            var s = String(f[col] || '').trim().toUpperCase();
+            if (/^LDC-[A-Z]{3}-\d{3}$/.test(s) && skus.indexOf(s) === -1) skus.push(s);
+          });
+          anotar('Revisando ' + skus.length + ' SKU en img/…');
+          return revisarFotos(skus);
+        }).then(function (resultado) {
+          var completos = resultado.filter(function (x) { return x.cuantos === 4; }).map(function (x) { return x.sku; }).sort();
+          resultado.forEach(function (x) {
+            if (x.cuantos > 0 && x.cuantos < 4) anotar('Ojo: ' + x.sku + ' tiene ' + x.cuantos + ' de 4 fotos; no entra en la lista.');
+          });
+          var sinFotos = resultado.filter(function (x) { return x.cuantos === 0; }).map(function (x) { return x.sku; });
+          if (sinFotos.length) anotar('Sin carpeta en img/: ' + sinFotos.join(', '));
+          var nota = 'SKU que tienen sus 4 fotos en img/<SKU>/. Si se agrega una carpeta a img/, se agrega aquí su SKU (o se regenera con pruebas/generar-respaldo.html).';
+          var J = function (v) { return JSON.stringify(v); };
+          var texto = ['{', '  "generado": ' + J(ahoraISO()) + ',', '  "nota": ' + J(nota) + ',', '  "skus": [',
+            completos.map(function (s) { return '    ' + J(s); }).join(',\n'), '  ]', '}', ''].join('\n');
+          descargar('fotos-locales.json', texto);
+          anotar('\nListo: ' + completos.length + ' SKU con fotos locales. Mueve fotos-locales.json a datos/fotos-locales.json.');
+        }).catch(function (e) {
+          anotar('\nNo se generó nada: ' + e.message);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -41,23 +41,34 @@ y se abre <http://localhost:8000>. No hay que instalar nada.
 
 No hace falta tocar el repo para cambiar un producto, un texto o una colección.
 
+El respaldo (`datos/respaldo.json`) se regenera abriendo `pruebas/generar-respaldo.html` con el sitio servido en local: descarga el archivo nuevo, que reemplaza al de `datos/`.
+
 ## Estructura de carpetas
 
 ```
 catalogo/
 ├── README.md        este archivo
 ├── .gitignore
+├── .gitattributes   guarda los CSV de pruebas/fixtures/ byte por byte
 ├── assets/
 │   ├── MANIFIESTO-marca-y-fuentes.txt   qué es cada archivo de marca y de dónde salió
 │   ├── css/         hojas de estilo del sitio
-│   ├── js/          scripts del sitio
+│   ├── js/
+│   │   └── datos.js carga la hoja (o el respaldo), valida y deja todo en window.VALSA.datos
 │   ├── marca/       logos, favicon, silueta de la balsa e iconos/ (SVG)
 │   └── fuentes/     Gilda Display y DM Sans en woff2
 ├── datos/
+│   ├── hoja.json           ID de la hoja de Google y gid de cada pestaña
+│   ├── respaldo.json       copia congelada de las tres pestañas, en crudo
+│   ├── fotos-locales.json  SKU que tienen sus 4 fotos en img/
 │   └── fuente/
 │       └── VALSA_catalogo_fuente.xlsx   copia del catálogo en Excel, tal como se recibió
 ├── docs/
 │   └── referencia-diseno.md
+├── pruebas/         páginas de prueba y mantenimiento, fuera del menú del sitio
+│   ├── datos.html              casos de la capa de datos (?caso=sinhoja, ?caso=rotas, …)
+│   ├── generar-respaldo.html   regenera datos/respaldo.json y datos/fotos-locales.json
+│   └── fixtures/               CSV con filas rotas y pestañas mal armadas para las pruebas
 └── img/
     └── LDC-XXX-NNN/  una carpeta por SKU, con 4 fotos:
                       01-1400.jpg, 01-700.jpg, modelo-1400.jpg y modelo-700.jpg
@@ -74,7 +85,12 @@ catalogo/
   reordenan a mano.
 - `assets/`: lo que usa la página. `css/` y `js/` para el código; `marca/` y `fuentes/` para los
   archivos de marca, descritos en `assets/MANIFIESTO-marca-y-fuentes.txt`.
-- `datos/`: la copia de respaldo del contenido. `datos/fuente/` guarda el Excel original del catálogo.
+- `datos/`: la copia de respaldo del contenido (`respaldo.json`), los datos para encontrar la hoja
+  (`hoja.json`) y la lista de fotos que están en el repo (`fotos-locales.json`). `datos/fuente/` guarda el
+  Excel original del catálogo.
+  Las fotos del repo mandan: Drive (los ids de la hoja) se usa solo para los SKU que no están en
+  `fotos-locales.json`, y cada una queda de respaldo de la otra si no carga.
+- `pruebas/`: páginas para probar la capa de datos y regenerar el respaldo. No forman parte del sitio.
 - `README.md`: este archivo.
 
 ## Referencia de diseño

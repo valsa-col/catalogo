@@ -1,0 +1,290 @@
+/*
+ * tokens.css · variables de diseño del catálogo de VALSA.
+ * Salen de docs/referencia-diseno.md (sección 1), con los nombres del documento. Diferencia deliberada con
+ * el tema: el fondo de página es el CREMA de la marca (#F4EAB9), no el rosa té. Rosa, oliva y arena pasan a
+ * ser acentos.
+ *
+ * ============================================================================================
+ * CONTRASTES (WCAG 2.x, luminancia relativa sRGB)
+ * AA pide 4.5:1 para texto normal y 3:1 para texto grande (24px, o 18.66px en negrita).
+ * ============================================================================================
+ *
+ *   Pareja (texto sobre fondo)                 Contraste   Normal   Grande
+ *   arcilla  #653024 sobre crema  #F4EAB9        8.65:1     pasa     pasa
+ *   rosa     #dca8b5 sobre crema                 1.68:1     NO       NO     solo relleno, nunca texto
+ *   oliva    #b9b77f sobre crema                 1.71:1     NO       NO     solo relleno, nunca texto
+ *   arena    #c09c83 sobre crema                 2.08:1     NO       NO     solo relleno, nunca texto
+ *   arcilla sobre rosa  (texto de botón)         5.15:1     pasa     pasa
+ *   arcilla sobre oliva (texto de botón)         5.07:1     pasa     pasa
+ *   arcilla sobre arena (texto de botón)         4.16:1     NO       pasa   ver nota 1
+ *   oliva sobre arcilla (texto sobre oscuro)     5.07:1     pasa     pasa
+ *   crema sobre arcilla (texto sobre oscuro)     8.65:1     pasa     pasa
+ *
+ *   Otras parejas que usa el diseño:
+ *   rosa sobre arcilla (acento en la cabecera)   5.15:1     pasa     pasa
+ *   arena sobre arcilla (acento en la cabecera)  4.16:1     NO       pasa   ver nota 2
+ *   crema sobre arcilla suave #703629 (hover)    7.70:1     pasa     pasa
+ *   arcilla texto #55281e sobre arena            4.87:1     pasa     pasa
+ *   destructivo #770005 sobre crema              9.69:1     pasa     pasa
+ *   arcilla sobre crema suave #faf4dc (campos)   9.51:1     pasa     pasa
+ *
+ *   Regla: sobre crema el único color de texto es el arcilla. Los acentos son rellenos con texto arcilla
+ *   encima, o detalles sobre arcilla.
+ *
+ *   Nota 1. Con el acento en arena, el texto pequeño sobre el relleno de acento (botones, insignia) no
+ *   llega a AA. Ajuste propuesto, sin aplicar: --texto-sobre-acento: var(--clay-text) (4.87:1).
+ *   Nota 2. Con el acento en arena, un detalle de acento como texto sobre arcilla (hover de enlaces) no
+ *   llega a AA. Ajuste propuesto, sin aplicar: --acento-sobre-arcilla: var(--arena-soft) (5.37:1).
+ *   Con el acento en rosa (el activo) o en oliva no hace falta ningún ajuste.
+ */
+
+/* --------------------------------------------------------------------------------------------
+ * Tipografías: archivos del propio sitio, sin ninguna petición a otro dominio.
+ * Solo se sirve el subconjunto latin: los acentos y la ñ del español están en él.
+ * -------------------------------------------------------------------------------------------- */
+
+@font-face {
+  font-family: "Gilda Display";
+  src: url("../fuentes/gilda-display-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("../fuentes/dm-sans-latin.woff2") format("woff2");
+  font-weight: 400 500; /* archivo variable: 400 y 500 */
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* ------------------------------------------------------------------------------------------
+   * Colores de marca (guía de marca v1.1, "Arcilla y oliva") y crema de la lámina de marca
+   * ------------------------------------------------------------------------------------------ */
+  --clay: #653024;          /* arcilla */
+  --olive-mineral: #b9b77f; /* oliva mineral */
+  --arena: #c09c83;
+  --rose-te: #dca8b5;       /* rosa té */
+  --crema: #f4eab9;         /* crema de la identidad de marca: el fondo de página */
+
+  /* Derivados y colores fuera de la paleta */
+  --clay-soft: #703629;          /* hover de las cajas de arcilla */
+  --olive-mineral-soft: #cecda1;
+  --arena-soft: #d1b4a0;
+  --rose-te-soft: #ecc2cc;
+  --clay-text: #55281e;          /* arcilla oscurecida para texto pequeño sobre arena (4.87:1) */
+  --paper-foto: #f4eab9;         /* papel de las fotos: mismo valor que el crema */
+  --color-destructive: #770005;  /* mensajes de error */
+
+  /* Crema suave: el documento no la trae (ver reporte de la sección 3). Es el crema mezclado al 50 % con
+     blanco, para campos y hover de iconos sobre la página, como hacen las versiones suaves del rosa y del
+     oliva cuando son el fondo. */
+  --crema-soft: #faf4dc;
+
+  /* ------------------------------------------------------------------------------------------
+   * Acentos
+   * ------------------------------------------------------------------------------------------ */
+  --acento-rosa: var(--rose-te);
+  --acento-rosa-suave: var(--rose-te-soft);
+  --acento-oliva: var(--olive-mineral);
+  --acento-oliva-suave: var(--olive-mineral-soft);
+  --acento-arena: var(--arena);
+  --acento-arena-suave: var(--arena-soft);
+
+  /* El acento del sitio. Cambiando esta línea cambia todo el sitio (rosa, oliva o arena). */
+  --acento: var(--acento-rosa);
+
+  --accent: var(--acento);                /* nombre del documento; los componentes usan este */
+  --texto-sobre-acento: var(--clay);      /* con arena: var(--clay-text), ver nota 1 */
+  --acento-sobre-arcilla: var(--accent);  /* con arena: var(--arena-soft), ver nota 2 */
+
+  /* ------------------------------------------------------------------------------------------
+   * Papeles de página
+   * ------------------------------------------------------------------------------------------ */
+  --page: var(--crema);           /* fondo de página y texto sobre arcilla */
+  --page-soft: var(--crema-soft); /* campos y hover de iconos sobre la página */
+
+  /* Texto por superficie (en la página) */
+  --ink: var(--clay);          /* texto por defecto */
+  --ink-subtle: var(--clay);   /* secundario: sólido; la jerarquía va por tamaño y peso */
+  --on-clay: var(--page);      /* texto sobre arcilla */
+
+  /* Roles semánticos: bordes, campos y foco, derivados del arcilla */
+  --color-background: var(--page);
+  --color-foreground: var(--clay);
+  --color-secondary: var(--page-soft);
+  --color-border: color-mix(in srgb, var(--clay) 18%, transparent);
+  --color-input: color-mix(in srgb, var(--clay) 25%, transparent);
+  --color-ring: var(--clay);
+  --color-overlay: rgb(0 0 0 / 0.8);
+
+  /* Muestras de color de los filtros: --swatch-{color}, en minúsculas y sin tildes */
+  --swatch-vinotinto: var(--clay);
+  --swatch-oliva: var(--olive-mineral);
+  --swatch-rosado: var(--rose-te);
+  --swatch-azul: #3a6ea5;
+  --swatch-verde: #4f8a3b;
+  --swatch-aguamarina: #5fb7ae;
+  --swatch-morado: #7a4e9a;
+  --swatch-rojo: #b3262e;
+  --swatch-naranja: #e07a2e;
+  --swatch-amarillo: #e2b93b;
+  --swatch-cafe: #6b4428;
+  --swatch-negro: #1e1a1a;
+  --swatch-gris: #8c8c8c;
+  --swatch-blanco: #ffffff;
+  --swatch-dorado: #c9a54c;
+  --swatch-plateado: #c0c0c0;
+  --swatch-sin-token: var(--arena-soft); /* respaldo de un color sin variable */
+
+  /* ------------------------------------------------------------------------------------------
+   * Tipografía
+   * ------------------------------------------------------------------------------------------ */
+  --font-display: "Gilda Display", serif; /* solo 400: nunca más peso */
+  --font-sans: "DM Sans", sans-serif;     /* 400 y 500 */
+  --font-weight-medium: 500;
+
+  /* Escala de texto e interlineado */
+  --text-2xs: 0.65rem;  /* 10.4px, sin interlineado propio */
+  --text-xs: 0.75rem;   /* 12px */
+  --text-xs--line-height: calc(1 / 0.75);
+  --text-sm: 0.875rem;  /* 14px */
+  --text-sm--line-height: calc(1.25 / 0.875);
+  --text-base: 1rem;    /* 16px */
+  --text-base--line-height: 1.5;
+  --text-lg: 1.125rem;  /* 18px */
+  --text-lg--line-height: calc(1.75 / 1.125);
+  --text-xl: 1.25rem;   /* 20px, sin uso en el tema */
+  --text-xl--line-height: calc(1.75 / 1.25);
+  --text-2xl: 1.5rem;   /* 24px */
+  --text-2xl--line-height: calc(2 / 1.5);
+  --text-3xl: 1.875rem; /* 30px */
+  --text-3xl--line-height: calc(2.25 / 1.875);
+  --text-4xl: 2.25rem;  /* 36px */
+  --text-4xl--line-height: calc(2.5 / 2.25);
+  --text-5xl: 3rem;     /* 48px */
+  --text-5xl--line-height: 1;
+  --text-7xl: 4.5rem;   /* 72px */
+  --text-7xl--line-height: 1;
+  --text-hero-mobile: 2.6rem; /* sin uso en el tema */
+
+  --leading-none: 1;
+  --leading-snug: 1.375;
+  --leading-relaxed: 1.625;
+
+  --tracking-tight: -0.025em; /* sin uso en el tema */
+  --tracking-wide: 0.025em;
+  --tracking-badge: 0.18em;
+  --tracking-tagline: 0.42em;
+  --tracking-wordmark: 0.22em; /* sin uso en el tema */
+  --tagline-size: 0.72rem;
+  --wordmark-scale: 1.35em;    /* sin uso en el tema */
+
+  /* ------------------------------------------------------------------------------------------
+   * Espaciado (pasos de 4px)
+   * ------------------------------------------------------------------------------------------ */
+  --space-0-5: 0.125rem;
+  --space-1: 0.25rem;
+  --space-1-5: 0.375rem;
+  --space-2: 0.5rem;
+  --space-2-5: 0.625rem;
+  --space-3: 0.75rem;
+  --space-3-5: 0.875rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-7: 1.75rem;
+  --space-8: 2rem;
+  --space-9: 2.25rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-14: 3.5rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-28: 7rem;
+  --space-36: 9rem;
+  --space-40: 10rem;
+  --space-72: 18rem; /* sin uso en el tema */
+
+  /* Contenedores y medidas fijas */
+  --container-6xl: 72rem;    /* 1152px: cabecera, pie, rejillas, ficha */
+  --container-2xl: 42rem;    /* 672px */
+  --container-xl: 36rem;     /* 576px */
+  --container-band: 30rem;   /* 480px */
+  --container-md: 28rem;     /* 448px: carrito lateral */
+  --container-xs: 20rem;     /* 320px, sin uso en el tema */
+  --page-width: var(--container-6xl);
+  --panel-width: 23.75rem;   /* 380px: panel de filtros */
+  --touch-target: 2.75rem;   /* 44px */
+  --section-margin: 1.5rem;  /* 24px a cada lado de la columna */
+  --page-margin: 1rem;       /* 16px dentro de la fila de cabecera y pie */
+  --header-logo-height: 2rem;    /* 32px; 40px desde 640px */
+  --footer-logo-height: 2.75rem; /* 44px; 56px desde 640px */
+
+  /* ------------------------------------------------------------------------------------------
+   * Radios y sombras (diseño cuadrado y plano)
+   * ------------------------------------------------------------------------------------------ */
+  --radius: 0.625rem;  /* referencia, no se aplica sola */
+  --radius-none: 0;
+  --radius-sm: 6px;    /* fotos */
+  --radius-md: 8px;    /* botones */
+  --radius-full: 9999px;
+
+  --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --shadow-elevated: 0 14px 34px -12px color-mix(in srgb, var(--clay) 45%, transparent);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+
+  /* ------------------------------------------------------------------------------------------
+   * Movimiento
+   * ------------------------------------------------------------------------------------------ */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1); /* curva de marca */
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-hover: 200ms;
+  --duration-reveal: 900ms;
+  --reveal-distance: 26px;
+  --duration-appear: 1100ms;
+  --duration-appear-settle: 1300ms;
+  --appear-scale: 1.04;
+  --duration-card-swap: 900ms;
+  --duration-hero-parallax: 1600ms;
+  --hero-zoom: 1.12;
+  --duration-panel-in: 500ms;
+  --duration-panel-out: 300ms;
+  --duration-viewer-zoom: 250ms;
+  --duration-loader-out: 700ms;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --header-logo-height: 2.5rem;
+    --footer-logo-height: 3.5rem;
+  }
+}
+
+/* --------------------------------------------------------------------------------------------
+ * Superficies: cambian el texto, el foco y los derivados dentro de un bloque.
+ * -------------------------------------------------------------------------------------------- */
+
+/* Arcilla (cabecera, hero, "La del collar"): texto en el color de página. */
+.superficie-oscura {
+  --ink: var(--on-clay);
+  --ink-subtle: var(--on-clay);
+  --color-ring: var(--on-clay);
+  --color-secondary: var(--clay-soft);
+  --color-border: color-mix(in srgb, var(--on-clay) 15%, transparent);
+  --color-input: color-mix(in srgb, var(--on-clay) 25%, transparent);
+  background-color: var(--clay);
+  color: var(--ink);
+}
+
+/* Arena (franja del pie, "VALSA viene de balsa", "Completa tu look"): arcilla oscurecida para texto. */
+.superficie-clara {
+  --ink: var(--clay-text);
+  --ink-subtle: var(--clay-text);
+  --color-secondary: var(--arena-soft);
+  background-color: var(--arena);
+  color: var(--ink);
+}

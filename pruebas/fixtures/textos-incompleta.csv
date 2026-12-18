@@ -1,0 +1,5 @@
+clave,valor,nota
+tienda.titulo,Tienda,se queda
+tienda.titulo,Otra tienda,clave repetida: se queda la primera
+,valor sin clave,clave vacía: se ignora
+tarjeta.agregar,Agregar,

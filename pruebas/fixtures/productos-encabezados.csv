@@ -1,0 +1,3 @@
+sku,nombre,slug,coleccion,color_1,color_2,material,largo_cm,cierre,precio,disponible,insignia,descripcion,foto_producto_id,foto_modelo_id,fecha_alta
+LDC-COR-002,Coral Mosaico,coral-mosaico,coral,Rojo,Azul,Mostacilla,230,Enrollar,"$ 110.000",sí,Bajo Pedido,"Prueba del parser: lleva coma, ""comillas"" y
+un salto de línea.",1-tNcuVmszikd4VKL15QPQBHEzav9zDHp,1AlSRUGyK2BdQvVPelQobd5_js2Qzx0G8,2026-12-18

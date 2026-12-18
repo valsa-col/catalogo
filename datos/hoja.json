@@ -1,0 +1,10 @@
+{
+  "archivo": "1ZSnsUowG0_ZiOiuTiUN-UqPirnrSxhrUgmWlW7w5oL0",
+  "actualizado": "2026-12-18",
+  "nota": "archivo es el ID de la hoja \"VALSA catálogo\" (lo que va entre /d/ y /edit en su enlace). Cada gid es el número que aparece después de #gid= en la barra de direcciones al hacer clic en esa pestaña. Los enlaces de exportación CSV los arma assets/js/datos.js a partir de estos datos.",
+  "pestanas": {
+    "PRODUCTOS": { "gid": "459393986" },
+    "TEXTOS": { "gid": "1122939153" },
+    "COLECCIONES": { "gid": "1782371513" }
+  }
+}

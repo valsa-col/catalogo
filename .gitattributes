@@ -1,0 +1,3 @@
+# Los fixtures de prueba se guardan byte por byte: productos-rotas.csv lleva BOM y finales CRLF a propósito,
+# para probar el parser de assets/js/datos.js. Sin esta línea, git los convertiría a LF.
+pruebas/fixtures/*.csv -text

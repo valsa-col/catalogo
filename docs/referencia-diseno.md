@@ -1145,7 +1145,7 @@ o bajarlos del admin.
 | Elemento del tema | En el catálogo |
 |---|---|
 | Plantillas JSON, etiquetas Liquid y `{% schema %}` (templates/, sections/, snippets/) | Se reemplazan por HTML estático. Las secciones conservan el orden y las clases de este documento. |
-| Secciones y bloques editables desde el editor del tema (ajustes, `presets`, `shopify_attributes`, evento `shopify:section:load`) | No van: los textos se escriben en el HTML con los valores de la sección 4. |
+| Secciones y bloques editables desde el editor del tema (ajustes, `presets`, `shopify_attributes`, evento `shopify:section:load`) | No van: los textos salen de la pestaña TEXTOS de la hoja de Google del catálogo; el HTML no lleva textos escritos. |
 | Carrito nativo de Shopify y carrito lateral (sections/cart-drawer.liquid, assets/valsa-cart.js, assets/valsa-cart-drawer.js, Section Rendering API) | No van. El contacto para comprar está por definir; el tema solo ofrece el enlace de WhatsApp, y hoy sin número. Si se replica el panel, se usa el patrón visual de 3.7. |
 | Checkout ("Ir a pagar", `/cart` con `target="_blank"`) | No va: el catálogo no cobra. |
 | Cuentas de cliente (icono de cuenta, `routes.account_url`, `customers.*`) | No va. |

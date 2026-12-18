@@ -1,0 +1,16 @@
+﻿sku,nombre,slug,coleccion,color_1,color_2,material,largo_cm,cierre,precio_cop,disponible,insignia,descripcion,foto_producto_id,foto_modelo_id,fecha_alta
+LDC-COR-002,Coral Mosaico,coral-mosaico,coral,Rojo,Azul,Mostacilla,230,Enrollar,"$ 110.000",sí,Bajo Pedido,"Prueba del parser: lleva coma, ""comillas"" y
+un salto de línea.",1-tNcuVmszikd4VKL15QPQBHEzav9zDHp,1AlSRUGyK2BdQvVPelQobd5_js2Qzx0G8,2026-12-18
+,Coral Cerezo,coral-cerezo,coral,Rojo,Rosado,Mostacilla,230,Enrollar,110000,TRUE,,,,,2026-12-18
+LDC-COR-007,,coral-syrah,coral,Vinotinto,Morado,Mostacilla,230,Enrollar,110000,TRUE,,,,,2026-12-18
+LDC-COR-008,Coral Acacia,coral-acacia,coral,Verde,,Mostacilla,230,Enrollar,abc,TRUE,,,,,2026-12-18
+LDC-COR-009,Coral Almendra,coral-almendra,coral,Rosado,Café,Mostacilla,230,Enrollar,,TRUE,,,,,2026-12-18
+LDC-COR-010,Coral Otoño,coral-otono,coral,Blanco,Vinotinto,Mostacilla,230,Enrollar,0,TRUE,,,,,2026-12-18
+LDC-COR-011,Coral Glaciar,coral-glaciar,playa,Azul,,Mostacilla,230,Enrollar,110000,TRUE,,,,,2026-12-18
+LDC-COR-012,Coral Medusa,coral-mosaico,coral,Aguamarina,,Mostacilla,230,Enrollar,110000,TRUE,,,,,2026-12-18
+LDC-COR-002,Coral Mosaico bis,coral-mosaico-bis,coral,Rojo,,Mostacilla,230,Enrollar,110000,TRUE,,,,,2026-12-18
+LDC-COB-001,Cobra Índigo,cobra-indigo,cobra,Azul,,Murano,180,Enrollar,80000,FALSE,,,,,2026-12-18
+LDC-COB-002,Cobra Lavanda,cobra-lavanda,cobra,Morado,,Murano,abc,Enrollar,80000,X,oferta,,10m0k-Qt7FVs_btV-_jEQYmVOZtO0fhnT,1YfaftbknTVxJBJ_CiworkcFOcVfZkHLM,2026-12-18
+LDC-COB-004,Cobra Negra,cobra-negra,cobra,Negro,,Murano,180,Enrollar,80000,TRUE,,,,,
+LDC-COB-005,Cobra de Mar,cobra-de-mar,cobra,Aguamarina,,Murano,180,Enrollar,80000,1,,,idquenoexiste123,idquenoexiste456,2026-12-18
+LDC-PRU-001,Prueba sin fotos,prueba-sin-fotos,cobra,,,,,,80000,TRUE,,,,,

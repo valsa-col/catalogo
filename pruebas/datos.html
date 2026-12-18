@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Pruebas · capa de datos</title>
+  <style>
+    body { font: 14px/1.45 system-ui, sans-serif; margin: 0 auto; padding: 1rem; max-width: 1200px; color: #222; }
+    .aviso-pruebas { background: #fff3c4; border: 1px solid #e0c060; padding: .6rem .8rem; margin-bottom: 1rem; }
+    h1 { font-size: 1.3rem; margin: .2rem 0 1rem; }
+    h2 { font-size: 1.05rem; margin: 1.6rem 0 .5rem; }
+    .casos a { display: inline-block; margin: 0 .3rem .3rem 0; padding: .25rem .6rem; border: 1px solid #999; color: inherit; text-decoration: none; }
+    .casos a.activo { background: #222; color: #fff; border-color: #222; }
+    dl { display: grid; grid-template-columns: max-content 1fr; gap: .2rem 1rem; margin: 0; }
+    dt { font-weight: 600; }
+    dd { margin: 0; }
+    .origen-hoja { color: #1a6b2d; font-weight: 600; }
+    .origen-respaldo { color: #9a5a00; font-weight: 600; }
+    .origen-ninguno { color: #a01818; font-weight: 600; }
+    ol.avisos li { margin-bottom: .2rem; }
+    table { border-collapse: collapse; width: 100%; font-size: 13px; }
+    th, td { border: 1px solid #ddd; padding: .3rem .4rem; text-align: left; vertical-align: top; }
+    th { background: #f3f3f3; }
+    td.rutas { font-family: ui-monospace, monospace; font-size: 11px; word-break: break-all; }
+    .miniatura { width: 56px; height: 70px; object-fit: cover; display: block; }
+    .bloque-color { width: 56px; height: 70px; background: #c9b8a6; }
+    .ok { color: #1a6b2d; }
+    .falla { color: #a01818; font-weight: 600; }
+    pre { background: #f6f6f6; padding: .6rem; overflow: auto; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="aviso-pruebas"><strong>Página de pruebas.</strong> No forma parte del sitio ni está en su menú.
+    Sirve para revisar la capa de datos (<code>assets/js/datos.js</code>).</div>
+
+  <h1>Capa de datos: casos de prueba</h1>
+  <nav class="casos" id="casos"></nav>
+  <p id="descripcion-caso"></p>
+
+  <h2>Resultado</h2>
+  <dl id="resumen"><dt>Estado</dt><dd>cargando…</dd></dl>
+
+  <h2>Avisos</h2>
+  <ol class="avisos" id="avisos"></ol>
+
+  <h2>Collares validados (primeros 15)</h2>
+  <table>
+    <thead><tr><th>Foto</th><th>sku</th><th>nombre</th><th>colección</th><th>precio</th><th>insignia</th><th>largo</th><th>rutas de foto (producto)</th></tr></thead>
+    <tbody id="collares"></tbody>
+  </table>
+
+  <h2>Textos y precios de muestra</h2>
+  <table><thead><tr><th>Llamada</th><th>Resultado</th></tr></thead><tbody id="muestras"></tbody></table>
+
+  <h2>Pruebas del parser de CSV</h2>
+  <table><thead><tr><th>Caso</th><th>Resultado</th></tr></thead><tbody id="parser"></tbody></table>
+
+  <h2>Resumen en JSON</h2>
+  <pre id="resumen-json"></pre>
+
+  <script src="../assets/js/datos.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var D = VALSA.datos;
+      var raiz = D.interno.RAIZ;
+      var fixtures = raiz + 'pruebas/fixtures/';
+      var noExiste = fixtures + 'no-existe.csv';
+
+      // Casos de prueba. Cada uno cambia solo las opciones de cargar().
+      var casos = {
+        real: {
+          titulo: 'Hoja real',
+          texto: 'Sin parámetros: lee las tres pestañas de la hoja de Google.',
+          opciones: {}
+        },
+        sinhoja: {
+          titulo: 'Hoja inaccesible',
+          texto: 'Las tres peticiones apuntan a una URL que no existe: tiene que entrar el respaldo entero.',
+          opciones: { urls: { PRODUCTOS: noExiste, TEXTOS: noExiste, COLECCIONES: noExiste } }
+        },
+        rotas: {
+          titulo: 'Filas rotas',
+          texto: 'PRODUCTOS sale de pruebas/fixtures/productos-rotas.csv; TEXTOS y COLECCIONES, de la hoja real.',
+          opciones: { urls: { PRODUCTOS: fixtures + 'productos-rotas.csv' } }
+        },
+        lenta: {
+          titulo: 'Hoja lenta',
+          texto: 'Las peticiones a la hoja tienen un límite de 1 ms en vez de 4 s, así que ninguna alcanza a responder: ' +
+            'se cortan con AbortController y entra el respaldo entero. datos/hoja.json, el respaldo y la lista de fotos ' +
+            'se pasan ya leídos, para que el límite solo afecte a la hoja.',
+          opciones: function () {
+            function json(ruta) {
+              return fetch(raiz + ruta, { cache: 'no-store' }).then(function (r) { return r.json(); });
+            }
+            return Promise.all([json('datos/hoja.json'), json('datos/respaldo.json'), json('datos/fotos-locales.json')])
+              .then(function (r) { return { hoja: r[0], respaldo: r[1], fotosLocales: r[2].skus, limiteMs: 1 }; });
+          }
+        },
+        encabezados: {
+          titulo: 'Encabezados cambiados',
+          texto: 'PRODUCTOS trae la columna "precio" en vez de "precio_cop": tiene que entrar el respaldo entero.',
+          opciones: { urls: { PRODUCTOS: fixtures + 'productos-encabezados.csv' } }
+        },
+        vacia: {
+          titulo: 'Pestaña vacía',
+          texto: 'PRODUCTOS solo trae encabezados: tiene que entrar el respaldo entero.',
+          opciones: { urls: { PRODUCTOS: fixtures + 'productos-vacia.csv' } }
+        },
+        textos: {
+          titulo: 'Textos incompletos',
+          texto: 'TEXTOS sale de pruebas/fixtures/textos-incompleta.csv, con solo dos claves, una repetida y una vacía: ' +
+            'las que faltan se completan con las del respaldo.',
+          opciones: { urls: { TEXTOS: fixtures + 'textos-incompleta.csv' } }
+        }
+      };
+
+      var parametro = new URLSearchParams(location.search).get('caso') || 'real';
+      var caso = casos[parametro] ? parametro : 'real';
+
+      // Selector de casos
+      var nav = document.getElementById('casos');
+      Object.keys(casos).forEach(function (clave) {
+        var a = document.createElement('a');
+        a.href = clave === 'real' ? '?' : '?caso=' + clave;
+        a.textContent = casos[clave].titulo + (clave === 'real' ? '' : ' (?caso=' + clave + ')');
+        if (clave === caso) a.className = 'activo';
+        nav.appendChild(a);
+      });
+      document.getElementById('descripcion-caso').textContent = casos[caso].texto;
+
+      function celda(fila, contenido, clase) {
+        var td = document.createElement('td');
+        if (contenido instanceof Node) td.appendChild(contenido);
+        else td.textContent = contenido == null ? '' : String(contenido);
+        if (clase) td.className = clase;
+        fila.appendChild(td);
+        return td;
+      }
+
+      // Miniatura con la misma caída que tendrá el sitio: principal -> alternativa -> bloque de color.
+      function miniatura(foto) {
+        if (!foto) {
+          var bloque = document.createElement('div');
+          bloque.className = 'bloque-color';
+          bloque.title = 'sin foto: bloque de color';
+          return bloque;
+        }
+        var img = document.createElement('img');
+        img.className = 'miniatura';
+        img.alt = '';
+        img.onerror = function () {
+          if (foto.alternativaPequena && img.getAttribute('src') !== foto.alternativaPequena) {
+            img.title = 'la principal (' + foto.origen + ') falló; se usa la alternativa';
+            img.src = foto.alternativaPequena;
+          } else {
+            var b = document.createElement('div');
+            b.className = 'bloque-color';
+            b.title = 'ninguna foto cargó: bloque de color';
+            img.replaceWith(b);
+          }
+        };
+        img.src = foto.pequena;
+        return img;
+      }
+
+      var inicio = performance.now();
+      var opciones = casos[caso].opciones;
+      Promise.resolve(typeof opciones === 'function' ? opciones() : opciones).then(D.cargar).then(function (r) {
+        var ms = Math.round(performance.now() - inicio);
+
+        var resumen = document.getElementById('resumen');
+        resumen.innerHTML = '';
+        [
+          ['Caso', casos[caso].titulo],
+          ['Origen', r.origen],
+          ['Collares', r.collares.length],
+          ['Colecciones', r.colecciones.length + ' (' + r.colecciones.map(function (c) { return c.slug; }).join(', ') + ')'],
+          ['Textos', Object.keys(r.textos).length],
+          ['Avisos', r.avisos.length],
+          ['Tiempo de carga', ms + ' ms']
+        ].forEach(function (par) {
+          var dt = document.createElement('dt'); dt.textContent = par[0];
+          var dd = document.createElement('dd'); dd.textContent = par[1];
+          if (par[0] === 'Origen') dd.className = 'origen-' + r.origen;
+          resumen.appendChild(dt); resumen.appendChild(dd);
+        });
+
+        var ol = document.getElementById('avisos');
+        if (!r.avisos.length) ol.outerHTML = '<p>Sin avisos.</p>';
+        r.avisos.forEach(function (a) {
+          var li = document.createElement('li'); li.textContent = a; ol.appendChild(li);
+        });
+
+        var cuerpo = document.getElementById('collares');
+        r.collares.slice(0, 15).forEach(function (c) {
+          var f = D.fotos(c);
+          var tr = document.createElement('tr');
+          celda(tr, miniatura(f.producto));
+          celda(tr, c.sku);
+          celda(tr, c.nombre);
+          celda(tr, c.coleccion);
+          celda(tr, D.precio(c.precio_cop));
+          celda(tr, c.insignia || '—');
+          celda(tr, c.largo_cm === null ? '—' : c.largo_cm);
+          celda(tr, f.producto
+            ? 'principal (' + f.producto.origen + '):\n  ' + f.producto.grande + '\n  ' + f.producto.pequena +
+              '\nalternativa:\n  ' + f.producto.alternativaGrande + '\n  ' + f.producto.alternativaPequena
+            : 'null (sin id y sin copia local)', 'rutas').style.whiteSpace = 'pre-wrap';
+          cuerpo.appendChild(tr);
+        });
+
+        // Muestras de texto() y precio()
+        var n = r.collares.length;
+        var muestras = [
+          ['texto("tienda.contador_varios", { count: ' + n + ' })', D.texto('tienda.contador_varios', { count: n })],
+          ['texto("ficha.sku", { sku: "LDC-COR-002" })', D.texto('ficha.sku', { sku: 'LDC-COR-002' })],
+          ['texto("pie.anio", { "año": 2026 })', D.texto('pie.anio', { 'año': 2026 })],
+          ['texto("clave.que.no.existe", { n: 3 })', D.texto('clave.que.no.existe', { n: 3 })],
+          ['texto("whatsapp.numero_visible")', D.texto('whatsapp.numero_visible')],
+          ['precio(110000)', D.precio(110000)],
+          ['precio(70000)', D.precio(70000)],
+          ['precio(1234567)', D.precio(1234567)],
+          ['precio("abc")', D.precio('abc')]
+        ];
+        var tm = document.getElementById('muestras');
+        muestras.forEach(function (m) {
+          var tr = document.createElement('tr');
+          celda(tr, m[0]);
+          celda(tr, JSON.stringify(m[1]));
+          tm.appendChild(tr);
+        });
+
+        document.getElementById('resumen-json').textContent = JSON.stringify({
+          caso: caso,
+          origen: r.origen,
+          collares: r.collares.length,
+          colecciones: r.colecciones.length,
+          textos: Object.keys(r.textos).length,
+          ms: ms,
+          skus: r.collares.map(function (c) { return c.sku + (c.insignia ? ' [' + c.insignia + ']' : ''); }),
+          fotos: r.collares.slice(0, 15).map(function (c) {
+            var p = D.fotos(c).producto;
+            if (!p) return c.sku + ': null';
+            var alt = !p.alternativaPequena ? '' : p.alternativaPequena.indexOf('googleusercontent') > -1 ? ' -> drive' : ' -> local';
+            return c.sku + ': ' + p.origen + alt;
+          }),
+          muestras: muestras,
+          avisos: r.avisos
+        }, null, 2);
+        document.body.setAttribute('data-listo', 'si');
+      });
+
+      // Pruebas del parser: cada caso es [nombre, entrada, salida esperada].
+      var pruebasParser = [
+        ['BOM y CRLF', '\uFEFFa,b\r\n1,2\r\n', [['a', 'b'], ['1', '2']]],
+        ['Solo LF, sin salto final', 'a,b\n1,2', [['a', 'b'], ['1', '2']]],
+        ['Coma y salto de línea dentro de comillas', 'a,b\n"x, y","l1\nl2"\n', [['a', 'b'], ['x, y', 'l1\nl2']]],
+        ['CRLF dentro de comillas', '"l1\r\nl2"\r\n', [['l1\nl2']]],
+        ['Comillas escapadas', '"dijo ""hola"""\n', [['dijo "hola"']]],
+        ['Campos vacíos al final', 'a,b,c\n1,,\n', [['a', 'b', 'c'], ['1', '', '']]],
+        ['Campo vacío entre comillas', 'a,"",c\n', [['a', '', 'c']]],
+        ['Texto vacío', '', []]
+      ];
+      var tp = document.getElementById('parser');
+      pruebasParser.forEach(function (p) {
+        var obtenido = D.interno.parsearCSV(p[1]);
+        var ok = JSON.stringify(obtenido) === JSON.stringify(p[2]);
+        var tr = document.createElement('tr');
+        celda(tr, p[0]);
+        celda(tr, ok ? 'bien' : 'FALLA: dio ' + JSON.stringify(obtenido), ok ? 'ok' : 'falla');
+        tp.appendChild(tr);
+      });
+    })();
+  </script>
+</body>
+</html>
