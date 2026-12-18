@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Título provisional, como en index.html: el nombre de la marca, para que la pestaña nunca quede
+       vacía. producto.js lo cambia por "nombre del collar · marca" y, si el collar trae descripción,
+       agrega la meta description con ella. -->
+  <title>VALSA</title>
+  <link rel="icon" href="assets/marca/valsa-favicon-v11.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/marca/favicon-180.png">
+
+  <!-- Precarga: la fuente de títulos (la única que precarga el tema). -->
+  <link rel="preload" href="assets/fuentes/gilda-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/catalogo.css">
+</head>
+<body>
+  <!-- Salto al contenido: primer elemento enfocable; invisible hasta recibir el foco con Tab. -->
+  <a class="saltar-enlace" href="#contenido" data-texto="general.saltar"></a>
+
+  <header data-cabecera></header>
+
+  <!-- La ficha la pinta producto.js con el collar de ?sku=: galería, datos, relacionados y el divisor de
+       la balsa; si el collar no está, el estado vacío. Mientras carga, el main queda vacío y ocupado. -->
+  <main id="contenido" aria-busy="true" data-ficha></main>
+
+  <footer data-pie class="superficie-oscura"></footer>
+
+  <script src="assets/js/datos.js"></script>
+  <script src="assets/js/interfaz.js"></script>
+  <script src="assets/js/tarjeta.js"></script>
+  <script src="assets/js/cabecera.js"></script>
+  <script src="assets/js/pie.js"></script>
+  <script src="assets/js/producto.js"></script>
+</body>
+</html>

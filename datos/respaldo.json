@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-18T17:18:29Z",
+  "generado": "2026-12-18T18:21:22Z",
   "archivo": "1ZSnsUowG0_ZiOiuTiUN-UqPirnrSxhrUgmWlW7w5oL0",
   "pestanas": {
     "PRODUCTOS": {
@@ -162,18 +162,33 @@
         ["meta.descripcion_tienda","Collares hechos a mano. Precios en pesos colombianos, envío a toda Colombia.","PROPUESTO: meta description de tienda.html "],
         ["ficha.no_encontrado","No encontramos ese collar.","PROPUESTO: titulo del estado vacio de la ficha cuando el sku no esta en la hoja "],
         ["ficha.no_encontrado_texto","Puede que ya no esté disponible o que el enlace esté incompleto. En la tienda están todas las piezas que hay hoy.","PROPUESTO: texto del estado vacio de la ficha "],
-        ["ficha.volver_tienda","Ver todos los collares","PROPUESTO: boton del estado vacio de la ficha, enlaza a tienda.html "]
+        ["ficha.volver_tienda","Ver todos los collares","PROPUESTO: boton del estado vacio de la ficha, enlaza a tienda.html "],
+        ["carrito.agregado","Agregado","PROPUESTO: estado del boton de la tarjeta y de la ficha justo despues de agregar "],
+        ["carrito.agregado_aviso","{{ title }} se agregó a tu carrito.","PROPUESTO: aviso para lectores de pantalla al agregar "],
+        ["carrito.quitar_aviso","{{ title }} se quitó de tu carrito.","PROPUESTO: aviso para lectores de pantalla al quitar "],
+        ["carrito.vaciar","Vaciar carrito","PROPUESTO: boton de texto al final de la lista del panel "],
+        ["carrito.pedido_whatsapp","Cerrar pedido por WhatsApp","PROPUESTO: boton principal del pie del panel; reemplaza a carrito.pagar "],
+        ["carrito.sin_js","Este pedido se arma desde el carrito del sitio. Escríbenos por WhatsApp y lo cerramos contigo.","PROPUESTO: texto de carrito.html cuando no hay JavaScript "],
+        ["whatsapp.total","Total: {{ total }}","PROPUESTO: linea del total en el mensaje de WhatsApp "],
+        ["header.carrito_uno","Abrir carrito (1 pieza)","PROPUESTO: aria-label de la bolsa con una sola pieza; con mas, header.carrito "],
+        ["meta.titulo_coleccion","{{ title }} · VALSA","PROPUESTO: titulo de la pestaña del navegador en coleccion.html "],
+        ["meta.descripcion_coleccion","Collares de la colección {{ title }}, hechos a mano. Precios en pesos colombianos, envío a toda Colombia.","PROPUESTO: meta description de coleccion.html "],
+        ["coleccion.no_encontrada","No encontramos esa colección.","PROPUESTO: titulo del estado vacio cuando el slug no existe en COLECCIONES "],
+        ["coleccion.no_encontrada_texto","Puede que el enlace esté incompleto. En la tienda están todas las piezas que hay hoy.","PROPUESTO: texto del estado vacio cuando el slug no existe "],
+        ["coleccion.vacia","Esta colección todavía no tiene piezas.","PROPUESTO: texto cuando la coleccion existe pero no tiene collares disponibles "],
+        ["coleccion.volver_tienda","Ver todos los collares","PROPUESTO: enlace de salida a tienda.html desde cada coleccion "],
+        ["ficha.foto_numero","Foto {{ number }} de {{ count }}","PROPUESTO: aria-label de cada punto de la galeria de la ficha "]
       ]
     },
     "COLECCIONES": {
-      "encabezados": ["nombre","slug","frase","orden","sku_portada"],
+      "encabezados": ["nombre","slug","frase","orden","sku_portada","banner_titulo","banner_texto"],
       "filas": [
-        ["Coral","coral","Largos, livianos y con mil vueltas posibles.","1","LDC-COR-005"],
-        ["Cobra","cobra","Brillo de vidrio que se desliza por el cuello.","2","LDC-COB-005"],
-        ["Huerta","huerta","Redonditos, jugosos y de todos los colores.","3","LDC-HUE-007"],
-        ["Elemento","elemento","Fuego, agua, tierra y aire, en piedra.","4","LDC-ELM-001"],
-        ["Recuerdos","recuerdos","Lugares que se quedan contigo.","5","LDC-REC-001"],
-        ["Raíces","raices","Piezas largas, tejidas en tonos de tierra y agua.","6","LDC-RAI-002"]
+        ["Coral","coral","Largos, livianos y con mil vueltas posibles.","1","LDC-COR-005","Coral","Largos de mostacilla, livianos, para darle mil vueltas al color todos los días."],
+        ["Cobra","cobra","Brillo de vidrio que se desliza por el cuello.","2","LDC-COB-005","Cobra","Vidrio de Murano que brilla y se desliza por el cuello."],
+        ["Huerta","huerta","Redonditos, jugosos y de todos los colores.","3","LDC-HUE-007","Huerta","Al cuello, redonditos y jugosos: piedras naturales de todos los colores."],
+        ["Elemento","elemento","Fuego, agua, tierra y aire, en piedra.","4","LDC-ELM-001","Elemento","Cuatro piezas, cuatro elementos: fuego, agua, tierra y aire, en piedra picada."],
+        ["Recuerdos","recuerdos","Lugares que se quedan contigo.","5","LDC-REC-001","Recuerdos","Lugares que se quedan contigo, para llevarlos puestos."],
+        ["Raíces","raices","Piezas largas, tejidas en tonos de tierra y agua.","6","LDC-RAI-006","Raíces","Piezas largas de vidrio, tejidas en tonos de tierra y agua."]
       ]
     }
   }

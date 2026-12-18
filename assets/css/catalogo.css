@@ -1333,3 +1333,293 @@
   font-size: var(--text-xs);
   line-height: var(--text-xs--line-height);
 }
+
+/* =============================================================================================
+ * Ficha (producto.html, assets/js/producto.js; documento, 2.5 y 3.6)
+ * Galería con scroll horizontal e imán, visor a pantalla completa, columna de datos, relacionados en
+ * arena y el divisor de la balsa. Usa .foto, .insignia, .ficha-datos, .boton, .boton-icono,
+ * .rejilla-productos, .estado-vacio y .divisor--seccion de arriba.
+ * ============================================================================================= */
+
+/* Caja: 40px de relleno vertical (56px desde 640px). Una columna y, desde 1024px, dos iguales con 40px
+ * de separación: galería a la izquierda, datos a la derecha. */
+.ficha { padding-block: var(--space-10); }
+
+.ficha__rejilla {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-10);
+  align-items: start;
+}
+
+@media (min-width: 640px) {
+  .ficha { padding-block: var(--space-14); }
+}
+
+@media (min-width: 1024px) {
+  .ficha__rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Galería: caja 4:5 con radio 6px sobre papel de foto; una foto a la vez. */
+.galeria {
+  position: relative;
+  min-width: 0;
+}
+
+/* Pista: scroll horizontal nativo con imán y sin barra visible; en táctil se desliza con el dedo. */
+.galeria__pista {
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  border-radius: var(--radius-sm);
+  background-color: var(--paper-foto);
+  scrollbar-width: none;
+}
+
+.galeria__pista::-webkit-scrollbar { display: none; }
+
+/* Cada foto ocupa la pista entera y es un botón que abre el visor (cursor de lupa). Sin radio propio:
+ * lo pone la pista. */
+.galeria__foto {
+  flex: 0 0 100%;
+  border-radius: 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  cursor: zoom-in;
+}
+
+.galeria__foto > img { -webkit-user-drag: none; user-select: none; }
+
+/* Foco de la foto: la pista recorta lo que sale de ella, así que el anillo va por dentro, en arcilla
+ * con un aro del color de página para que se vea sobre cualquier foto. */
+.galeria__foto:focus-visible { outline: none; }
+
+.galeria__foto:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: var(--space-1-5);
+  border: 2px solid var(--clay);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 0 0 2px var(--page);
+}
+
+/* Sin ninguna foto: bloque de color de la misma proporción. */
+.galeria__vacia { border-radius: var(--radius-sm); }
+
+/* Flechas: círculos de 40px (área táctil de 44px, de .boton-icono), centrados en vertical y a 12px de
+ * cada borde; arcilla al 80 % con el icono en el color de página y, en hover, arcilla sólida. En los
+ * extremos, opacidad 0.35 y cursor normal. */
+.galeria__flecha {
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  transform: translateY(-50%);
+  background-color: color-mix(in srgb, var(--clay) 80%, transparent);
+  color: var(--on-clay);
+}
+
+.galeria__flecha--anterior { left: var(--space-3); }
+.galeria__flecha--siguiente { right: var(--space-3); }
+
+.galeria__flecha:hover:not([aria-disabled="true"]) { background-color: var(--clay); }
+
+.galeria__flecha[aria-disabled="true"] {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* Puntos: píldora centrada a 12px del borde inferior, fondo de página al 80 % y relleno de 6 × 10px.
+ * Cada punto mide 6px en arcilla al 30 %; el actual, en arcilla sólida. */
+.galeria__puntos {
+  position: absolute;
+  bottom: var(--space-3);
+  left: 50%;
+  z-index: 1;
+  display: flex;
+  gap: var(--space-1-5);
+  padding: var(--space-1-5) var(--space-2-5);
+  border-radius: var(--radius-full);
+  background-color: color-mix(in srgb, var(--page) 80%, transparent);
+  transform: translateX(-50%);
+}
+
+.galeria__punto {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background-color: color-mix(in srgb, var(--clay) 30%, transparent);
+}
+
+.galeria__punto[aria-current="true"] { background-color: var(--clay); }
+
+/* Visor: <dialog> a pantalla completa sobre arcilla al 92 %. */
+.visor {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  max-height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background-color: color-mix(in srgb, var(--clay) 92%, transparent);
+  overflow: hidden;
+}
+
+.visor::backdrop { background-color: transparent; }
+
+/* Escena: la foto cabe entera con un margen de 64 × 16px. Los gestos los maneja producto.js. */
+.visor__escena {
+  position: absolute;
+  inset: 0;
+  padding: var(--space-16) var(--space-4);
+  touch-action: none;
+}
+
+.visor__foto {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  cursor: zoom-in;
+  transition: transform var(--duration-hover) var(--ease-out-soft);
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+.visor__foto--ampliada { cursor: grab; }
+
+.visor__foto--moviendo { transition: none; }
+
+.visor__foto--ampliada.visor__foto--moviendo { cursor: grabbing; }
+
+/* Flechas del visor: las de la galería, a 16px de los bordes. */
+.visor__flecha.galeria__flecha--anterior { left: var(--space-4); }
+.visor__flecha.galeria__flecha--siguiente { right: var(--space-4); }
+
+/* X: botón de icono arriba a la derecha, a 12px. Mismo tratamiento que las flechas (arcilla al 80 % con
+ * el icono en el color de página; en hover, arcilla sólida), para que no se pierda sobre la foto ampliada. */
+.visor__cerrar {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  z-index: 1;
+  background-color: color-mix(in srgb, var(--clay) 80%, transparent);
+  color: var(--on-clay);
+}
+
+.visor__cerrar:hover:not(:disabled) { background-color: var(--clay); } /* gana a .boton-icono:hover */
+
+/* Columna de datos. */
+.ficha__info { min-width: 0; }
+
+/* Insignia en la columna, no sobre la foto. */
+.insignia--en-linea {
+  position: static;
+  display: inline-block;
+}
+
+.ficha__insignia { margin-bottom: var(--space-3); }
+
+/* Nombre: 36px en móvil y 48px desde 640px, a 12px del sobretítulo. */
+.ficha__coleccion + .ficha__titulo { margin-top: var(--space-3); }
+
+@media (min-width: 640px) {
+  .ficha__titulo {
+    font-size: var(--text-5xl);
+    line-height: var(--text-5xl--line-height);
+  }
+}
+
+/* Precio de 18px, SKU de 12px y colores de 14px con la lista en mayúscula inicial. */
+.ficha__precio {
+  margin-top: var(--space-4);
+  font-size: var(--text-lg);
+  line-height: var(--text-lg--line-height);
+}
+
+.ficha__sku {
+  margin-top: var(--space-1);
+  font-size: var(--text-xs);
+  line-height: var(--text-xs--line-height);
+}
+
+.ficha__colores {
+  margin-top: var(--space-3);
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
+}
+
+.ficha__colores-lista { text-transform: capitalize; }
+
+.ficha__datos { margin-top: var(--space-6); }
+
+/* Descripción en texto plano, con interlineado relajado. */
+.ficha__descripcion {
+  margin-top: var(--space-6);
+  line-height: var(--leading-relaxed);
+  white-space: pre-line;
+}
+
+/* Nota: 14px, filete izquierdo de 2px en arcilla y 16px de sangría. */
+.ficha__nota {
+  margin-top: var(--space-6);
+  padding-left: var(--space-4);
+  border-left: 2px solid var(--clay);
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
+}
+
+.ficha__agregar { margin-top: var(--space-6); }
+
+/* Línea de estado bajo el botón: 14px; vacía no ocupa lugar. */
+.ficha__estado {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
+}
+
+.ficha__estado:empty { display: none; }
+
+/* Envío: 12px. */
+.ficha__envio {
+  margin-top: var(--space-4);
+  font-size: var(--text-xs);
+  line-height: var(--text-xs--line-height);
+}
+
+/* "Cómo cuidar tu pieza": sobretítulo con filete superior y 20px de relleno; texto de 14px con la lista
+ * en viñetas. */
+.ficha__cuidado {
+  margin-top: var(--space-8);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-border);
+}
+
+.ficha__cuidado-texto {
+  margin-top: var(--space-4);
+  font-size: var(--text-sm);
+  line-height: var(--leading-relaxed);
+}
+
+.ficha__cuidado-texto > * + * { margin-top: var(--space-3); }
+
+.ficha__cuidado-texto ul {
+  padding-left: var(--space-5);
+  list-style: disc;
+}
+
+.ficha__cuidado-texto a { text-decoration: underline; }
+
+/* Relacionados: arena con 64px de relleno vertical; h2 de 30px con 32px de aire debajo. */
+.relacionados { padding-block: var(--space-16); }
+
+.relacionados__titulo { margin-bottom: var(--space-8); }
+
+/* Estado vacío de la ficha: título en Gilda y texto de 14px a 448px de ancho. */
+.estado-vacio__texto {
+  max-width: var(--container-md);
+  font-size: var(--text-sm);
+  line-height: var(--leading-relaxed);
+}
