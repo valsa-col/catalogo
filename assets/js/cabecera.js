@@ -63,10 +63,10 @@
     return enlaces;
   }
 
-  // Colecciones del desplegable: nombre visible y tienda.html?coleccion=slug.
+  // Colecciones del desplegable: nombre visible y coleccion.html?c=slug, la página de cada colección.
   function leerColecciones(ui, r) {
     return (r.colecciones || []).filter(function (c) { return c.nombre && c.slug; }).map(function (c) {
-      return { etiqueta: c.nombre, href: ui.url('tienda.html?coleccion=' + encodeURIComponent(c.slug)) };
+      return { etiqueta: c.nombre, href: ui.url('coleccion.html?c=' + encodeURIComponent(c.slug)) };
     });
   }
 
@@ -88,7 +88,8 @@
   // Marca con aria-current el enlace activo, según la página y el estado de los filtros:
   // - menú principal: el enlace cuya página es esta; si dos apuntan a la misma (Tienda y Colecciones van
   //   a tienda.html), con una colección filtrada en la URL es Colecciones y si no, el otro;
-  // - colecciones del desplegable: solo la que coincide exacta con la URL (página y parámetros).
+  // - colecciones del desplegable: la de la misma página y la misma colección (?c=), aunque haya filtros;
+  //   en la página de una colección, Colecciones queda activo en el menú principal.
   // La tienda la vuelve a llamar cada vez que cambia los filtros.
   function marcarActivos() {
     var ui = VALSA.interfaz;
@@ -105,8 +106,20 @@
         ? 'nav.colecciones'
         : principales.filter(function (v) { return v.clave !== 'nav.colecciones'; })[0].clave;
     }
+    // Hijos del desplegable (coleccion.html?c=slug): activo el de la misma página y la misma colección,
+    // aunque la URL lleve además filtros. En la página de una colección, el activo del menú es Colecciones.
+    var cActual = new URLSearchParams(window.location.search).get('c');
+    function esColeccionActual(href) {
+      try {
+        var u = new URL(href, window.location.href);
+        var c = u.searchParams.get('c');
+        return c !== null ? ruta(href) === aqui && c === cActual : ui.esPaginaActual(href);
+      } catch (e) { return false; }
+    }
+    var hayHijoActivo = vinculos.some(function (v) { return !v.clave && esColeccionActual(v.href); });
+    if (!elegida && hayHijoActivo) elegida = 'nav.colecciones';
     vinculos.forEach(function (v) {
-      var activo = v.clave ? v.clave === elegida : ui.esPaginaActual(v.href);
+      var activo = v.clave ? v.clave === elegida : esColeccionActual(v.href);
       if (activo) v.el.setAttribute('aria-current', 'page');
       else v.el.removeAttribute('aria-current');
     });

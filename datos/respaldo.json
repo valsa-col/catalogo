@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-18T18:46:33Z",
+  "generado": "2026-12-18T19:36:58Z",
   "archivo": "1ZSnsUowG0_ZiOiuTiUN-UqPirnrSxhrUgmWlW7w5oL0",
   "pestanas": {
     "PRODUCTOS": {
@@ -178,7 +178,9 @@
         ["coleccion.vacia","Esta colección todavía no tiene piezas.","PROPUESTO: texto cuando la coleccion existe pero no tiene collares disponibles "],
         ["coleccion.volver_tienda","Ver todos los collares","PROPUESTO: enlace de salida a tienda.html desde cada coleccion "],
         ["ficha.foto_numero","Foto {{ number }} de {{ count }}","PROPUESTO: aria-label de cada punto de la galeria de la ficha "],
-        ["meta.titulo_carrito","Tu carrito · VALSA","PROPUESTO: titulo de la pestaña del navegador en carrito.html "]
+        ["meta.titulo_carrito","Tu carrito · VALSA","PROPUESTO: titulo de la pestaña del navegador en carrito.html "],
+        ["tienda.desde_precio","Desde {{ valor }}","PROPUESTO: chip del filtro de precio cuando solo hay minimo "],
+        ["tienda.hasta_precio","Hasta {{ valor }}","PROPUESTO: chip del filtro de precio cuando solo hay maximo "]
       ]
     },
     "COLECCIONES": {

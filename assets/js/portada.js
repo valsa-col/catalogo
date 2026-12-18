@@ -210,7 +210,7 @@
       if (foto && coleccion.frase) cuerpo.push(ui.crear('p', { class: 'tarjeta-coleccion__frase' }, coleccion.frase));
       partes.push(ui.crear('div', { class: 'tarjeta-coleccion__cuerpo' }, cuerpo));
 
-      var href = ui.url('tienda.html?coleccion=' + encodeURIComponent(coleccion.slug));
+      var href = ui.url('coleccion.html?c=' + encodeURIComponent(coleccion.slug));
       lista.appendChild(ui.crear('li', null,
         ui.crear('a', { class: 'tarjeta-coleccion' + (foto ? '' : ' tarjeta-coleccion--sin-foto'), href: href }, partes)));
     });

@@ -1113,8 +1113,10 @@
   transition: transform var(--duration-hero-parallax) var(--ease-out-soft);
 }
 
-/* Velo radial de arcilla: 50 % en el centro, 39 % al 55 % y 17.5 % en el borde. */
-.hero__foto::after {
+/* Velo radial de arcilla: 50 % en el centro, 39 % al 55 % y 17.5 % en el borde. Lo comparten el hero y
+ * el banner de cada colección (coleccion.html). */
+.hero__foto::after,
+.banner-coleccion__foto::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -1778,4 +1780,75 @@
 
 @media (min-width: 640px) {
   .carrito-pagina { padding-block: var(--space-14); }
+}
+
+/* =============================================================================================
+ * Colección (coleccion.html, assets/js/coleccion.js)
+ * Banner de la colección y, debajo, la barra, la rejilla y el panel de la tienda (filtros.js), que usan
+ * los estilos de la tienda de arriba.
+ * ============================================================================================= */
+
+/* Banner: banda de arcilla de 240px (380px desde 640px), con el texto centrado en los dos ejes y 24px de
+ * margen lateral. */
+.banner-coleccion {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  height: 15rem;
+  padding-inline: var(--section-margin);
+  overflow: hidden;
+  text-align: center;
+}
+
+@media (min-width: 640px) {
+  .banner-coleccion { height: 23.75rem; }
+}
+
+/* Foto de fondo: ocupa la banda, recortada con cover y al 40 %; encima, el velo del hero (::after). */
+.banner-coleccion__foto {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.banner-coleccion__foto > picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.banner-coleccion__foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.4;
+}
+
+/* Título: 36px en móvil y 48px desde 640px, en el color de texto sobre arcilla (de .superficie-oscura).
+ * Texto: 14px con interlineado relajado y 34rem de ancho máximo. */
+.banner-coleccion__texto { max-width: 34rem; }
+
+.banner-coleccion__titulo {
+  font-size: var(--text-4xl);
+  line-height: var(--text-4xl--line-height);
+}
+
+.banner-coleccion__frase {
+  margin-top: var(--space-3);
+  font-size: var(--text-sm);
+  line-height: var(--leading-relaxed);
+}
+
+@media (min-width: 640px) {
+  .banner-coleccion__titulo {
+    font-size: var(--text-5xl);
+    line-height: var(--text-5xl--line-height);
+  }
+}
+
+/* Salida a la tienda al final de la página: centrada, debajo de la rejilla. */
+.coleccion__volver {
+  padding-bottom: var(--space-16);
+  text-align: center;
 }

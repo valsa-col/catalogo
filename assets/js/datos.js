@@ -68,13 +68,16 @@
  *   VALSA.datos.texto(clave, { nombre: valor }). Los nombres son los que están escritos en la hoja
  *   (count, title, sku, año...).
  *
- * COLECCIONES · nombre, slug, frase, orden, sku_portada (opcional)
+ * COLECCIONES · nombre, slug, frase, orden, sku_portada, banner_titulo y banner_texto (las tres últimas, opcionales)
  *   slug obligatorio y único (se pasa a minúsculas); fila sin slug o repetida se descarta con aviso.
  *   orden es un número; la lista sale ordenada por él y las que no lo tengan van al final.
  *   sku_portada es el collar cuya foto de modelo va en la tarjeta de la colección en la portada. Se pasa a
  *   mayúsculas; vacío, sin la columna o sin la forma LDC-XXX-NNN: "" (con aviso en el último caso). Si el
  *   SKU no está entre los collares mostrados, se avisa; quien pinte decide qué foto poner en su lugar.
- *   Forma: { nombre, slug, frase, orden (número o null), sku_portada ("" si no hay) }
+ *   banner_titulo y banner_texto son el título y el texto del banner de coleccion.html, como vienen en la
+ *   hoja; vacíos o sin la columna: "".
+ *   Forma: { nombre, slug, frase, orden (número o null), sku_portada, banner_titulo, banner_texto } (las
+ *   tres últimas, "" si no hay)
  *
  * FOTOS · ver VALSA.datos.fotos()
  *   Manda la copia del repo: img/<SKU>/01-1400.jpg y 01-700.jpg (modelo-1400.jpg y modelo-700.jpg para la
@@ -341,7 +344,15 @@
         avisar(avisos, donde + ' (' + slug + '): sku_portada "' + o.sku_portada + '" sin la forma LDC-XXX-NNN, se ignora');
         skuPortada = '';
       }
-      lista.push({ nombre: o.nombre, slug: slug, frase: o.frase, orden: orden, sku_portada: skuPortada });
+      lista.push({
+        nombre: o.nombre,
+        slug: slug,
+        frase: o.frase,
+        orden: orden,
+        sku_portada: skuPortada,
+        banner_titulo: o.banner_titulo || '',
+        banner_texto: o.banner_texto || ''
+      });
     });
     // Orden estable: por "orden" y, a igual orden o sin él, como vienen en la hoja.
     return lista

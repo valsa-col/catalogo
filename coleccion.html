@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Título provisional, como en las demás páginas: el nombre de la marca, para que la pestaña nunca
+       quede vacía. coleccion.js lo cambia por meta.titulo_coleccion con el nombre de la colección y agrega
+       la meta description (meta.descripcion_coleccion). -->
+  <title>VALSA</title>
+  <link rel="icon" href="assets/marca/valsa-favicon-v11.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/marca/favicon-180.png">
+
+  <!-- Precarga: la fuente de títulos (la única que precarga el tema). -->
+  <link rel="preload" href="assets/fuentes/gilda-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/catalogo.css">
+</head>
+<body>
+  <!-- Salto al contenido: primer elemento enfocable; invisible hasta recibir el foco con Tab. -->
+  <a class="saltar-enlace" href="#contenido" data-texto="general.saltar"></a>
+
+  <header data-cabecera></header>
+
+  <!-- Una colección: coleccion.html?c=<slug>. coleccion.js valida el slug contra COLECCIONES y muestra el
+       banner, la barra de filtros y la rejilla (filtros.js, el mismo de la tienda), o uno de los dos
+       estados vacíos. Todo empieza oculto. -->
+  <main id="contenido" aria-busy="true" data-coleccion>
+    <!-- Contador solo para lectores de pantalla; se anuncia en cada cambio. -->
+    <p class="oculto-visual" role="status" aria-live="polite" data-contador></p>
+
+    <!-- Banner: banda de arcilla con la foto de la colección al 40 % (750px en móvil, 2000px desde 640px),
+         el velo radial del hero y, encima, el título y el texto. La foto la pone coleccion.js; si no carga,
+         se quita y queda el arcilla. -->
+    <section class="banner-coleccion superficie-oscura" data-banner hidden>
+      <div class="banner-coleccion__foto">
+        <picture>
+          <source media="(max-width: 639px)" data-banner-movil>
+          <img alt="" decoding="async" fetchpriority="high" data-banner-foto data-foto>
+        </picture>
+      </div>
+      <div class="banner-coleccion__texto">
+        <h1 class="banner-coleccion__titulo" data-banner-titulo></h1>
+        <p class="banner-coleccion__frase" data-banner-texto></p>
+      </div>
+    </section>
+
+    <!-- Barra: el botón "Filtros" con su insignia y, debajo, los chips de los filtros activos. -->
+    <div class="barra-tienda" data-bloque-coleccion hidden>
+      <div class="contenedor">
+        <div>
+          <button type="button" class="boton boton--filtros" aria-expanded="false" aria-controls="panel-filtros" data-abrir-filtros>
+            <span data-texto="tienda.filtros"></span>
+            <span class="boton__contador" aria-hidden="true" data-filtros-numero hidden></span>
+            <span class="oculto-visual" data-filtros-activos></span>
+          </button>
+        </div>
+        <ul class="barra-tienda__chips" data-etiqueta="tienda.filtros_activos" data-chips hidden></ul>
+      </div>
+    </div>
+
+    <!-- Resultados: las tarjetas de VALSA.tarjeta() y, si los filtros no dejan ninguna, el estado vacío. -->
+    <div class="resultados-tienda contenedor" data-bloque-coleccion hidden>
+      <div class="rejilla-productos" data-rejilla></div>
+      <div class="estado-vacio" data-vacio hidden>
+        <p data-texto="tienda.vacio"></p>
+        <button type="button" class="boton boton--contorno" data-texto="tienda.limpiar_todos" data-limpiar></button>
+      </div>
+    </div>
+
+    <!-- La colección existe pero no tiene piezas disponibles. -->
+    <div class="contenedor" data-coleccion-vacia hidden>
+      <div class="estado-vacio">
+        <span class="icono icono--bolsa estado-vacio__icono" aria-hidden="true"></span>
+        <p data-texto="coleccion.vacia"></p>
+        <a class="boton boton--contorno" href="tienda.html" data-texto="coleccion.volver_tienda"></a>
+      </div>
+    </div>
+
+    <!-- El slug no está en COLECCIONES (o falta): sin banner, sin rejilla y sin filtros. -->
+    <div class="contenedor" data-no-encontrada hidden>
+      <div class="estado-vacio">
+        <span class="icono icono--bolsa estado-vacio__icono" aria-hidden="true"></span>
+        <h1 class="estado-vacio__titulo" data-texto="coleccion.no_encontrada"></h1>
+        <p class="estado-vacio__texto" data-texto="coleccion.no_encontrada_texto"></p>
+        <a class="boton boton--contorno" href="tienda.html" data-texto="coleccion.volver_tienda"></a>
+      </div>
+    </div>
+
+    <!-- Al final, con piezas a la vista, la salida a la tienda: ninguna colección queda sin salida. -->
+    <p class="coleccion__volver" data-volver hidden>
+      <a class="boton boton--contorno" href="tienda.html" data-texto="coleccion.volver_tienda"></a>
+    </p>
+  </main>
+
+  <footer data-pie class="superficie-oscura"></footer>
+
+  <!-- Panel de filtros: el mismo de la tienda, sin el grupo de colección (la colección ya es la página). -->
+  <dialog class="panel-lateral" id="panel-filtros" aria-labelledby="panel-filtros-titulo">
+    <div class="panel-lateral__cabecera">
+      <h2 class="panel-lateral__titulo" id="panel-filtros-titulo" data-texto="tienda.filtros"></h2>
+      <button type="button" class="boton-icono" data-etiqueta="tienda.cerrar_filtros" data-cerrar-filtros>
+        <span class="icono icono--cerrar" aria-hidden="true"></span>
+      </button>
+    </div>
+
+    <div class="panel-lateral__cuerpo">
+      <fieldset class="grupo-filtro" data-grupo="color">
+        <legend class="tagline grupo-filtro__leyenda" data-texto="tienda.color"></legend>
+        <div class="grupo-filtro__opciones" data-opciones-color></div>
+      </fieldset>
+
+      <fieldset class="grupo-filtro" data-grupo="precio">
+        <legend class="tagline grupo-filtro__leyenda" data-texto="tienda.precio"></legend>
+        <div class="grupo-filtro__precio">
+          <input class="campo campo--precio" type="text" inputmode="numeric" autocomplete="off" data-etiqueta="tienda.precio_min" data-precio="min">
+          <span data-texto="tienda.to"></span>
+          <input class="campo campo--precio" type="text" inputmode="numeric" autocomplete="off" data-etiqueta="tienda.precio_max" data-precio="max">
+        </div>
+        <p class="grupo-filtro__nota" data-rango></p>
+      </fieldset>
+
+      <fieldset class="grupo-filtro" data-grupo="orden">
+        <legend class="tagline grupo-filtro__leyenda" id="filtro-orden-leyenda" data-texto="tienda.ordenar"></legend>
+        <select class="desplegable" aria-labelledby="filtro-orden-leyenda" data-orden></select>
+      </fieldset>
+    </div>
+
+    <div class="panel-lateral__pie">
+      <button type="button" class="boton boton--contorno" data-texto="tienda.limpiar" data-limpiar></button>
+      <button type="button" class="boton boton--primario" data-ver-resultados></button>
+    </div>
+  </dialog>
+
+  <script src="assets/js/datos.js"></script>
+  <script src="assets/js/interfaz.js"></script>
+  <script src="assets/js/carrito.js"></script>
+  <script src="assets/js/tarjeta.js"></script>
+  <script src="assets/js/cabecera.js"></script>
+  <script src="assets/js/pie.js"></script>
+  <script src="assets/js/filtros.js"></script>
+  <script src="assets/js/coleccion.js"></script>
+</body>
+</html>
