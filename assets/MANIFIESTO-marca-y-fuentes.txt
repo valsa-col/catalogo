@@ -1,0 +1,73 @@
+MARCA Y FUENTES PARA EL CATALOGO DE VALSA
+Sacado del tema Guti345/valsa-theme, solo lectura. La estructura ya respeta el repo del catálogo:
+descomprimir en la raíz y queda assets/marca/... y assets/fuentes/...
+
+
+LOGOS Y MARCAS  (assets/marca/)
+------------------------------------------------------------------------------------------------
+valsa-lockup-vertical-rosa-balsa-oliva-v11.svg   379x297   Lockup vertical: letras en rosa, balsa en
+  oliva y tagline. Es el h1 de la home (hero).
+  Del tema: assets/valsa-lockup-vertical-rosa-balsa-oliva-v11.svg
+
+valsa-wordmark-rosa-v11.svg                      380x94    Solo las letras VALSA en rosa. Logo de la
+  cabecera.
+  Del tema: assets/valsa-wordmark-rosa-v11.svg
+
+valsa-lockup-horizontal-oliva-v11.svg            689x185   Lockup horizontal todo en oliva. Logo del pie.
+  Del tema: assets/valsa-lockup-horizontal-oliva-v11.svg
+
+valsa-favicon-v11.svg                            512x512   Icono de la marca. Favicon del navegador.
+  Del tema: assets/valsa-favicon-v11.svg
+
+favicon-180.png                                  180x180   Apple touch icon. Generado desde
+  valsa-favicon-v11.svg, porque el PNG del tema es binario y la API de GitHub que uso solo devuelve
+  texto. Es el mismo dibujo, al mismo tamaño.
+
+balsa.svg                                        1018x712  Silueta de la balsa. Se usa como máscara en
+  la historia de la marca, en el divisor y en el pie. Su relleno (#471224, de la paleta anterior) no se
+  ve nunca: de la forma se hace una máscara y se pinta con el color del texto.
+  Del tema: assets/balsa.svg
+
+
+ICONOS  (assets/marca/iconos/)
+------------------------------------------------------------------------------------------------
+icon-bag.svg            Bolsa del carrito. Cabecera y panel del carrito.
+icon-plus.svg           Signo más. Botón Agregar de la tarjeta de producto.
+icon-close.svg          Cerrar. Paneles laterales, visor de fotos y menú móvil.
+icon-chevron-left.svg   Flecha izquierda. Galería de la ficha y visor.
+icon-chevron-right.svg  Flecha derecha. Galería de la ficha y visor.
+icon-chevron-down.svg   Flecha abajo. Desplegable de colecciones y acordeón del menú móvil.
+icon-menu.svg           Menú. Cabecera en móvil.
+icon-whatsapp.svg       WhatsApp. Aviso flotante y pie.
+icon-trash.svg          Eliminar. Líneas del carrito.
+icon-flag-co.svg        Bandera de Colombia, 20x14. Nota "COP" de la cabecera.
+icon-instagram.svg      OPCIONAL. Pie, si se pone el enlace de Instagram.
+icon-mail.svg           OPCIONAL. Pie, si se pone el correo.
+
+  Todos del tema: assets/ con el mismo nombre.
+
+NO VAN
+  icon-user.svg     no hay cuentas de cliente en el catálogo.
+  icon-search.svg   no existe en el tema; la búsqueda era de Shopify y el catálogo no la tiene.
+
+
+FUENTES  (assets/fuentes/)
+------------------------------------------------------------------------------------------------
+gilda-display-latin.woff2   Gilda Display 400, subset latin. Todos los títulos.
+dm-sans-latin.woff2         DM Sans, variable 400 a 500, subset latin. Texto, etiquetas y botones.
+
+  Nota sobre el origen: los woff2 del tema son binarios y la API de GitHub que uso es de solo lectura y
+  devuelve texto, así que bajé las mismas dos familias y los mismos subsets del CDN de Google Fonts
+  (las dos son SIL OFL). Si se quieren los archivos idénticos byte por byte, copiar los dos woff2 de la
+  carpeta local del tema y reemplazarlos: los nombres son los mismos que espera el CSS.
+  No incluí los subsets latin-ext porque en español no hacen falta: los acentos y la ñ están en latin.
+
+
+COMPROBACIONES
+------------------------------------------------------------------------------------------------
+- Los 17 SVG se revisaron: ninguno referencia rutas del tema, ni recursos externos, ni fuentes. Todos
+  dibujan con formas propias y llevan viewBox, así que escalan sin tocar nada.
+- Ningún icono de las vistas que replica el catálogo es un SVG en línea dentro de un .liquid: todos son
+  archivos sueltos en assets/ del tema y se insertan con inline_asset_content.
+- Los iconos miden 24x24 (la bandera 20x14) y los logos traen su ancho y alto declarados, así que se
+  pueden usar tal cual sin deformarse.
